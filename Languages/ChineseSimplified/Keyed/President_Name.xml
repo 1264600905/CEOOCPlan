@@ -19,5 +19,10 @@
   <CEO_ArrivalJoinedLabel>社长加入</CEO_ArrivalJoinedLabel>
   <CEO_ArrivalJoinedText>{PAWN_nameDef}从地图边缘步入，并正式加入了你的殖民地。</CEO_ArrivalJoinedText>
   <CEO_ArrivalRejectedMessage>你拒绝了这位自称社长的沃芬。本存档后续将不再出现这次邀请。</CEO_ArrivalRejectedMessage>
+  <CEO_DebugSendArrivalLetter>立即触发异界来客</CEO_DebugSendArrivalLetter>
+  <CEO_DebugResetArrivalState>重置异界来客状态</CEO_DebugResetArrivalState>
+  <CEO_DebugArrivalUnavailable>当前存档的异界来客状态已锁定，不能直接重新触发。</CEO_DebugArrivalUnavailable>
+  <CEO_DebugArrivalAlreadySent>异界来客信件已经发出，请先处理当前信件。</CEO_DebugArrivalAlreadySent>
+  <CEO_DebugArrivalReset>异界来客状态已重置，可重新测试。</CEO_DebugArrivalReset>
 
 </LanguageData>

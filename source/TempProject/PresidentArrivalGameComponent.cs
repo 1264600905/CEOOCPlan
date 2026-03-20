@@ -112,6 +112,42 @@ namespace TempProject
             Messages.Message("CEO_ArrivalRejectedMessage".Translate(), MessageTypeDefOf.NeutralEvent, historical: true);
         }
 
+        public void DebugSendLetterNow()
+        {
+            if (accepted || rejected || spawned)
+            {
+                Messages.Message("CEO_DebugArrivalUnavailable".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+                return;
+            }
+
+            Map map = Find.AnyPlayerHomeMap;
+            if (map == null)
+            {
+                Messages.Message("CEO_ArrivalLetterNoMap".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+                return;
+            }
+
+            if (!letterSent)
+            {
+                SendArrivalLetter(map);
+            }
+            else
+            {
+                Messages.Message("CEO_DebugArrivalAlreadySent".Translate(), MessageTypeDefOf.NeutralEvent, historical: false);
+            }
+        }
+
+        public void DebugReset()
+        {
+            letterSent = false;
+            accepted = false;
+            rejected = false;
+            spawned = false;
+            lastCheckTick = 0;
+            Messages.Message("CEO_DebugArrivalReset".Translate(), MessageTypeDefOf.TaskCompletion, historical: false);
+            LogUtils.RuntimeMessage("President arrival state reset by developer tools.");
+        }
+
         public override void ExposeData()
         {
             Scribe_Values.Look(ref letterSent, "letterSent", defaultValue: false);

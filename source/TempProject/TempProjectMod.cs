@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using Verse;
 
 namespace TempProject
@@ -22,6 +22,8 @@ namespace TempProject
             float y = 60f;
             float rowHeight = 32f;
             float gap = 12f;
+            float buttonWidth = 140f;
+            float buttonHeight = 32f;
 
             Widgets.CheckboxLabeled(new Rect(0, y, inRect.width, rowHeight), "ModEnabled".Translate(), ref settings.modEnabled);
             y += rowHeight + gap;
@@ -36,6 +38,25 @@ namespace TempProject
 
                 Widgets.CheckboxLabeled(new Rect(20, y, inRect.width - 20, rowHeight), "ForcePlaceBlueprint".Translate(), ref settings.forcePlaceBlueprint);
                 y += rowHeight + gap;
+
+                if (Current.ProgramState == ProgramState.Playing)
+                {
+                    Rect sendButtonRect = new Rect(20, y, 240f, buttonHeight);
+                    if (Widgets.ButtonText(sendButtonRect, "CEO_DebugSendArrivalLetter".Translate()))
+                    {
+                        Current.Game?.GetComponent<PresidentArrivalGameComponent>()?.DebugSendLetterNow();
+                    }
+
+                    y += buttonHeight + gap;
+
+                    Rect resetButtonRect = new Rect(20, y, 240f, buttonHeight);
+                    if (Widgets.ButtonText(resetButtonRect, "CEO_DebugResetArrivalState".Translate()))
+                    {
+                        Current.Game?.GetComponent<PresidentArrivalGameComponent>()?.DebugReset();
+                    }
+
+                    y += buttonHeight + gap;
+                }
             }
             else
             {
@@ -55,8 +76,6 @@ namespace TempProject
                 GUI.color = old;
             }
 
-            float buttonWidth = 140f;
-            float buttonHeight = 32f;
             Rect buttonRect = new Rect(0, y, buttonWidth, buttonHeight);
             if (Widgets.ButtonText(buttonRect, "ResetToDefault".Translate()))
             {
