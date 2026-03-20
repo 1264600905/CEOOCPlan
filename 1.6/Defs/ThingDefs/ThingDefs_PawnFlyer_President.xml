@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>CEO_GiantCrushFlyer</defName>
+    <label>giant crush dash</label>
+    <thingClass>PawnFlyer</thingClass>
+    <useHitPoints>false</useHitPoints>
+    <drawOffscreen>true</drawOffscreen>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Pawn</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <pawnFlyer>
+      <flightDurationMin>0.22</flightDurationMin>
+      <flightSpeed>34</flightSpeed>
+      <workerClass>PawnFlyerWorker</workerClass>
+      <heightFactor>0</heightFactor>
+      <progressCurve>
+        <points>
+          <li>(0, 0)</li>
+          <li>(0.2, 0.35)</li>
+          <li>(0.4, 0.62)</li>
+          <li>(0.6, 0.82)</li>
+          <li>(0.8, 0.94)</li>
+          <li>(1, 1)</li>
+        </points>
+      </progressCurve>
+    </pawnFlyer>
+  </ThingDef>
+
+</Defs>
