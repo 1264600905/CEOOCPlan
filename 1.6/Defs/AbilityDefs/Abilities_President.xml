@@ -34,6 +34,36 @@
     </comps>
   </AbilityDef>
 
+  <AbilityDef>
+    <defName>CEO_ExterminationSlash</defName>
+    <label>灭族切割</label>
+    <description>朝面前横扫出一道斩击，对前方 3x2 区域内的敌人造成高穿甲切割伤害。</description>
+    <iconPath>Wolfein/UI/WarpSlash</iconPath>
+    <cooldownTicksRange>540</cooldownTicksRange>
+    <hostile>true</hostile>
+    <ai_IsOffensive>true</ai_IsOffensive>
+    <aiCanUse>true</aiCanUse>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>2.9</range>
+      <warmupTime>0.15</warmupTime>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>true</canTargetPawns>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="TempProject.CompProperties_AbilityExterminationSlash">
+        <damageDef>Cut</damageDef>
+        <damageAmount>40</damageAmount>
+        <armorPenetration>1.1</armorPenetration>
+        <width>3</width>
+        <depth>2</depth>
+      </li>
+    </comps>
+  </AbilityDef>
+
   <HediffDef>
     <defName>CEO_LeapBoost</defName>
     <label>跃升</label>

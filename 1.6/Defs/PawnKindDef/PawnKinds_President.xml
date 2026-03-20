@@ -29,6 +29,7 @@
     <abilities Inherit="False">
       <li>Wolfein_Sprint</li>
       <li>CEO_LeapBoost</li>
+      <li>CEO_ExterminationSlash</li>
     </abilities>
     <disallowedTraits>
       <li>BodyPurist</li>

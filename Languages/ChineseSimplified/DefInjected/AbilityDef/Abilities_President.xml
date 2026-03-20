@@ -4,4 +4,7 @@
   <CEO_LeapBoost.label>跃升</CEO_LeapBoost.label>
   <CEO_LeapBoost.description>让黑气缠绕全身，短时间内进入极端强化状态。该能力只对自身生效。</CEO_LeapBoost.description>
 
+  <CEO_ExterminationSlash.label>灭族切割</CEO_ExterminationSlash.label>
+  <CEO_ExterminationSlash.description>朝面前横扫出一道斩击，对前方 3x2 区域内的敌人造成高穿甲切割伤害。</CEO_ExterminationSlash.description>
+
 </LanguageData>

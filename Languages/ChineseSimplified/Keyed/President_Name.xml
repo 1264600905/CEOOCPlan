@@ -24,5 +24,6 @@
   <CEO_DebugArrivalUnavailable>当前存档的异界来客状态已锁定，不能直接重新触发。</CEO_DebugArrivalUnavailable>
   <CEO_DebugArrivalAlreadySent>异界来客信件已经发出，请先处理当前信件。</CEO_DebugArrivalAlreadySent>
   <CEO_DebugArrivalReset>异界来客状态已重置，可重新测试。</CEO_DebugArrivalReset>
+  <CEO_ExterminationSlashInvalidTarget>请选择社长面前的有效方向。</CEO_ExterminationSlashInvalidTarget>
 
 </LanguageData>
