@@ -25,8 +25,9 @@ namespace TempProject
             List<IntVec3> cells = AffectedCells(target);
             if (cells.Count > 0)
             {
-                IntVec3 center = cells[cells.Count / 2];
-                CEOEffectUtility.SpawnStaticMote("CEO_Mote_ExterminationSlash", map, center.ToVector3Shifted(), 1f, Caster.DrawPos.AngleToFlat(target.Cell.ToVector3Shifted()));
+                Vector3 effectCenter = (target.IsValid && target.Cell.IsValid ? target.Cell : cells[cells.Count / 2]).ToVector3Shifted();
+                float rotation = Caster.DrawPos.AngleToFlat(effectCenter) + 270f;
+                CEOEffectUtility.SpawnStaticMote("CEO_Mote_ExterminationSlash", map, effectCenter, 0.7f, rotation);
             }
 
             tmpTargets.Clear();

@@ -8,7 +8,7 @@
     <tradeability>None</tradeability>
     <generateCommonality>0</generateCommonality>
     <graphicData>
-      <texPath>Wolfein/Apparel/Underwear/LightweightCombatSuit/LightweightCombatSuit</texPath>
+      <texPath>CEO/Apparel/BlackBodysuit/BlackBodysuit</texPath>
       <shaderType>CutoutComplex</shaderType>
     </graphicData>
     <smeltable>false</smeltable>
@@ -38,7 +38,7 @@
         <li>Legs</li>
         <li>Feet</li>
       </bodyPartGroups>
-      <wornGraphicPath>Wolfein/Apparel/Underwear/LightweightCombatSuit/LightweightCombatSuit</wornGraphicPath>
+      <wornGraphicPath>CEO/Apparel/BlackBodysuit/BlackBodysuit</wornGraphicPath>
       <tags>
         <li>CEO_PresidentExclusive</li>
       </tags>
@@ -66,7 +66,7 @@
     <tradeability>None</tradeability>
     <generateCommonality>0</generateCommonality>
     <graphicData>
-      <texPath>Wolfein/Apparel/OnSkin/MaidOutfit/MaidOutfit</texPath>
+      <texPath>CEO/Apparel/RedBlackMaidDress/RedBlackMaidDress</texPath>
       <shaderType>CutoutComplex</shaderType>
     </graphicData>
     <smeltable>false</smeltable>
@@ -97,7 +97,7 @@
         <li>Legs</li>
         <li>Feet</li>
       </bodyPartGroups>
-      <wornGraphicPath>Wolfein/Apparel/OnSkin/MaidOutfit/MaidOutfit</wornGraphicPath>
+      <wornGraphicPath>CEO/Apparel/RedBlackMaidDress/RedBlackMaidDress</wornGraphicPath>
       <tags>
         <li>CEO_PresidentExclusive</li>
       </tags>
@@ -126,7 +126,7 @@
     <tradeability>None</tradeability>
     <generateCommonality>0</generateCommonality>
     <graphicData>
-      <texPath>Wolfein/Apparel/OverHead/MaidHeadband/MaidHeadband</texPath>
+      <texPath>CEO/Apparel/RedBlackMaidHeadband/RedBlackMaidHeadband</texPath>
       <shaderType>CutoutComplex</shaderType>
       <drawSize>2.0</drawSize>
     </graphicData>
@@ -151,7 +151,7 @@
       <bodyPartGroups>
         <li>UpperHead</li>
       </bodyPartGroups>
-      <wornGraphicPath>Wolfein/Apparel/OverHead/MaidHeadband/MaidHeadband</wornGraphicPath>
+      <wornGraphicPath>CEO/Apparel/RedBlackMaidHeadband/RedBlackMaidHeadband</wornGraphicPath>
       <renderSkipFlags>
       </renderSkipFlags>
       <tags>

@@ -18,7 +18,7 @@
       <warmupTime>0.1</warmupTime>
       <range>-1</range>
       <drawAimPie>false</drawAimPie>
-      <soundCast>Interact_CleanFilth</soundCast>
+      <soundCast>Psycast_Skip_Entry</soundCast>
       <onlyManualCast>false</onlyManualCast>
       <targetParams>
         <canTargetSelf>true</canTargetSelf>
