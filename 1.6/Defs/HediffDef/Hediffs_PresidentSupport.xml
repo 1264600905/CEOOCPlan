@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <HediffDef>
+    <defName>CEO_ForceWearPresidentApparel</defName>
+    <label>wearing gear</label>
+    <description>Ensures the president equips required apparel after spawning.</description>
+    <hediffClass>Verse.HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <tendable>false</tendable>
+    <comps>
+      <li Class="AriandelLibrary.HediffCompProperties_WearApparel">
+        <countdownTicks>1</countdownTicks>
+        <defaultQuality>Excellent</defaultQuality>
+        <defaultDropReplacedApparel>true</defaultDropReplacedApparel>
+        <defaultOnlyIfCanWear>true</defaultOnlyIfCanWear>
+        <defaultDropOnFail>false</defaultDropOnFail>
+        <removeHediffAfter>true</removeHediffAfter>
+        <items>
+          <li>
+            <apparelDef>CEO_BlackBodysuit</apparelDef>
+            <quality>Excellent</quality>
+          </li>
+          <li>
+            <apparelDef>CEO_RedBlackMaidDress</apparelDef>
+            <quality>Excellent</quality>
+          </li>
+          <li>
+            <apparelDef>CEO_RedBlackMaidHeadband</apparelDef>
+            <quality>Excellent</quality>
+          </li>
+        </items>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <becomeVisible>false</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

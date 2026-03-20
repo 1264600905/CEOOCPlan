@@ -8,8 +8,8 @@
     <isFighter>true</isFighter>
     <factionLeader>false</factionLeader>
     <apparelMoney>
-      <min>999999</min>
-      <max>999999</max>
+      <min>0</min>
+      <max>0</max>
     </apparelMoney>
     <apparelRequired>
       <li>CEO_BlackBodysuit</li>
@@ -31,6 +31,7 @@
       <li>CEO_LeapBoost</li>
       <li>CEO_ExterminationSlash</li>
       <li>CEO_GiantCrush</li>
+      <li>CEO_ReflectShield</li>
       <li>CEO_GodTerminate</li>
     </abilities>
     <disallowedTraits>
@@ -53,6 +54,12 @@
             <def>CEO_WildGentleman</def>
           </li>
         </extraForcedTraits>
+        <extraForcedHediffs>
+          <li>
+            <def>CEO_ForceWearPresidentApparel</def>
+            <overwriteIfExists>true</overwriteIfExists>
+          </li>
+        </extraForcedHediffs>
       </li>
 
       <li Class="AriandelLibrary.SpecialPawnExtension">

@@ -23,6 +23,12 @@ namespace TempProject
             }
 
             List<IntVec3> cells = AffectedCells(target);
+            if (cells.Count > 0)
+            {
+                IntVec3 center = cells[cells.Count / 2];
+                CEOEffectUtility.SpawnStaticMote("CEO_Mote_ExterminationSlash", map, center.ToVector3Shifted(), 1f, Caster.DrawPos.AngleToFlat(target.Cell.ToVector3Shifted()));
+            }
+
             tmpTargets.Clear();
 
             for (int i = 0; i < cells.Count; i++)

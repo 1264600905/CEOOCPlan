@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace TempProject
@@ -11,6 +12,21 @@ namespace TempProject
         public override bool AICanTargetNow(LocalTargetInfo target)
         {
             return target.IsValid;
+        }
+
+        public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
+        {
+            Pawn caster = parent.pawn;
+            Map map = caster.MapHeld;
+            if (map != null)
+            {
+                Vector3 origin = caster.DrawPos;
+                Vector3 destination = target.Cell.ToVector3Shifted();
+                CEOEffectUtility.SpawnStaticMote("CEO_Mote_GodTerminateStart", map, origin, 1f, origin.AngleToFlat(destination));
+                CEOEffectUtility.SpawnTrail("CEO_Mote_GodTerminateFlight", map, origin, destination, 4, 0.9f);
+            }
+
+            base.Apply(target, dest);
         }
 
         public override bool Valid(LocalTargetInfo target, bool showMessages = true)
@@ -51,6 +67,7 @@ namespace TempProject
             }
 
             IntVec3 landingCell = caster.Position;
+            CEOEffectUtility.SpawnStaticMote("CEO_Mote_GodTerminateLand", map, landingCell.ToVector3Shifted(), 1f);
             FleckMaker.ThrowDustPuff(landingCell.ToVector3Shifted(), map, 3f);
             GenExplosion.DoExplosion(
                 landingCell,

@@ -96,6 +96,37 @@
   </AbilityDef>
 
   <AbilityDef>
+    <defName>CEO_ReflectShield</defName>
+    <label>反射盾</label>
+    <description>在自身周围展开短暂护盾。持续期间可拦截命中的常规射弹，并阻断射线类远程伤害。</description>
+    <iconPath>CEO/Abilities/GodTerminate</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <hostile>false</hostile>
+    <aiCanUse>true</aiCanUse>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <showCastingProgressBar>false</showCastingProgressBar>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.1</warmupTime>
+      <range>-1</range>
+      <drawAimPie>false</drawAimPie>
+      <soundCast>EnergyShield_Reset</soundCast>
+      <onlyManualCast>false</onlyManualCast>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="TempProject.CompProperties_AbilityReflectShield">
+        <hediffDef>CEO_ReflectShield</hediffDef>
+        <startupFlashScale>2.4</startupFlashScale>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
     <defName>CEO_GodTerminate</defName>
     <label>上帝终结</label>
     <description>将自身化为黑白能量球冲向指定位置，在落点引发一次 3x3 的爆炸并击退范围内目标。</description>
@@ -128,6 +159,31 @@
       </li>
     </comps>
   </AbilityDef>
+
+  <HediffDef>
+    <defName>CEO_ReflectShield</defName>
+    <label>反射盾</label>
+    <description>黑白能量在体表构成薄而坚硬的护盾层，足以截断绝大多数远程攻击。</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9,0.9,0.95)</defaultLabelColor>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>540</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath" />
+      <li Class="TempProject.HediffCompProperties_ReflectShield">
+        <bubbleMinSize>1.7</bubbleMinSize>
+        <bubbleMaxSize>1.95</bubbleMaxSize>
+        <hitJitterDistance>0.06</hitJitterDistance>
+        <hitJitterTicks>8</hitJitterTicks>
+        <reflectionMissRadius>0</reflectionMissRadius>
+      </li>
+    </comps>
+  </HediffDef>
 
   <HediffDef>
     <defName>CEO_LeapBoost</defName>

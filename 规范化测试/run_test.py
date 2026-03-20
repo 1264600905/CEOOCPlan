@@ -1085,7 +1085,8 @@ def monitor(
             time.sleep(2)
     except KeyboardInterrupt: print("\n[!] 中断。")
     finally:
-        kill_rimworld()
+        if runner_mode != RUNNER_MODE_MANUAL:
+            kill_rimworld()
         if is_auto_test_mode:
             update_mod_settings(
                 auto_test_enabled=False,

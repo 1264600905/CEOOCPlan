@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="MoteBase">
+    <defName>CEO_Mote_ExterminationSlash</defName>
+    <label>mote</label>
+    <category>Mote</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <thingClass>TempProject.Mote_CEOAnimated</thingClass>
+    <isSaveable>false</isSaveable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Mote</shaderType>
+      <texPath>Things/Mote/FeedbackGoto</texPath>
+      <drawSize>2.2</drawSize>
+    </graphicData>
+    <mote>
+      <solidTime>0.28</solidTime>
+      <fadeInTime>0.02</fadeInTime>
+      <fadeOutTime>0.08</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="TempProject.CEOAnimatedMoteExtension">
+        <fps>18</fps>
+        <drawSize>3.2</drawSize>
+        <framePaths>
+          <li>CEO/Effects/ExterminationSlash/01</li>
+          <li>CEO/Effects/ExterminationSlash/02</li>
+          <li>CEO/Effects/ExterminationSlash/03</li>
+          <li>CEO/Effects/ExterminationSlash/04</li>
+          <li>CEO/Effects/ExterminationSlash/05</li>
+        </framePaths>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MoteBase">
+    <defName>CEO_Mote_GiantCrushStart</defName>
+    <label>mote</label>
+    <category>Mote</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <thingClass>TempProject.Mote_CEOAnimated</thingClass>
+    <isSaveable>false</isSaveable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Mote</shaderType>
+      <texPath>Things/Mote/FeedbackGoto</texPath>
+      <drawSize>2.2</drawSize>
+    </graphicData>
+    <mote>
+      <solidTime>0.62</solidTime>
+      <fadeInTime>0.02</fadeInTime>
+      <fadeOutTime>0.08</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="TempProject.CEOAnimatedMoteExtension">
+        <fps>18</fps>
+        <drawSize>3.8</drawSize>
+        <framePaths>
+          <li>CEO/Effects/GiantCrush/01</li>
+          <li>CEO/Effects/GiantCrush/02</li>
+          <li>CEO/Effects/GiantCrush/03</li>
+          <li>CEO/Effects/GiantCrush/04</li>
+          <li>CEO/Effects/GiantCrush/05</li>
+          <li>CEO/Effects/GiantCrush/06</li>
+          <li>CEO/Effects/GiantCrush/07</li>
+          <li>CEO/Effects/GiantCrush/08</li>
+          <li>CEO/Effects/GiantCrush/09</li>
+          <li>CEO/Effects/GiantCrush/10</li>
+          <li>CEO/Effects/GiantCrush/11</li>
+          <li>CEO/Effects/GiantCrush/12</li>
+        </framePaths>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MoteBase">
+    <defName>CEO_Mote_GiantCrushLand</defName>
+    <label>mote</label>
+    <category>Mote</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <thingClass>TempProject.Mote_CEOAnimated</thingClass>
+    <isSaveable>false</isSaveable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Mote</shaderType>
+      <texPath>Things/Mote/FeedbackGoto</texPath>
+      <drawSize>2.2</drawSize>
+    </graphicData>
+    <mote>
+      <solidTime>0.34</solidTime>
+      <fadeInTime>0.01</fadeInTime>
+      <fadeOutTime>0.08</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="TempProject.CEOAnimatedMoteExtension">
+        <fps>18</fps>
+        <drawSize>4.4</drawSize>
+        <framePaths>
+          <li>CEO/Effects/GiantCrush/13</li>
+          <li>CEO/Effects/GiantCrush/14</li>
+          <li>CEO/Effects/GiantCrush/15</li>
+          <li>CEO/Effects/GiantCrush/16</li>
+          <li>CEO/Effects/GiantCrush/17</li>
+          <li>CEO/Effects/GiantCrush/18</li>
+        </framePaths>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MoteBase">
+    <defName>CEO_Mote_GodTerminateStart</defName>
+    <label>mote</label>
+    <category>Mote</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <thingClass>TempProject.Mote_CEOAnimated</thingClass>
+    <isSaveable>false</isSaveable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Mote</shaderType>
+      <texPath>Things/Mote/FeedbackGoto</texPath>
+      <drawSize>2.2</drawSize>
+    </graphicData>
+    <mote>
+      <solidTime>0.38</solidTime>
+      <fadeInTime>0.01</fadeInTime>
+      <fadeOutTime>0.08</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="TempProject.CEOAnimatedMoteExtension">
+        <fps>18</fps>
+        <drawSize>4.0</drawSize>
+        <framePaths>
+          <li>CEO/Effects/GodTerminate/01</li>
+          <li>CEO/Effects/GodTerminate/02</li>
+          <li>CEO/Effects/GodTerminate/03</li>
+          <li>CEO/Effects/GodTerminate/04</li>
+          <li>CEO/Effects/GodTerminate/05</li>
+          <li>CEO/Effects/GodTerminate/06</li>
+          <li>CEO/Effects/GodTerminate/07</li>
+        </framePaths>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MoteBase">
+    <defName>CEO_Mote_GodTerminateFlight</defName>
+    <label>mote</label>
+    <category>Mote</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <thingClass>TempProject.Mote_CEOAnimated</thingClass>
+    <isSaveable>false</isSaveable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Mote</shaderType>
+      <texPath>Things/Mote/FeedbackGoto</texPath>
+      <drawSize>2.2</drawSize>
+    </graphicData>
+    <mote>
+      <solidTime>0.62</solidTime>
+      <fadeInTime>0.01</fadeInTime>
+      <fadeOutTime>0.08</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="TempProject.CEOAnimatedMoteExtension">
+        <fps>18</fps>
+        <drawSize>3.6</drawSize>
+        <framePaths>
+          <li>CEO/Effects/GodTerminate/08</li>
+          <li>CEO/Effects/GodTerminate/09</li>
+          <li>CEO/Effects/GodTerminate/09_1</li>
+          <li>CEO/Effects/GodTerminate/10</li>
+          <li>CEO/Effects/GodTerminate/11</li>
+          <li>CEO/Effects/GodTerminate/12</li>
+          <li>CEO/Effects/GodTerminate/13</li>
+          <li>CEO/Effects/GodTerminate/14</li>
+          <li>CEO/Effects/GodTerminate/15</li>
+          <li>CEO/Effects/GodTerminate/15_1</li>
+          <li>CEO/Effects/GodTerminate/16</li>
+          <li>CEO/Effects/GodTerminate/17</li>
+          <li>CEO/Effects/GodTerminate/18</li>
+        </framePaths>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MoteBase">
+    <defName>CEO_Mote_GodTerminateLand</defName>
+    <label>mote</label>
+    <category>Mote</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <thingClass>TempProject.Mote_CEOAnimated</thingClass>
+    <isSaveable>false</isSaveable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Mote</shaderType>
+      <texPath>Things/Mote/FeedbackGoto</texPath>
+      <drawSize>2.2</drawSize>
+    </graphicData>
+    <mote>
+      <solidTime>0.34</solidTime>
+      <fadeInTime>0.01</fadeInTime>
+      <fadeOutTime>0.08</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="TempProject.CEOAnimatedMoteExtension">
+        <fps>18</fps>
+        <drawSize>4.8</drawSize>
+        <framePaths>
+          <li>CEO/Effects/GodTerminate/19</li>
+          <li>CEO/Effects/GodTerminate/20</li>
+          <li>CEO/Effects/GodTerminate/21</li>
+          <li>CEO/Effects/GodTerminate/22</li>
+          <li>CEO/Effects/GodTerminate/23</li>
+          <li>CEO/Effects/GodTerminate/24</li>
+        </framePaths>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

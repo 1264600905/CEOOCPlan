@@ -11,6 +11,11 @@ namespace TempProject
         public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
         {
             Pawn caster = parent.pawn;
+            if (caster.MapHeld != null)
+            {
+                CEOEffectUtility.SpawnStaticMote("CEO_Mote_GiantCrushStart", caster.MapHeld, caster.DrawPos + caster.Rotation.FacingCell.ToVector3() * 0.8f, 1f, caster.DrawPos.AngleToFlat(target.Cell.ToVector3Shifted()));
+            }
+
             foreach (Pawn pawn in PawnsToStun(caster, target.Cell))
             {
                 if (pawn == null || !pawn.HostileTo(caster))
@@ -34,6 +39,7 @@ namespace TempProject
             }
 
             IntVec3 landingCell = caster.Position;
+            CEOEffectUtility.SpawnStaticMote("CEO_Mote_GiantCrushLand", map, landingCell.ToVector3Shifted(), 1f);
             FleckMaker.ThrowDustPuff(landingCell.ToVector3Shifted(), map, 2.2f);
             GenExplosion.DoExplosion(
                 landingCell,
