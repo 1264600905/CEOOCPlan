@@ -25,5 +25,8 @@
   <CEO_DebugArrivalAlreadySent>异界来客信件已经发出，请先处理当前信件。</CEO_DebugArrivalAlreadySent>
   <CEO_DebugArrivalReset>异界来客状态已重置，可重新测试。</CEO_DebugArrivalReset>
   <CEO_ExterminationSlashInvalidTarget>请选择社长面前的有效方向。</CEO_ExterminationSlashInvalidTarget>
+  <CEO_GiantCrushInvalidTarget>请选择有效的冲刺目标点。</CEO_GiantCrushInvalidTarget>
+  <CEO_GiantCrushOutOfRange>目标超出巨人压杀的冲刺距离。</CEO_GiantCrushOutOfRange>
+  <CEO_GiantCrushBlocked>目标位置无法落脚，请选择可通行位置。</CEO_GiantCrushBlocked>
 
 </LanguageData>

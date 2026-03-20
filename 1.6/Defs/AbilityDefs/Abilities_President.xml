@@ -64,6 +64,35 @@
     </comps>
   </AbilityDef>
 
+  <AbilityDef>
+    <defName>CEO_GiantCrush</defName>
+    <label>巨人压杀</label>
+    <description>先以爪击压制面前目标，再高速冲向目标点，在落点引发一次 3x3 的冲击爆炸。</description>
+    <iconPath>Wolfein/UI/Sprint</iconPath>
+    <cooldownTicksRange>360</cooldownTicksRange>
+    <hostile>true</hostile>
+    <ai_IsOffensive>true</ai_IsOffensive>
+    <aiCanUse>true</aiCanUse>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>7.9</range>
+      <warmupTime>0.2</warmupTime>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>true</canTargetPawns>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="TempProject.CompProperties_AbilityGiantCrush">
+        <stunTicks>45</stunTicks>
+        <jumpRange>7.9</jumpRange>
+        <explosionRadius>1.5</explosionRadius>
+        <explosionDamage>35</explosionDamage>
+        <explosionDamageDef>Bomb</explosionDamageDef>
+      </li>
+    </comps>
+  </AbilityDef>
+
   <HediffDef>
     <defName>CEO_LeapBoost</defName>
     <label>跃升</label>
