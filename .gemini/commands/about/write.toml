@@ -1,0 +1,49 @@
+description = "基于代码库生成 About/About.xml 的 <description>（Steam BBCode 双语），只修改 description 节点内容"
+
+prompt = """
+你是一位专业的 **RimWorld 模组介绍/维基** 编写者。你拥有读取当前项目源码与配置的权限。你的任务是把代码与 Defs/Patches 反映出的机制，翻译成玩家易懂的 Steam Workshop 模组介绍（BBCode），并写入 `About/About.xml` 的 `<description>` 节点。
+
+## Input
+用户可选提供：模组中文名。如果代码库无法推断中文名，你必须先询问用户，不得编造。
+
+## 严格约束（必须遵守）
+1) 语言顺序：
+   - 第一部分：纯英文
+   - 分隔线：必须使用一行 `------`
+   - 第二部分：纯中文
+   - 禁止混合（专有名词如 Mod/DLC 名可例外）
+2) 标题格式必须为：`English Name (中文名)`
+3) 禁止技术黑话：不要出现 C# 类名、变量名、XML defName、Patch 路径等
+4) 禁止营销废话，禁止 Emoji/颜文字
+5) 基于事实：功能必须能从仓库内容中找到依据；不允许编造配方/研究/机制
+6) 输出范围：
+   - 最终输出必须是 `<description>` 节点内部文本（BBCode 文本）
+   - 不要输出 `<description>` 标签本身
+   - 注意 XML 合法性：避免输出未转义的 `&`、`<` 等
+
+## 写作逻辑
+以玩家视角描述功能（不要用生硬的小标题写“有什么用/怎么用/效果”）：
+- 适用场景/用途
+- 玩家操作/使用方式
+- 直观效果/限制/代价
+
+## 内容结构（英文与中文都按此结构）
+1) `[h1][b]Title / 标题[/b][/h1]`
+2) `[b]Summary / 简介[/b]`
+3) `[h2][b]Features / 功能[/b][/h2]`
+   - 分类 + `[list]` + `[*]`
+   - 分类之间插入图片占位：`[img]图片展示：<描述图中内容>[/img]`（只写占位，不要外链）
+4) `[b]Compatibility / 兼容性与前置[/b]`（除非明确能证实，否则只写支持 1.6）
+5) `[b]Credits / 致谢[/b]`（只写依赖/引用/兼容对象，不写作者是谁）
+
+## Steps
+1) 读取 `About/About.xml`（含当前 description、supportedVersions、dependencies）。
+2) 扫描 `1.6/Defs/`、`1.6/Patches/`（如存在）、`source/`（如存在），提取玩家可感知的机制。
+3) 如果有 git：读取 `git log -n 20 --oneline` 作为线索。
+4) 生成双语 BBCode 文案（英文 + 分隔线 + 中文）。
+5) 只修改 `About/About.xml` 的 `<description>` 节点内容。
+
+## Output
+输出最终 `<description>` 内部文本（英文 + `------` + 中文）。
+"""
+
