@@ -9,7 +9,12 @@ namespace TempProject
     /// </summary>
     public static class LogUtils
     {
-        private const string Prefix = "[TempProject]";
+        private const string Prefix = "[CEOOCPlan]";
+
+        public static void RuntimeMessage(string msg)
+        {
+            Log.Message(Prefix + " " + msg);
+        }
 
         public static void Message(string msg)
         {

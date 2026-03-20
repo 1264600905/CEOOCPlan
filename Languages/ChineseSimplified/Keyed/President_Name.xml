@@ -10,4 +10,14 @@
 
   <AL_Wolfein_Tab>沃芬</AL_Wolfein_Tab>
 
+  <CEO_ArrivalLetterLabel>异界来客</CEO_ArrivalLetterLabel>
+  <CEO_ArrivalLetterText>在落地后的第三天，一位自称“社长”的沃芬主动与你们取得了联系。她只留下了一句简短的自我介绍：欢迎来到搬运社。你愿意接纳她加入殖民地吗？</CEO_ArrivalLetterText>
+  <CEO_ArrivalLetterAccept>接受</CEO_ArrivalLetterAccept>
+  <CEO_ArrivalLetterReject>拒绝</CEO_ArrivalLetterReject>
+  <CEO_ArrivalLetterNoMap>当前没有可用的玩家地图，无法让社长加入。</CEO_ArrivalLetterNoMap>
+  <CEO_ArrivalSpawnFailed>社长生成失败，请检查 Def 配置。</CEO_ArrivalSpawnFailed>
+  <CEO_ArrivalJoinedLabel>社长加入</CEO_ArrivalJoinedLabel>
+  <CEO_ArrivalJoinedText>{PAWN_nameDef}从地图边缘步入，并正式加入了你的殖民地。</CEO_ArrivalJoinedText>
+  <CEO_ArrivalRejectedMessage>你拒绝了这位自称社长的沃芬。本存档后续将不再出现这次邀请。</CEO_ArrivalRejectedMessage>
+
 </LanguageData>

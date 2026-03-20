@@ -14,7 +14,7 @@ namespace TempProject
 
         public override string SettingsCategory()
         {
-            return "TempProject";
+            return "社长 OC 计划";
         }
 
         public override void DoSettingsWindowContents(Rect inRect)
