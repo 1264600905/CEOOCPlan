@@ -31,6 +31,7 @@
       <li>CEO_LeapBoost</li>
       <li>CEO_ExterminationSlash</li>
       <li>CEO_GiantCrush</li>
+      <li>CEO_GodTerminate</li>
     </abilities>
     <disallowedTraits>
       <li>BodyPurist</li>

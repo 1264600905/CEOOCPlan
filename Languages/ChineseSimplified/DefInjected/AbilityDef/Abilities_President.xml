@@ -10,4 +10,7 @@
   <CEO_GiantCrush.label>巨人压杀</CEO_GiantCrush.label>
   <CEO_GiantCrush.description>先以爪击压制面前目标，再高速冲向目标点，在落点引发一次 3x3 的冲击爆炸。</CEO_GiantCrush.description>
 
+  <CEO_GodTerminate.label>上帝终结</CEO_GodTerminate.label>
+  <CEO_GodTerminate.description>将自身化为黑白能量球冲向指定位置，在落点引发一次 3x3 的爆炸并击退范围内目标。</CEO_GodTerminate.description>
+
 </LanguageData>

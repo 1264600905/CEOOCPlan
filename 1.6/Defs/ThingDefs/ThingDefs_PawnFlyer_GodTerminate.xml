@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>CEO_GodTerminateFlyer</defName>
+    <label>god terminate flight</label>
+    <thingClass>PawnFlyer</thingClass>
+    <useHitPoints>false</useHitPoints>
+    <drawOffscreen>true</drawOffscreen>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Pawn</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <pawnFlyer>
+      <flightDurationMin>0.35</flightDurationMin>
+      <flightSpeed>28</flightSpeed>
+      <workerClass>PawnFlyerWorker</workerClass>
+      <heightFactor>0.35</heightFactor>
+      <progressCurve>
+        <points>
+          <li>(0, 0)</li>
+          <li>(0.15, 0.22)</li>
+          <li>(0.35, 0.52)</li>
+          <li>(0.65, 0.83)</li>
+          <li>(0.85, 0.96)</li>
+          <li>(1, 1)</li>
+        </points>
+      </progressCurve>
+    </pawnFlyer>
+  </ThingDef>
+
+</Defs>

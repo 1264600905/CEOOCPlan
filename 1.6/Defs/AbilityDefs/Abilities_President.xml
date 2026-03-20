@@ -96,6 +96,39 @@
     </comps>
   </AbilityDef>
 
+  <AbilityDef>
+    <defName>CEO_GodTerminate</defName>
+    <label>上帝终结</label>
+    <description>将自身化为黑白能量球冲向指定位置，在落点引发一次 3x3 的爆炸并击退范围内目标。</description>
+    <iconPath>Wolfein/UI/WarpSlash</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <hostile>true</hostile>
+    <ai_IsOffensive>true</ai_IsOffensive>
+    <aiCanUse>true</aiCanUse>
+    <jobDef>CastJump</jobDef>
+    <verbProperties>
+      <verbClass>TempProject.Verb_CastAbilityGodTerminateJump</verbClass>
+      <range>12.9</range>
+      <warmupTime>0.25</warmupTime>
+      <soundCast>Psycast_Skip_Entry</soundCast>
+      <soundLanding>Psycast_Skip_Exit</soundLanding>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>true</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="TempProject.CompProperties_AbilityGodTerminate">
+        <jumpRange>12.9</jumpRange>
+        <explosionRadius>1.5</explosionRadius>
+        <explosionDamage>40</explosionDamage>
+        <knockbackDistance>1</knockbackDistance>
+        <explosionDamageDef>Bomb</explosionDamageDef>
+      </li>
+    </comps>
+  </AbilityDef>
+
   <HediffDef>
     <defName>CEO_LeapBoost</defName>
     <label>跃升</label>

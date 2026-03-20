@@ -28,5 +28,8 @@
   <CEO_GiantCrushInvalidTarget>请选择有效的冲刺目标点。</CEO_GiantCrushInvalidTarget>
   <CEO_GiantCrushOutOfRange>目标超出巨人压杀的冲刺距离。</CEO_GiantCrushOutOfRange>
   <CEO_GiantCrushBlocked>目标位置无法落脚，请选择可通行位置。</CEO_GiantCrushBlocked>
+  <CEO_GodTerminateInvalidTarget>请选择上帝终结的有效落点。</CEO_GodTerminateInvalidTarget>
+  <CEO_GodTerminateOutOfRange>目标超出上帝终结的施法距离。</CEO_GodTerminateOutOfRange>
+  <CEO_GodTerminateBlocked>目标位置无法落脚，请选择可通行位置。</CEO_GodTerminateBlocked>
 
 </LanguageData>
