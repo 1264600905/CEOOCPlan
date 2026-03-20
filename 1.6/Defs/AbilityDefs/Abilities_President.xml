@@ -5,7 +5,7 @@
     <defName>CEO_LeapBoost</defName>
     <label>跃升</label>
     <description>让黑气缠绕全身，短时间内进入极端强化状态。该能力只对自身生效。</description>
-    <iconPath>Wolfein/UI/Sprint</iconPath>
+    <iconPath>CEO/Abilities/LeapBoost</iconPath>
     <cooldownTicksRange>1200</cooldownTicksRange>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <hostile>false</hostile>
@@ -18,18 +18,16 @@
       <warmupTime>0.1</warmupTime>
       <range>-1</range>
       <drawAimPie>false</drawAimPie>
+      <soundCast>Interact_CleanFilth</soundCast>
       <onlyManualCast>false</onlyManualCast>
       <targetParams>
         <canTargetSelf>true</canTargetSelf>
       </targetParams>
     </verbProperties>
     <comps>
-      <li Class="CompProperties_AbilityGiveHediff">
-        <compClass>CompAbilityEffect_GiveHediff</compClass>
+      <li Class="TempProject.CompProperties_AbilityLeapBoost">
         <hediffDef>CEO_LeapBoost</hediffDef>
-        <applyToSelf>true</applyToSelf>
-        <onlyApplyToSelf>true</onlyApplyToSelf>
-        <applyToTarget>false</applyToTarget>
+        <puffCount>6</puffCount>
       </li>
     </comps>
   </AbilityDef>
@@ -38,7 +36,7 @@
     <defName>CEO_ExterminationSlash</defName>
     <label>灭族切割</label>
     <description>朝面前横扫出一道斩击，对前方 3x2 区域内的敌人造成高穿甲切割伤害。</description>
-    <iconPath>Wolfein/UI/WarpSlash</iconPath>
+    <iconPath>CEO/Abilities/ExterminationSlash</iconPath>
     <cooldownTicksRange>540</cooldownTicksRange>
     <hostile>true</hostile>
     <ai_IsOffensive>true</ai_IsOffensive>
@@ -68,7 +66,7 @@
     <defName>CEO_GiantCrush</defName>
     <label>巨人压杀</label>
     <description>先以爪击压制面前目标，再高速冲向目标点，在落点引发一次 3x3 的冲击爆炸。</description>
-    <iconPath>Wolfein/UI/Sprint</iconPath>
+    <iconPath>CEO/Abilities/GiantCrush</iconPath>
     <cooldownTicksRange>360</cooldownTicksRange>
     <hostile>true</hostile>
     <ai_IsOffensive>true</ai_IsOffensive>
@@ -78,6 +76,7 @@
       <verbClass>TempProject.Verb_CastAbilityGiantCrushJump</verbClass>
       <range>7.9</range>
       <warmupTime>0.2</warmupTime>
+      <flightEffecterDef>Wolfein_Sprint</flightEffecterDef>
       <soundCast>Psycast_Skip_Entry</soundCast>
       <soundLanding>Psycast_Skip_Exit</soundLanding>
       <targetParams>
@@ -100,7 +99,7 @@
     <defName>CEO_GodTerminate</defName>
     <label>上帝终结</label>
     <description>将自身化为黑白能量球冲向指定位置，在落点引发一次 3x3 的爆炸并击退范围内目标。</description>
-    <iconPath>Wolfein/UI/WarpSlash</iconPath>
+    <iconPath>CEO/Abilities/GodTerminate</iconPath>
     <cooldownTicksRange>1200</cooldownTicksRange>
     <hostile>true</hostile>
     <ai_IsOffensive>true</ai_IsOffensive>
@@ -110,6 +109,7 @@
       <verbClass>TempProject.Verb_CastAbilityGodTerminateJump</verbClass>
       <range>12.9</range>
       <warmupTime>0.25</warmupTime>
+      <flightEffecterDef>Wolfein_Sprint</flightEffecterDef>
       <soundCast>Psycast_Skip_Entry</soundCast>
       <soundLanding>Psycast_Skip_Exit</soundLanding>
       <targetParams>
