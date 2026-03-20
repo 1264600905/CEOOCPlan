@@ -26,6 +26,10 @@
       <li>CEO_PresidentWeapon</li>
     </weaponTags>
     <forceWeaponQuality>Excellent</forceWeaponQuality>
+    <abilities Inherit="False">
+      <li>Wolfein_Sprint</li>
+      <li>CEO_LeapBoost</li>
+    </abilities>
     <disallowedTraits>
       <li>BodyPurist</li>
     </disallowedTraits>

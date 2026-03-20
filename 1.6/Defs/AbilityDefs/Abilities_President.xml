@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <AbilityDef>
+    <defName>CEO_LeapBoost</defName>
+    <label>跃升</label>
+    <description>让黑气缠绕全身，短时间内进入极端强化状态。该能力只对自身生效。</description>
+    <iconPath>Wolfein/UI/Sprint</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <hostile>false</hostile>
+    <aiCanUse>true</aiCanUse>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <showCastingProgressBar>false</showCastingProgressBar>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.1</warmupTime>
+      <range>-1</range>
+      <drawAimPie>false</drawAimPie>
+      <onlyManualCast>false</onlyManualCast>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>CEO_LeapBoost</hediffDef>
+        <applyToSelf>true</applyToSelf>
+        <onlyApplyToSelf>true</onlyApplyToSelf>
+        <applyToTarget>false</applyToTarget>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>CEO_LeapBoost</defName>
+    <label>跃升</label>
+    <description>黑气缠绕着她的身体，让她在短时间内爆发出远超常态的速度、反应与意识。</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.2,0.2,0.2)</defaultLabelColor>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>7500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath" />
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>3.0</offset>
+          </li>
+        </capMods>
+        <statFactors>
+          <MeleeCooldownFactor>0.5</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MoveSpeed>0.5</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>
