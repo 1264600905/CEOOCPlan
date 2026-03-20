@@ -40,7 +40,7 @@ READY_SIGNAL = "[LogSyncMod] RUNTIME_READY_TO_CLOSE"
 AUTO_TEST_READY_SIGNAL = "[LogSyncAutoTest] COMPLETED"
 
 # 默认不改动当前配置中的 keywords。
-DEFAULT_LOG_KEYWORDS = "LogSyncAutoTest"
+DEFAULT_LOG_KEYWORDS = ["LogSyncMod", "CEOOCPlan"]
 
 # Steam 启动检测超时时间 (秒)：
 # 通过 steam:// 协议拉起游戏后，最多等待这么久让 RimWorld 进程出现；否则视为 Steam 启动失败，改为直接执行 exe。
@@ -86,7 +86,7 @@ MIN_ACTIVE_MODS = [
     "memegoddess.searchanddestroy",
     "rwzh.chinesepack.rimsaves",
     "trigger.universalblueprints",
-    "trigger.logsyncmod",
+    "trigger.ceoocplan",
 ]
 
 # ==========================================
@@ -172,6 +172,9 @@ def load_mods_from_file(path: Path):
 
 def pick_default_mods_file():
     root = REPO_ROOT
+    modlist_default = WORKSPACE_DIR / "modlist" / "defaultMods.xml"
+    if modlist_default.exists():
+        return modlist_default
     for name in ["模组信息_vef.txt", "模组信息.txt"]:
         p = root / name
         if p.exists(): return p
@@ -438,13 +441,13 @@ def remove_child_node(parent, tag: str):
     parent.remove(node)
     return True
 
-def normalize_log_keywords(log_keywords):
+def normalize_log_keywords(log_keywords: str | list[str] | None) -> list[str] | None:
     if log_keywords is None:
         return None
     if isinstance(log_keywords, str):
         return [log_keywords]
 
-    normalized = []
+    normalized: list[str] = []
     for kw in log_keywords:
         if kw is None:
             continue
@@ -784,7 +787,7 @@ def ensure_mod_enabled(mods: list[str], package_id: str | None, label: str = "�
 
     insert_at = len(mods)
     for i, m in enumerate(mods):
-        if m.lower() == "trigger.logsyncmod":
+        if m.lower() == "trigger.ceoocplan":
             insert_at = i
             break
     mods.insert(insert_at, normalized)
@@ -804,7 +807,8 @@ def set_minimal_mod_list(mod_list_file: Path | None = None, include_package_ids:
             print("[信息] 未找到有效的模组预设文件，将使用默认最小集。")
             desired_mods = MIN_ACTIVE_MODS
         else:
-            print(f"[信息] 已加载模组预设: {mod_list_file.name} (共 {len(desired_mods)} 个)")
+            preset_name = mod_list_file.name if mod_list_file else "<unknown>"
+            print(f"[信息] 已加载模组预设: {preset_name} (共 {len(desired_mods)} 个)")
 
         desired_mods = list(desired_mods)
         for package_id, label in include_package_ids or []:
@@ -1072,7 +1076,7 @@ def monitor(
                 if current_size > last_pos:
                     with open(SYSTEM_LOG_PATH, "r", encoding="utf-8", errors="ignore") as f:
                         f.seek(last_pos)
-                        if ready_signal in f.read():
+                        if ready_signal and ready_signal in f.read():
                             print("\n[✔] 检测到就绪信号！")
                             found = True
                             time.sleep(3)

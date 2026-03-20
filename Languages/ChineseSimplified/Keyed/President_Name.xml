@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <AL_Name_President_First>天狼</AL_Name_President_First>
+  <AL_Name_President_Last>卢卡尔</AL_Name_President_Last>
+  <AL_Name_President_Nick>社长</AL_Name_President_Nick>
+
+  <SpecialPawnPresident.label>天狼·卢卡尔</SpecialPawnPresident.label>
+  <SpecialPawnPresident.desc>一位自称“社长”的沃芬。她已接入 Ariandel 特殊角色管理器，并归入 Wolfein 页签。</SpecialPawnPresident.desc>
+
+  <AL_Wolfein_Tab>沃芬</AL_Wolfein_Tab>
+
+</LanguageData>

@@ -5,15 +5,14 @@
 # ==========================================
 
 # 模组名称（用于游戏 Mods 文件夹下的子文件夹名）
-$ModName = "LogSyncMod"
+$ModName = "社长OC计划"
 
 # 你的 RimWorld Mods 目录路径
 $RimWorldModDir = "H:\SteamLibrary\steamapps\common\RimWorld\Mods"
 
-# C# 项目文件路径（按顺序编译，AutoTest 依赖主 DLL）
+# C# 项目文件路径
 $CsprojPaths = @(
-    "$PSScriptRoot\source\TempProject\TempProject.csproj",
-    "$PSScriptRoot\source\AutoTestProject\AutoTestProject.csproj"
+    "$PSScriptRoot\source\TempProject\TempProject.csproj"
 )
 
 # 需要同步到游戏目录的项目 (文件夹或文件)
@@ -25,8 +24,6 @@ $SyncItems = @(
     "Languages",
     "About",
     "Textures",
-    "MuzzleFlash",
-    "CE_Patches",
     "LoadFolders.xml"
 )
 

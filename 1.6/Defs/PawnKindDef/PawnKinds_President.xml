@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <PawnKindDef ParentName="Wolfein_PawnBase">
+    <defName>CEO_President</defName>
+    <label>社长</label>
+    <combatPower>220</combatPower>
+    <isFighter>true</isFighter>
+    <factionLeader>false</factionLeader>
+    <apparelMoney>
+      <min>999999</min>
+      <max>999999</max>
+    </apparelMoney>
+    <apparelRequired>
+      <li>CEO_BlackBodysuit</li>
+      <li>CEO_RedBlackMaidDress</li>
+      <li>CEO_RedBlackMaidHeadband</li>
+    </apparelRequired>
+    <apparelTags />
+    <apparelAllowHeadgearChance>0.0</apparelAllowHeadgearChance>
+    <weaponMoney>
+      <min>999999</min>
+      <max>999999</max>
+    </weaponMoney>
+    <weaponTags>
+      <li>CEO_PresidentWeapon</li>
+    </weaponTags>
+    <forceWeaponQuality>Excellent</forceWeaponQuality>
+    <disallowedTraits>
+      <li>BodyPurist</li>
+    </disallowedTraits>
+    <forcedHairColor>(220,220,220)</forcedHairColor>
+
+    <modExtensions>
+      <li Class="AriandelLibrary.FixedIdentityExtension">
+        <firstNameKey>AL_Name_President_First</firstNameKey>
+        <lastNameKey>AL_Name_President_Last</lastNameKey>
+        <nickNameKey>AL_Name_President_Nick</nickNameKey>
+        <disableRandomTraits>true</disableRandomTraits>
+        <childhoodBackstoryDef>CEO_BackstoryChild_President</childhoodBackstoryDef>
+        <adulthoodBackstoryDef>CEO_BackstoryAdult_President</adulthoodBackstoryDef>
+        <forcedAgeYears>25</forcedAgeYears>
+        <forcedChronologicalAgeYears>25</forcedChronologicalAgeYears>
+        <extraForcedTraits>
+          <li>
+            <def>CEO_WildGentleman</def>
+          </li>
+        </extraForcedTraits>
+      </li>
+
+      <li Class="AriandelLibrary.SpecialPawnExtension">
+        <uniqueID>CEO_President</uniqueID>
+        <tabDef>AL_Wolfein_Tab</tabDef>
+        <iconPathRecruited>AriandelLibrary/Faction/Imperium_Icon_Grey</iconPathRecruited>
+        <labelKey>SpecialPawnPresident.label</labelKey>
+        <descKey>SpecialPawnPresident.desc</descKey>
+        <order>30</order>
+      </li>
+
+      <li Class="AriandelLibrary.AL_TraitLock_Extension">
+        <requiredTraits>
+          <li>CEO_WildGentleman</li>
+        </requiredTraits>
+      </li>
+
+      <li Class="AriandelLibrary.AL_AzzyPregnancy_Extension">
+        <replaceWithKind>Wolfein_Colonist</replaceWithKind>
+      </li>
+
+      <li Class="AriandelLibrary.AL_FloatMenuBlocker_Extension">
+        <blockRescue>true</blockRescue>
+        <blockCapture>true</blockCapture>
+        <blockArrest>true</blockArrest>
+      </li>
+
+      <li Class="AriandelLibrary.AL_SurgeryBlocker_Extension">
+        <blockLowTech>true</blockLowTech>
+        <blockHarvest>true</blockHarvest>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+
+</Defs>

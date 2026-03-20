@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <AlienRace.AlienBackstoryDef ParentName="Wolfein_SpecialBackstory">
+    <defName>CEO_BackstoryChild_President</defName>
+    <title>契约孤狼</title>
+    <titleShort>契约孤狼</titleShort>
+    <description>[PAWN_nameDef] 自幼被放进一套冰冷而高压的培养环境里。她很早就学会了观察、忍耐与出手，也早早明白了自己无法像普通 Wolfein 那样生活。</description>
+    <slot>Childhood</slot>
+    <skillGains>
+      <Melee>4</Melee>
+      <Social>3</Social>
+      <Intellectual>2</Intellectual>
+    </skillGains>
+    <spawnCategories>
+      <li>CEO_BackstoryChild_President</li>
+    </spawnCategories>
+  </AlienRace.AlienBackstoryDef>
+
+  <AlienRace.AlienBackstoryDef ParentName="Wolfein_SpecialBackstory">
+    <defName>CEO_BackstoryAdult_President</defName>
+    <title>搬运社社长</title>
+    <titleShort>社长</titleShort>
+    <description>[PAWN_nameDef] 以“社长”之名行动。她不喜欢冗长自述，也几乎不解释自己的来历，只留下足够让人记住的强势风格与压迫感。</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Melee>8</Melee>
+      <Social>4</Social>
+      <Intellectual>2</Intellectual>
+    </skillGains>
+    <spawnCategories>
+      <li>CEO_BackstoryAdult_President</li>
+    </spawnCategories>
+  </AlienRace.AlienBackstoryDef>
+
+</Defs>

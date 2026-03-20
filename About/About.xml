@@ -1,36 +1,59 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-    <name>项目模板！</name>
+    <name>社长 OC 计划</name>
     <author>trigger</author>
     <url></url>
-    <supportedVersions><li>1.6</li></supportedVersions>
-    <packageId>trigger.tempproject</packageId>
-  <loadBefore />   
-  <loadAfter>	
-  </loadAfter>
-  <modDependencies>
-			<li>
-			<packageId>ceteam.combatextended</packageId>
-			<displayName>Combat Extended</displayName>
-			<steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3495749827</steamWorkshopUrl>
-			<downloadUrl></downloadUrl>
-		</li>
-	</modDependencies>
-<description>
-	[h1]模组模板[/h1]
+    <supportedVersions>
+        <li>1.6</li>
+    </supportedVersions>
+    <packageId>trigger.ceoocplan</packageId>
+    <loadBefore />
+    <loadAfter>
+        <li>brrainz.harmony</li>
+        <li>erdelf.HumanoidAlienRaces</li>
+        <li>Ancot.AncotLibrary</li>
+        <li>MelonDove.WolfeinRace</li>
+        <li>Ariandel.AriandelLibrary</li>
+    </loadAfter>
+    <modDependencies>
+        <li>
+            <packageId>brrainz.harmony</packageId>
+            <displayName>Harmony</displayName>
+            <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl>
+        </li>
+        <li>
+            <packageId>erdelf.HumanoidAlienRaces</packageId>
+            <displayName>Humanoid Alien Races 2.0</displayName>
+            <steamWorkshopUrl>steam://url/CommunityFilePage/839005762</steamWorkshopUrl>
+        </li>
+        <li>
+            <packageId>Ancot.AncotLibrary</packageId>
+            <displayName>Ancot Library</displayName>
+            <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2988801276</steamWorkshopUrl>
+        </li>
+        <li>
+            <packageId>MelonDove.WolfeinRace</packageId>
+            <displayName>Wolfein Race</displayName>
+        </li>
+        <li>
+            <packageId>Ariandel.AriandelLibrary</packageId>
+            <displayName>Ariandel Library</displayName>
+            <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3665997350</steamWorkshopUrl>
+        </li>
+    </modDependencies>
+    <description>
+[h1]社长 OC 计划[/h1]
 
-[b]这是一个 RimWorld 模组模板。[/b]
-您可以在此基础上开发您的模组功能。
+[b]为 Wolfein Race 接入固定特殊角色“天狼·卢卡尔（社长）”。[/b]
 
-[h2]功能特性[/h2]
-- 包含基础的 Mod 设置菜单
-- 包含 Harmony 补丁示例 (如需要)
-- 包含 Defs 定义示例
-- 自动编译脚本
+[h2]当前已落地内容[/h2]
+- 社长基础 PawnKind 定义
+- 固定姓名、昵称与特殊角色管理器接入
+- 专属特质“狂绅士”
+- 挂载 Ariandel 特殊角色框架，并接入 Wolfein 页签
 
-[h2]如何使用[/h2]
-1. 修改 source 目录下的 C# 代码
-2. 修改 Defs 目录下的 XML 定义
-3. 运行 deploy.ps1 进行编译和部署
-	</description>
+[h2]开发阶段说明[/h2]
+- 当前版本优先搭建角色本体与框架接入
+- 事件、专属装备、技能与演出将继续补完
+    </description>
 </ModMetaData>
