@@ -33,7 +33,7 @@ namespace TempProject
                 return;
             }
 
-            GenDraw.DrawFieldEdges(StartDamageCells(caster, target.Cell));
+            GenDraw.DrawFieldEdges(DashCollisionCells(caster, target.Cell));
             GenDraw.DrawFieldEdges(LandingDamageCells(map, target.Cell));
         }
 
@@ -120,28 +120,22 @@ namespace TempProject
             }
         }
 
-        public void LaunchDraggedVictims(IntVec3 destination)
+        public void LaunchDraggedVictim(Pawn victim, IntVec3 origin, IntVec3 destination, List<IntVec3> landingCells)
         {
             Pawn caster = parent.pawn;
             Map map = caster?.MapHeld;
-            if (caster == null || map == null)
+            if (caster == null || map == null || victim == null || !victim.Spawned || victim.Dead)
             {
                 return;
             }
 
-            List<IntVec3> landingCells = LandingDamageCells(map, destination);
-            landingCells.Remove(destination);
-            List<Pawn> victims = StartDamageTargets(caster, destination).OfType<Pawn>().Where(p => p.Spawned && !p.Dead).Distinct().ToList();
-            for (int i = 0; i < victims.Count; i++)
+            Rot4 facing = ResolveFacing(destination - origin, caster.Rotation);
+            IntVec3 landingCell = ResolveDraggedVictimCell(map, origin, destination, facing, victim, landingCells);
+            ThingDef flyerDef = DefDatabase<ThingDef>.GetNamedSilentFail("CEO_GiantCrushVictimFlyer");
+            CEOImpactPawnFlyer flyer = CEOImpactPawnFlyer.MakeFlyer(flyerDef, victim, landingCell, DefDatabase<SoundDef>.GetNamedSilentFail("Explosion_Bomb"));
+            if (flyer != null)
             {
-                Pawn victim = victims[i];
-                IntVec3 landingCell = ResolveDraggedVictimCell(map, destination, landingCells);
-                ThingDef flyerDef = DefDatabase<ThingDef>.GetNamedSilentFail("CEO_GiantCrushVictimFlyer");
-                CEOImpactPawnFlyer flyer = CEOImpactPawnFlyer.MakeFlyer(flyerDef, victim, landingCell, DefDatabase<SoundDef>.GetNamedSilentFail("Explosion_Bomb"));
-                if (flyer != null)
-                {
-                    GenSpawn.Spawn(flyer, victim.Position, map);
-                }
+                GenSpawn.Spawn(flyer, victim.Position, map);
             }
         }
 
@@ -168,6 +162,11 @@ namespace TempProject
             }
         }
 
+        public List<IntVec3> GetLandingDamageCells(IntVec3 landingCell)
+        {
+            return LandingDamageCells(parent.pawn.MapHeld, landingCell);
+        }
+
         private List<IntVec3> LandingDamageCells(Map map, IntVec3 landingCell)
         {
             List<IntVec3> cells = new List<IntVec3>();
@@ -182,8 +181,17 @@ namespace TempProject
             return cells;
         }
 
-        private IntVec3 ResolveDraggedVictimCell(Map map, IntVec3 destination, List<IntVec3> landingCells)
+        private IntVec3 ResolveDraggedVictimCell(Map map, IntVec3 origin, IntVec3 destination, Rot4 facing, Pawn victim, List<IntVec3> landingCells)
         {
+            IntVec3 right = new IntVec3(facing.FacingCell.z, 0, -facing.FacingCell.x);
+            int lateralOffset = Mathf.Clamp((victim.Position.x - origin.x) * right.x + (victim.Position.z - origin.z) * right.z, -1, 1);
+            IntVec3 preferredCell = destination + right * lateralOffset;
+            if (preferredCell.InBounds(map) && preferredCell.Walkable(map) && preferredCell.GetFirstPawn(map) == null)
+            {
+                landingCells.Remove(preferredCell);
+                return preferredCell;
+            }
+
             for (int i = 0; i < landingCells.Count; i++)
             {
                 IntVec3 cell = landingCells[i];
@@ -319,7 +327,63 @@ namespace TempProject
             return cells;
         }
 
-        private static Rot4 ResolveFacing(IntVec3 delta, Rot4 fallback)
+        private List<IntVec3> DashCollisionCells(Pawn caster, IntVec3 destination)
+        {
+            return DashCollisionCells(caster.MapHeld, caster.Position, destination, ResolveFacing(destination - caster.Position, caster.Rotation));
+        }
+
+        internal static List<IntVec3> DashCollisionCells(Map map, IntVec3 origin, IntVec3 destination, Rot4 facing)
+        {
+            List<IntVec3> cells = new List<IntVec3>();
+            HashSet<IntVec3> uniqueCells = new HashSet<IntVec3>();
+            if (map == null)
+            {
+                return cells;
+            }
+
+            IntVec3 right = new IntVec3(facing.FacingCell.z, 0, -facing.FacingCell.x);
+            foreach (IntVec3 lineCell in GenSight.PointsOnLineOfSight(origin, destination))
+            {
+                for (int offset = -1; offset <= 1; offset++)
+                {
+                    IntVec3 cell = lineCell + right * offset;
+                    if (!cell.InBounds(map) || !uniqueCells.Add(cell))
+                    {
+                        continue;
+                    }
+
+                    cells.Add(cell);
+                }
+            }
+
+            return cells;
+        }
+
+        internal static IEnumerable<Pawn> PawnsInDashCollisionBand(Map map, IntVec3 center, Rot4 facing)
+        {
+            if (map == null)
+            {
+                yield break;
+            }
+
+            IntVec3 right = new IntVec3(facing.FacingCell.z, 0, -facing.FacingCell.x);
+            for (int offset = -1; offset <= 1; offset++)
+            {
+                IntVec3 cell = center + right * offset;
+                if (!cell.InBounds(map))
+                {
+                    continue;
+                }
+
+                Pawn pawn = cell.GetFirstPawn(map);
+                if (pawn != null)
+                {
+                    yield return pawn;
+                }
+            }
+        }
+
+        internal static Rot4 ResolveFacing(IntVec3 delta, Rot4 fallback)
         {
             if (delta.x == 0 && delta.z == 0)
             {

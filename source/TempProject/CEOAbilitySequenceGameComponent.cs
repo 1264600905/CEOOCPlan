@@ -67,7 +67,6 @@ namespace TempProject
                 {
                     crush.Caster.rotationTracker.FaceCell(crush.Target.Cell);
                     crush.Comp?.ApplyStartDamage(crush.Target.Cell);
-                    crush.Comp?.LaunchDraggedVictims(crush.Target.Cell);
                     JumpUtility.DoJump(crush.Caster, crush.Target, null, crush.VerbProps, crush.Ability, crush.Target, crush.FlyerDef);
                     crush.Launched = true;
                 }
