@@ -5,7 +5,7 @@
     <defName>CEO_Mote_ReflectShieldImpact</defName>
     <label>mote</label>
     <category>Mote</category>
-    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
     <thingClass>TempProject.Mote_CEOAnimated</thingClass>
     <isSaveable>false</isSaveable>
     <tickerType>Normal</tickerType>
@@ -49,16 +49,20 @@
     </graphicData>
     <mote>
       <solidTime>130</solidTime>
-      <fadeInTime>0.01</fadeInTime>
-      <fadeOutTime>0.01</fadeOutTime>
+      <fadeInTime>0</fadeInTime>
+      <fadeOutTime>0</fadeOutTime>
     </mote>
     <modExtensions>
       <li Class="TempProject.CEOAnimatedMoteExtension">
         <fps>7.5</fps>
-        <drawSize>1.04</drawSize>
+        <drawSize>1.2</drawSize>
         <loop>true</loop>
         <framePaths>
-          <li>CEO/Effects/LeapBoost/Slash_c</li>
+          <li>CEO/Effects/LeapBoost/Chassis1</li>
+          <li>CEO/Effects/LeapBoost/Chassis2</li>
+          <li>CEO/Effects/LeapBoost/Chassis3</li>
+          <li>CEO/Effects/LeapBoost/Chassis4</li>
+          <li>CEO/Effects/LeapBoost/Chassis5</li>
         </framePaths>
       </li>
     </modExtensions>
