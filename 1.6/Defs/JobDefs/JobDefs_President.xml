@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <JobDef ParentName="CastAbilityOnThing">
+    <defName>CEO_CastExterminationSlash</defName>
+    <driverClass>TempProject.JobDriver_CEOExterminationSlash</driverClass>
+  </JobDef>
+
+  <JobDef>
+    <defName>CEO_ExterminationSlashLock</defName>
+    <driverClass>TempProject.JobDriver_CEOExterminationSlashLock</driverClass>
+    <reportString>锁定灭族切割动作中。</reportString>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+
+</Defs>

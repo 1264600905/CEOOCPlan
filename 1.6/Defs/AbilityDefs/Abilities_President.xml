@@ -41,6 +41,7 @@
     <hostile>true</hostile>
     <ai_IsOffensive>true</ai_IsOffensive>
     <aiCanUse>true</aiCanUse>
+    <jobDef>CEO_CastExterminationSlash</jobDef>
     <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
     <verbProperties>
       <verbClass>Verb_CastAbility</verbClass>

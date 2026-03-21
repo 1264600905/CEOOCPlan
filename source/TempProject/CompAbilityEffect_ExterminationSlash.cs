@@ -2,13 +2,13 @@ using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace TempProject
 {
     public class CompAbilityEffect_ExterminationSlash : CompAbilityEffect
     {
         private readonly List<IntVec3> tmpCells = new List<IntVec3>();
-        private readonly HashSet<Thing> tmpTargets = new HashSet<Thing>();
 
         private new CompProperties_AbilityExterminationSlash Props => (CompProperties_AbilityExterminationSlash)props;
 
@@ -26,30 +26,18 @@ namespace TempProject
             if (cells.Count > 0)
             {
                 Vector3 effectCenter = (target.IsValid && target.Cell.IsValid ? target.Cell : cells[cells.Count / 2]).ToVector3Shifted();
+                Rot4 facing = ResolveFacing((target.IsValid && target.Cell.IsValid ? target.Cell : cells[cells.Count / 2]) - Caster.Position, Caster.Rotation);
                 float rotation = Caster.DrawPos.AngleToFlat(effectCenter) + 270f;
                 CEOEffectUtility.SpawnStaticMote("CEO_Mote_ExterminationSlash", map, effectCenter, 0.7f, rotation);
-            }
-
-            tmpTargets.Clear();
-
-            for (int i = 0; i < cells.Count; i++)
-            {
-                IntVec3 cell = cells[i];
-                FleckMaker.ThrowDustPuff(cell.ToVector3Shifted(), map, 1.2f);
-                List<Thing> things = cell.GetThingList(map);
-                for (int j = 0; j < things.Count; j++)
+                CEOAbilitySequenceGameComponent controller = Current.Game?.GetComponent<CEOAbilitySequenceGameComponent>();
+                if (controller != null)
                 {
-                    Thing thing = things[j];
-                    if (!CanDamage(thing))
-                    {
-                        continue;
-                    }
-
-                    if (tmpTargets.Add(thing))
-                    {
-                        thing.TakeDamage(new DamageInfo(Props.damageDef, Props.damageAmount, Props.armorPenetration, -1f, Caster));
-                    }
+                    List<Thing> damageTargets = CollectDamageTargets(cells);
+                    LogUtils.RuntimeMessage($"[ExterminationSlash.Damage] queue caster={Caster.LabelShortCap} damageDef={Props.damageDef?.defName ?? "null"} damage={Props.damageAmount} ap={Props.armorPenetration} cells={cells.Count} targets={damageTargets.Count}");
+                    controller.QueueExterminationSlash(Caster, cells, damageTargets, Props.damageDef, Props.damageAmount, Props.armorPenetration, Props.damageFrameIndex);
                 }
+
+                QueueLockJob(target);
             }
 
             base.Apply(target, dest);
@@ -76,7 +64,7 @@ namespace TempProject
                 for (int j = 0; j < things.Count; j++)
                 {
                     Thing thing = things[j];
-                    if (CanDamage(thing))
+                    if (CanDamage(Caster, thing))
                     {
                         foundHostile = true;
                         break;
@@ -142,27 +130,91 @@ namespace TempProject
             return tmpCells;
         }
 
-        private bool CanDamage(Thing thing)
+        internal static void ApplyDamage(Pawn caster, IEnumerable<IntVec3> cells, IEnumerable<Thing> targets, DamageDef damageDef, int damageAmount, float armorPenetration)
         {
-            if (thing == null || thing == Caster || thing.Destroyed || !thing.def.useHitPoints)
+            Map map = caster?.MapHeld;
+            if (map == null)
+            {
+                LogUtils.RuntimeMessage("[ExterminationSlash.Damage] abort map=null");
+                return;
+            }
+
+            if (damageDef == null)
+            {
+                LogUtils.RuntimeMessage($"[ExterminationSlash.Damage] abort caster={caster?.LabelShortCap ?? "null"} damageDef=null");
+                return;
+            }
+
+            HashSet<Thing> damagedTargets = new HashSet<Thing>();
+            int snapshotHits = 0;
+            int areaHits = 0;
+            if (targets != null)
+            {
+                foreach (Thing thing in targets)
+                {
+                    if (!CanDamage(caster, thing) || !damagedTargets.Add(thing))
+                    {
+                        continue;
+                    }
+
+                    thing.TakeDamage(new DamageInfo(damageDef, damageAmount, armorPenetration, -1f, caster));
+                    snapshotHits++;
+                    LogUtils.RuntimeMessage($"[ExterminationSlash.Damage] snapshot-hit target={thing.LabelCap} pos={thing.PositionHeld} damage={damageAmount}");
+                }
+            }
+
+            foreach (IntVec3 cell in cells)
+            {
+                FleckMaker.ThrowDustPuff(cell.ToVector3Shifted(), map, 1.2f);
+                List<Thing> things = cell.GetThingList(map);
+                for (int i = 0; i < things.Count; i++)
+                {
+                    Thing thing = things[i];
+                    if (!CanDamage(caster, thing) || !damagedTargets.Add(thing))
+                    {
+                        continue;
+                    }
+
+                    thing.TakeDamage(new DamageInfo(damageDef, damageAmount, armorPenetration, -1f, caster));
+                    areaHits++;
+                    LogUtils.RuntimeMessage($"[ExterminationSlash.Damage] area-hit target={thing.LabelCap} cell={cell} damage={damageAmount}");
+                }
+            }
+
+            LogUtils.RuntimeMessage($"[ExterminationSlash.Damage] applied caster={caster.LabelShortCap} snapshotHits={snapshotHits} areaHits={areaHits} total={damagedTargets.Count}");
+        }
+
+        internal static bool CanDamage(Pawn caster, Thing thing)
+        {
+            if (thing == null || thing == caster || thing.Destroyed)
             {
                 return false;
             }
 
             if (thing is Pawn pawn)
             {
-                return pawn.HostileTo(Caster);
+                if (pawn.Faction != null && caster.Faction != null && pawn.Faction == caster.Faction)
+                {
+                    return false;
+                }
+
+                return true;
             }
 
-            if (thing.Faction != null && Caster.Faction != null)
+            if (!thing.def.useHitPoints)
             {
-                return thing.HostileTo(Caster);
+                return false;
+            }
+
+            if (thing.Faction != null && caster.Faction != null)
+            {
+                return thing.Faction != caster.Faction;
             }
 
             return thing.def.category == ThingCategory.Building;
         }
 
-        private static Rot4 ResolveFacing(IntVec3 delta, Rot4 fallback)
+        internal static Rot4 ResolveFacing(IntVec3 delta, Rot4 fallback)
         {
             if (delta.x == 0 && delta.z == 0)
             {
@@ -175,6 +227,49 @@ namespace TempProject
             }
 
             return delta.z >= 0 ? Rot4.North : Rot4.South;
+        }
+
+        private void QueueLockJob(LocalTargetInfo target)
+        {
+            if (Caster?.jobs == null || !target.IsValid)
+            {
+                return;
+            }
+
+            Job lockJob = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("CEO_ExterminationSlashLock"), target);
+            lockJob.playerForced = true;
+            Caster.jobs.TryTakeOrderedJob(lockJob, JobTag.Misc, requestQueueing: true);
+        }
+
+        private List<Thing> CollectDamageTargets(List<IntVec3> cells)
+        {
+            List<Thing> targets = new List<Thing>();
+            HashSet<Thing> uniqueTargets = new HashSet<Thing>();
+            Map map = Caster.MapHeld;
+            if (map == null)
+            {
+                LogUtils.RuntimeMessage("[ExterminationSlash.Damage] collect abort map=null");
+                return targets;
+            }
+
+            for (int i = 0; i < cells.Count; i++)
+            {
+                List<Thing> things = cells[i].GetThingList(map);
+                for (int j = 0; j < things.Count; j++)
+                {
+                    Thing thing = things[j];
+                    if (!CanDamage(Caster, thing) || !uniqueTargets.Add(thing))
+                    {
+                        continue;
+                    }
+
+                    targets.Add(thing);
+                    LogUtils.RuntimeMessage($"[ExterminationSlash.Damage] collect target={thing.LabelCap} pos={thing.PositionHeld} cell={cells[i]}");
+                }
+            }
+
+            LogUtils.RuntimeMessage($"[ExterminationSlash.Damage] collect done caster={Caster.LabelShortCap} targets={targets.Count}");
+            return targets;
         }
     }
 }

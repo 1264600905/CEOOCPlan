@@ -23,7 +23,7 @@
     </mote>
     <modExtensions>
       <li Class="TempProject.CEOAnimatedMoteExtension">
-        <fps>18</fps>
+        <fps>36</fps>
         <drawSize>3.2</drawSize>
         <framePaths>
           <li>CEO/Effects/ExterminationSlash/01</li>

@@ -1,0 +1,60 @@
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+using Verse.AI;
+
+namespace TempProject
+{
+    public class JobDriver_CEOExterminationSlash : JobDriver_CastAbility
+    {
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDespawnedOrNull(TargetIndex.A);
+            this.FailOn(() => !job.ability.CanCast && !job.ability.Casting);
+            AddFinishAction(delegate
+            {
+                if (job.ability != null && job.def.abilityCasting)
+                {
+                    job.ability.StartCooldown(job.ability.def.cooldownTicksRange.RandomInRange);
+                }
+            });
+
+            Toil stop = ToilMaker.MakeToil("CEOExterminationSlashStop");
+            stop.initAction = delegate
+            {
+                pawn.pather.StopDead();
+            };
+            stop.defaultCompleteMode = ToilCompleteMode.Instant;
+            yield return stop;
+
+            Toil cast = Toils_Combat.CastVerb(TargetIndex.A, TargetIndex.B, canHitNonTargetPawns: false);
+            cast.handlingFacing = true;
+            cast.initAction = (System.Action)System.Delegate.Combine(cast.initAction, (System.Action)delegate
+            {
+                pawn.pather.StopDead();
+            });
+            cast.tickAction = (System.Action)System.Delegate.Combine(cast.tickAction, (System.Action)delegate
+            {
+                ForceFaceCurrentTarget();
+            });
+            if (job.ability != null && job.ability.def.showCastingProgressBar && job.verbToUse != null)
+            {
+                cast.WithProgressBar(TargetIndex.A, () => job.verbToUse.WarmupProgress);
+            }
+            yield return cast;
+        }
+
+        private void ForceFaceCurrentTarget()
+        {
+            LocalTargetInfo target = job.GetTarget(TargetIndex.A);
+            if (!target.IsValid)
+            {
+                return;
+            }
+
+            IntVec3 faceCell = target.Cell.IsValid ? target.Cell : target.Thing.PositionHeld;
+            pawn.rotationTracker.FaceCell(faceCell);
+        }
+
+    }
+}

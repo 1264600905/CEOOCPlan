@@ -30,7 +30,7 @@ namespace TempProject
                     return base.EndOfLife;
                 }
 
-                return CurrentFrameIndex() >= ext.framePaths.Count;
+                return base.EndOfLife && CurrentFrameIndex() >= ext.framePaths.Count;
             }
         }
 
@@ -52,6 +52,10 @@ namespace TempProject
             if (ext.loop)
             {
                 frameIndex %= ext.framePaths.Count;
+            }
+            else if (frameIndex >= ext.framePaths.Count)
+            {
+                frameIndex = ext.framePaths.Count - 1;
             }
 
             if (frameIndex < 0 || frameIndex >= ext.framePaths.Count)

@@ -39,8 +39,8 @@ DISABLED_SPEC_SUFFIX = ".logsyncruntest.disabled"
 READY_SIGNAL = "[LogSyncMod] RUNTIME_READY_TO_CLOSE"
 AUTO_TEST_READY_SIGNAL = "[LogSyncAutoTest] COMPLETED"
 
-# 默认不改动当前配置中的 keywords。
-DEFAULT_LOG_KEYWORDS = ["LogSyncMod", "CEOOCPlan"]
+# 默认写入当前排障需要的关键词，优先捕获灭族切割相关日志。
+DEFAULT_LOG_KEYWORDS = ["ExterminationSlash", "CEOOCPlan", "LogSyncMod"]
 
 # Steam 启动检测超时时间 (秒)：
 # 通过 steam:// 协议拉起游戏后，最多等待这么久让 RimWorld 进程出现；否则视为 Steam 启动失败，改为直接执行 exe。
