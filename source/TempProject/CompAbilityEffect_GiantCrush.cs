@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace TempProject
 {
@@ -13,20 +15,25 @@ namespace TempProject
             Pawn caster = parent.pawn;
             if (caster.MapHeld != null)
             {
-                CEOEffectUtility.SpawnStaticMote("CEO_Mote_GiantCrushStart", caster.MapHeld, caster.DrawPos + caster.Rotation.FacingCell.ToVector3() * 0.8f, 1f, caster.DrawPos.AngleToFlat(target.Cell.ToVector3Shifted()));
-            }
-
-            foreach (Pawn pawn in PawnsToStun(caster, target.Cell))
-            {
-                if (pawn == null || !pawn.HostileTo(caster))
-                {
-                    continue;
-                }
-
-                pawn.stances.stunner.StunFor(Props.stunTicks, caster, addBattleLog: false, showMote: true);
+                Rot4 facing = ResolveFacing(target.Cell - caster.Position, caster.Rotation);
+                caster.rotationTracker.FaceCell(caster.Position + facing.FacingCell);
+                CEOEffectUtility.SpawnStaticMote("CEO_Mote_GiantCrushStart", caster.MapHeld, caster.DrawPos + facing.FacingCell.ToVector3() * 0.8f, 1f, caster.DrawPos.AngleToFlat(target.Cell.ToVector3Shifted()));
             }
 
             base.Apply(target, dest);
+        }
+
+        public override void DrawEffectPreview(LocalTargetInfo target)
+        {
+            Pawn caster = parent.pawn;
+            Map map = caster?.MapHeld;
+            if (map == null || !target.IsValid)
+            {
+                return;
+            }
+
+            GenDraw.DrawFieldEdges(StartDamageCells(caster, target.Cell));
+            GenDraw.DrawFieldEdges(LandingDamageCells(map, target.Cell));
         }
 
         public void OnJumpCompleted(IntVec3 origin, LocalTargetInfo target)
@@ -39,22 +46,16 @@ namespace TempProject
             }
 
             IntVec3 landingCell = caster.Position;
-            CEOEffectUtility.SpawnStaticMote("CEO_Mote_GiantCrushLand", map, landingCell.ToVector3Shifted(), 1f);
+            caster.rotationTracker.FaceCell(landingCell + ResolveFacing(landingCell - origin, caster.Rotation).FacingCell);
+            CEOEffectUtility.SpawnStaticMote("CEO_Mote_GiantCrushLand", map, landingCell.ToVector3Shifted(), 1f, 0f);
             FleckMaker.ThrowDustPuff(landingCell.ToVector3Shifted(), map, 2.2f);
-            GenExplosion.DoExplosion(
-                landingCell,
-                map,
-                Props.explosionRadius,
-                Props.explosionDamageDef,
-                caster,
-                Props.explosionDamage,
-                armorPenetration: 0.4f,
-                applyDamageToExplosionCellsNeighbors: true);
+            DefDatabase<SoundDef>.GetNamedSilentFail("Explosion_Bomb")?.PlayOneShot(new TargetInfo(landingCell, map));
+            ApplyLandingDamage(caster, map, landingCell);
         }
 
         public override bool AICanTargetNow(LocalTargetInfo target)
         {
-            foreach (Pawn pawn in PawnsToStun(parent.pawn, target.Cell))
+            foreach (Pawn pawn in PawnsNearStart(parent.pawn, target.Cell))
             {
                 if (pawn != null && pawn.HostileTo(parent.pawn))
                 {
@@ -103,7 +104,55 @@ namespace TempProject
             return false;
         }
 
-        private static IEnumerable<Pawn> PawnsToStun(Pawn caster, IntVec3 destination)
+        public void ApplyStartDamage(IntVec3 destination)
+        {
+            Pawn caster = parent.pawn;
+            Map map = caster?.MapHeld;
+            if (caster == null || map == null)
+            {
+                return;
+            }
+
+            foreach (Thing target in StartDamageTargets(caster, destination))
+            {
+                target.TakeDamage(new DamageInfo(Props.explosionDamageDef, Props.startDamage, 0.4f, -1f, caster));
+            }
+        }
+
+        private void ApplyLandingDamage(Pawn caster, Map map, IntVec3 landingCell)
+        {
+            HashSet<Thing> damagedTargets = new HashSet<Thing>();
+            foreach (IntVec3 cell in LandingDamageCells(map, landingCell))
+            {
+                List<Thing> things = cell.GetThingList(map);
+                for (int i = 0; i < things.Count; i++)
+                {
+                    Thing thing = things[i];
+                    if (!CompAbilityEffect_ExterminationSlash.CanDamage(caster, thing) || !damagedTargets.Add(thing))
+                    {
+                        continue;
+                    }
+
+                    thing.TakeDamage(new DamageInfo(Props.explosionDamageDef, Props.explosionDamage, 0.4f, -1f, caster));
+                }
+            }
+        }
+
+        private List<IntVec3> LandingDamageCells(Map map, IntVec3 landingCell)
+        {
+            List<IntVec3> cells = new List<IntVec3>();
+            foreach (IntVec3 cell in GenRadial.RadialCellsAround(landingCell, Props.explosionRadius, useCenter: true))
+            {
+                if (cell.InBounds(map))
+                {
+                    cells.Add(cell);
+                }
+            }
+
+            return cells;
+        }
+
+        private static IEnumerable<Pawn> PawnsNearStart(Pawn caster, IntVec3 destination)
         {
             IntVec3 origin = caster.Position;
             Rot4 facing = ResolveFacing(destination - origin, caster.Rotation);
@@ -138,6 +187,66 @@ namespace TempProject
                     yield return pawn;
                 }
             }
+        }
+
+        private IEnumerable<Thing> StartDamageTargets(Pawn caster, IntVec3 destination)
+        {
+            HashSet<Thing> targets = new HashSet<Thing>();
+            Map map = caster.MapHeld;
+            if (map == null)
+            {
+                yield break;
+            }
+
+            foreach (IntVec3 cell in StartDamageCells(caster, destination))
+            {
+                if (!cell.InBounds(map))
+                {
+                    continue;
+                }
+
+                List<Thing> things = cell.GetThingList(map);
+                for (int i = 0; i < things.Count; i++)
+                {
+                    Thing thing = things[i];
+                    if (!CompAbilityEffect_ExterminationSlash.CanDamage(caster, thing) || !targets.Add(thing))
+                    {
+                        continue;
+                    }
+
+                    yield return thing;
+                }
+            }
+        }
+
+        private List<IntVec3> StartDamageCells(Pawn caster, IntVec3 destination)
+        {
+            List<IntVec3> cells = new List<IntVec3>();
+            Map map = caster.MapHeld;
+            if (map == null)
+            {
+                return cells;
+            }
+
+            IntVec3 origin = caster.Position;
+            Rot4 facing = ResolveFacing(destination - origin, caster.Rotation);
+            IntVec3 forward = facing.FacingCell;
+            IntVec3 right = new IntVec3(forward.z, 0, -forward.x);
+
+            for (int depth = 1; depth <= 3; depth++)
+            {
+                IntVec3 rowCenter = origin + forward * depth;
+                for (int offset = -1; offset <= 1; offset++)
+                {
+                    IntVec3 cell = rowCenter + right * offset;
+                    if (cell.InBounds(map))
+                    {
+                        cells.Add(cell);
+                    }
+                }
+            }
+
+            return cells;
         }
 
         private static Rot4 ResolveFacing(IntVec3 delta, Rot4 fallback)

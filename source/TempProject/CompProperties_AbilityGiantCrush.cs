@@ -8,6 +8,7 @@ namespace TempProject
         public int stunTicks = 45;
         public float jumpRange = 7.9f;
         public float explosionRadius = 1.5f;
+        public int startDamage = 20;
         public int explosionDamage = 35;
         public DamageDef explosionDamageDef;
 

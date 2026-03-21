@@ -58,21 +58,13 @@
     </mote>
     <modExtensions>
       <li Class="TempProject.CEOAnimatedMoteExtension">
-        <fps>18</fps>
+        <fps>9</fps>
         <drawSize>3.8</drawSize>
         <framePaths>
-          <li>CEO/Effects/GiantCrush/01</li>
-          <li>CEO/Effects/GiantCrush/02</li>
-          <li>CEO/Effects/GiantCrush/03</li>
-          <li>CEO/Effects/GiantCrush/04</li>
-          <li>CEO/Effects/GiantCrush/05</li>
-          <li>CEO/Effects/GiantCrush/06</li>
-          <li>CEO/Effects/GiantCrush/07</li>
-          <li>CEO/Effects/GiantCrush/08</li>
-          <li>CEO/Effects/GiantCrush/09</li>
+          <li>CEO/Effects/GiantCrush/7</li>
+          <li>CEO/Effects/GiantCrush/8</li>
+          <li>CEO/Effects/GiantCrush/9</li>
           <li>CEO/Effects/GiantCrush/10</li>
-          <li>CEO/Effects/GiantCrush/11</li>
-          <li>CEO/Effects/GiantCrush/12</li>
         </framePaths>
       </li>
     </modExtensions>
@@ -100,7 +92,7 @@
     </mote>
     <modExtensions>
       <li Class="TempProject.CEOAnimatedMoteExtension">
-        <fps>18</fps>
+        <fps>9</fps>
         <drawSize>4.4</drawSize>
         <framePaths>
           <li>CEO/Effects/GiantCrush/13</li>

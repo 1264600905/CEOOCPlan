@@ -65,7 +65,7 @@
   <AbilityDef>
     <defName>CEO_GiantCrush</defName>
     <label>巨人压杀</label>
-    <description>先以爪击压制面前目标，再高速冲向目标点，在落点引发一次 3x3 的冲击爆炸。</description>
+    <description>面朝施法方向蓄势后突进，起手斩开前方目标并在落点引发重压冲击，对范围内非本阵营单位造成两段爆炸伤害。</description>
     <iconPath>CEO/Abilities/GiantCrush</iconPath>
     <cooldownTicksRange>360</cooldownTicksRange>
     <hostile>true</hostile>
@@ -74,11 +74,11 @@
     <jobDef>CastJump</jobDef>
     <verbProperties>
       <verbClass>TempProject.Verb_CastAbilityGiantCrushJump</verbClass>
-      <range>7.9</range>
+      <range>15</range>
       <warmupTime>0.2</warmupTime>
       <flightEffecterDef>Wolfein_Sprint</flightEffecterDef>
       <soundCast>Psycast_Skip_Entry</soundCast>
-      <soundLanding>Psycast_Skip_Exit</soundLanding>
+      <soundLanding>Explosion_Bomb</soundLanding>
       <targetParams>
         <canTargetLocations>true</canTargetLocations>
         <canTargetPawns>true</canTargetPawns>
@@ -87,9 +87,10 @@
     <comps>
       <li Class="TempProject.CompProperties_AbilityGiantCrush">
         <stunTicks>45</stunTicks>
-        <jumpRange>7.9</jumpRange>
+        <jumpRange>15</jumpRange>
+        <startDamage>20</startDamage>
         <explosionRadius>1.5</explosionRadius>
-        <explosionDamage>35</explosionDamage>
+        <explosionDamage>40</explosionDamage>
         <explosionDamageDef>Bomb</explosionDamageDef>
       </li>
     </comps>

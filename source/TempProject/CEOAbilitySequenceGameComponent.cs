@@ -8,8 +8,10 @@ namespace TempProject
     public class CEOAbilitySequenceGameComponent : GameComponent
     {
         private const string ExterminationSlashMoteDefName = "CEO_Mote_ExterminationSlash";
+        private const string GiantCrushStartMoteDefName = "CEO_Mote_GiantCrushStart";
 
         private readonly List<PendingExterminationSlash> pendingSlashes = new List<PendingExterminationSlash>();
+        private readonly List<PendingGiantCrush> pendingGiantCrushes = new List<PendingGiantCrush>();
 
         public CEOAbilitySequenceGameComponent(Game game)
         {
@@ -17,7 +19,7 @@ namespace TempProject
 
         public override void GameComponentTick()
         {
-            if (pendingSlashes.Count == 0)
+            if (pendingSlashes.Count == 0 && pendingGiantCrushes.Count == 0)
             {
                 return;
             }
@@ -43,6 +45,33 @@ namespace TempProject
                 {
                     pendingSlashes.RemoveAt(i);
                 }
+            }
+
+            for (int i = pendingGiantCrushes.Count - 1; i >= 0; i--)
+            {
+                PendingGiantCrush crush = pendingGiantCrushes[i];
+                if (crush.Caster == null || crush.Caster.Destroyed || crush.Caster.MapHeld == null)
+                {
+                    pendingGiantCrushes.RemoveAt(i);
+                    continue;
+                }
+
+                if (currentTick < crush.LaunchTick)
+                {
+                    crush.Caster.pather?.StopDead();
+                    crush.Caster.rotationTracker.FaceCell(crush.Target.Cell);
+                    continue;
+                }
+
+                if (!crush.Launched)
+                {
+                    crush.Caster.rotationTracker.FaceCell(crush.Target.Cell);
+                    crush.Comp?.ApplyStartDamage(crush.Target.Cell);
+                    JumpUtility.DoJump(crush.Caster, crush.Target, null, crush.VerbProps, crush.Ability, crush.Target, crush.FlyerDef);
+                    crush.Launched = true;
+                }
+
+                pendingGiantCrushes.RemoveAt(i);
             }
         }
 
@@ -95,6 +124,26 @@ namespace TempProject
             return releaseTicks;
         }
 
+        public void QueueGiantCrush(Pawn caster, LocalTargetInfo target, Ability ability, VerbProperties verbProps, ThingDef flyerDef)
+        {
+            if (caster?.MapHeld == null || !target.IsValid)
+            {
+                return;
+            }
+
+            GetGiantCrushLaunchTiming(out int launchDelayTicks);
+            pendingGiantCrushes.Add(new PendingGiantCrush
+            {
+                Caster = caster,
+                Target = target,
+                Ability = ability,
+                VerbProps = verbProps,
+                FlyerDef = flyerDef,
+                Comp = ability?.CompOfType<CompAbilityEffect_GiantCrush>(),
+                LaunchTick = Find.TickManager.TicksGame + launchDelayTicks
+            });
+        }
+
         public static void GetSlashTiming(int damageFrameIndex, out int damageDelayTicks, out int releaseTicks)
         {
             ThingDef moteDef = DefDatabase<ThingDef>.GetNamedSilentFail(ExterminationSlashMoteDefName);
@@ -116,6 +165,22 @@ namespace TempProject
             releaseTicks = Mathf.Max(damageDelayTicks + 1, Mathf.Max(animationTicks, moteLifetimeTicks) + 1);
         }
 
+        private static void GetGiantCrushLaunchTiming(out int launchDelayTicks)
+        {
+            ThingDef moteDef = DefDatabase<ThingDef>.GetNamedSilentFail(GiantCrushStartMoteDefName);
+            CEOAnimatedMoteExtension ext = moteDef?.GetModExtension<CEOAnimatedMoteExtension>();
+            int frameCount = ext?.framePaths?.Count ?? 0;
+            float fps = ext?.fps ?? 0f;
+            if (frameCount <= 0 || fps <= 0f)
+            {
+                launchDelayTicks = 7;
+                return;
+            }
+
+            int launchFrameIndex = Mathf.Clamp(1, 0, frameCount - 1);
+            launchDelayTicks = Mathf.Max(1, Mathf.CeilToInt((launchFrameIndex / fps) * 60f));
+        }
+
         private class PendingExterminationSlash
         {
             public Pawn Caster;
@@ -127,6 +192,18 @@ namespace TempProject
             public int DamageTick;
             public int ReleaseTick;
             public bool DamageApplied;
+        }
+
+        private class PendingGiantCrush
+        {
+            public Pawn Caster;
+            public LocalTargetInfo Target;
+            public Ability Ability;
+            public VerbProperties VerbProps;
+            public ThingDef FlyerDef;
+            public CompAbilityEffect_GiantCrush Comp;
+            public int LaunchTick;
+            public bool Launched;
         }
     }
 }
