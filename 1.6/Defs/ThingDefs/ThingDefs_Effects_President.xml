@@ -55,14 +55,13 @@
     <modExtensions>
       <li Class="TempProject.CEOAnimatedMoteExtension">
         <fps>7.5</fps>
-        <drawSize>1.2</drawSize>
+        <drawSize>1.0</drawSize>
         <loop>true</loop>
         <framePaths>
-          <li>CEO/Effects/LeapBoost/Chassis1</li>
-          <li>CEO/Effects/LeapBoost/Chassis2</li>
-          <li>CEO/Effects/LeapBoost/Chassis3</li>
-          <li>CEO/Effects/LeapBoost/Chassis4</li>
-          <li>CEO/Effects/LeapBoost/Chassis5</li>
+          <li>CEO/Effects/LeapBoost/Aura1</li>
+          <li>CEO/Effects/LeapBoost/Aura2</li>
+          <li>CEO/Effects/LeapBoost/Aura3</li>
+          <li>CEO/Effects/LeapBoost/Aura4</li>
         </framePaths>
       </li>
     </modExtensions>

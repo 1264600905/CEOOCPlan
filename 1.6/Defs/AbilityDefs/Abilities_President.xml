@@ -211,8 +211,8 @@
       <li Class="TempProject.HediffCompProperties_LeapOrbit">
         <moteDefName>CEO_Mote_LeapOrbit</moteDefName>
         <spawnIntervalTicks>60</spawnIntervalTicks>
-        <scale>1.125</scale>
-        <offset>(0,0,0)</offset>
+        <scale>0.84</scale>
+        <offset>(0,0,-0.65)</offset>
         <rotateWithTarget>false</rotateWithTarget>
       </li>
     </comps>
