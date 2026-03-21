@@ -83,13 +83,7 @@ namespace TempProject
 
             SoundDefOf.EnergyShield_AbsorbDamage.PlayOneShot(new TargetInfo(Pawn.Position, Pawn.MapHeld));
             Vector3 flashPos = Pawn.TrueCenter() + impactAngleVect * 0.45f;
-            FleckMaker.Static(flashPos, Pawn.MapHeld, FleckDefOf.ExplosionFlash, 4f);
-            FleckMaker.AttachedOverlay(Pawn, FleckDefOf.PsycastSkipFlashEntry, impactAngleVect * 0.25f, 1.3f);
             SpawnInterceptMote(flashPos, damageAmount);
-            for (int i = 0; i < 3; i++)
-            {
-                FleckMaker.ThrowDustPuff(flashPos + Gen.RandomHorizontalVector(0.2f), Pawn.MapHeld, Rand.Range(0.8f, 1.1f));
-            }
         }
 
         private void SpawnInterceptMote(Vector3 flashPos, float damageAmount)

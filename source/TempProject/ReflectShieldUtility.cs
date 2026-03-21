@@ -12,7 +12,13 @@ namespace TempProject
         private static readonly AccessTools.FieldRef<Projectile, Thing> ProjectileEquipmentRef = AccessTools.FieldRefAccess<Projectile, Thing>("equipment");
         private static readonly AccessTools.FieldRef<Projectile, ThingDef> ProjectileEquipmentDefRef = AccessTools.FieldRefAccess<Projectile, ThingDef>("equipmentDef");
         private static readonly AccessTools.FieldRef<Projectile, QualityCategory> ProjectileEquipmentQualityRef = AccessTools.FieldRefAccess<Projectile, QualityCategory>("equipmentQuality");
-        private static readonly Material BubbleMat = MaterialPool.MatFrom("Other/ShieldBubble", ShaderDatabase.Transparent);
+        private static readonly Material[] ShieldMats =
+        {
+            MaterialPool.MatFrom("CEO/Effects/ReflectShield/PrototypeShieldA", ShaderDatabase.Transparent),
+            MaterialPool.MatFrom("CEO/Effects/ReflectShield/PrototypeShieldB", ShaderDatabase.Transparent),
+            MaterialPool.MatFrom("CEO/Effects/ReflectShield/PrototypeShieldC", ShaderDatabase.Transparent),
+            MaterialPool.MatFrom("CEO/Effects/ReflectShield/PrototypeShieldD", ShaderDatabase.Transparent)
+        };
 
         public static bool TryInterceptProjectile(Projectile projectile, Vector3 lastExactPos, Vector3 newExactPos, out bool intercepted)
         {
@@ -73,7 +79,8 @@ namespace TempProject
             Vector3 s = new Vector3(shield.BubbleSize, 1f, shield.BubbleSize);
             Matrix4x4 matrix = default;
             matrix.SetTRS(shield.DrawPos, Quaternion.AngleAxis((Find.TickManager.TicksGame * 3f) % 360f, Vector3.up), s);
-            Graphics.DrawMesh(MeshPool.plane10, matrix, BubbleMat, 0);
+            Material shieldMat = ShieldMats[(Find.TickManager.TicksGame / 3) % ShieldMats.Length];
+            Graphics.DrawMesh(MeshPool.plane10, matrix, shieldMat, 0);
 
             if (shield.HasRecentImpact)
             {
@@ -81,7 +88,7 @@ namespace TempProject
                 Vector3 impactScale = new Vector3(0.75f, 1f, 1.25f);
                 Matrix4x4 impactMatrix = default;
                 impactMatrix.SetTRS(impactPos, Quaternion.LookRotation(shield.ImpactAngleVect, Vector3.up), impactScale);
-                Graphics.DrawMesh(MeshPool.plane10, impactMatrix, FadedMaterialPool.FadedVersionOf(BubbleMat, 0.85f), 0);
+                Graphics.DrawMesh(MeshPool.plane10, impactMatrix, FadedMaterialPool.FadedVersionOf(shieldMat, 0.85f), 0);
             }
         }
 

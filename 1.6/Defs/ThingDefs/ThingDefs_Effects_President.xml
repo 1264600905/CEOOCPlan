@@ -5,7 +5,7 @@
     <defName>CEO_Mote_ReflectShieldImpact</defName>
     <label>mote</label>
     <category>Mote</category>
-    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
     <thingClass>TempProject.Mote_CEOAnimated</thingClass>
     <isSaveable>false</isSaveable>
     <tickerType>Normal</tickerType>
@@ -26,7 +26,7 @@
         <fps>1</fps>
         <drawSize>1.2</drawSize>
         <framePaths>
-          <li>CEO/Effects/ReflectShield/ATFieldOctagon</li>
+          <li>CEO/Effects/ReflectShield/ForceField</li>
         </framePaths>
       </li>
     </modExtensions>
