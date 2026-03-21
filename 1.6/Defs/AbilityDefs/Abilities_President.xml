@@ -71,7 +71,7 @@
     <hostile>true</hostile>
     <ai_IsOffensive>true</ai_IsOffensive>
     <aiCanUse>true</aiCanUse>
-    <jobDef>CastJump</jobDef>
+    <jobDef>CEO_CastGiantCrush</jobDef>
     <verbProperties>
       <verbClass>TempProject.Verb_CastAbilityGiantCrushJump</verbClass>
       <range>15</range>

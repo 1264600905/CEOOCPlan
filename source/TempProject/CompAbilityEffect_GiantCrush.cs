@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -119,6 +120,31 @@ namespace TempProject
             }
         }
 
+        public void LaunchDraggedVictims(IntVec3 destination)
+        {
+            Pawn caster = parent.pawn;
+            Map map = caster?.MapHeld;
+            if (caster == null || map == null)
+            {
+                return;
+            }
+
+            List<IntVec3> landingCells = LandingDamageCells(map, destination);
+            landingCells.Remove(destination);
+            List<Pawn> victims = StartDamageTargets(caster, destination).OfType<Pawn>().Where(p => p.Spawned && !p.Dead).Distinct().ToList();
+            for (int i = 0; i < victims.Count; i++)
+            {
+                Pawn victim = victims[i];
+                IntVec3 landingCell = ResolveDraggedVictimCell(map, destination, landingCells);
+                ThingDef flyerDef = DefDatabase<ThingDef>.GetNamedSilentFail("CEO_GiantCrushVictimFlyer");
+                CEOImpactPawnFlyer flyer = CEOImpactPawnFlyer.MakeFlyer(flyerDef, victim, landingCell, DefDatabase<SoundDef>.GetNamedSilentFail("Explosion_Bomb"));
+                if (flyer != null)
+                {
+                    GenSpawn.Spawn(flyer, victim.Position, map);
+                }
+            }
+        }
+
         private void ApplyLandingDamage(Pawn caster, Map map, IntVec3 landingCell)
         {
             HashSet<Thing> damagedTargets = new HashSet<Thing>();
@@ -134,6 +160,10 @@ namespace TempProject
                     }
 
                     thing.TakeDamage(new DamageInfo(Props.explosionDamageDef, Props.explosionDamage, 0.4f, -1f, caster));
+                    if (thing is Pawn pawn && pawn.Spawned && !pawn.Dead)
+                    {
+                        LaunchImpactVictim(caster, pawn, landingCell, map);
+                    }
                 }
             }
         }
@@ -150,6 +180,46 @@ namespace TempProject
             }
 
             return cells;
+        }
+
+        private IntVec3 ResolveDraggedVictimCell(Map map, IntVec3 destination, List<IntVec3> landingCells)
+        {
+            for (int i = 0; i < landingCells.Count; i++)
+            {
+                IntVec3 cell = landingCells[i];
+                if (cell == destination || cell.GetFirstPawn(map) != null || !cell.Walkable(map))
+                {
+                    continue;
+                }
+
+                landingCells.RemoveAt(i);
+                return cell;
+            }
+
+            return CellFinder.RandomClosewalkCellNear(destination, map, 2);
+        }
+
+        private void LaunchImpactVictim(Pawn caster, Pawn victim, IntVec3 landingCell, Map map)
+        {
+            IntVec3 direction = victim.Position - landingCell;
+            if (direction == IntVec3.Zero)
+            {
+                direction = new IntVec3(0, 0, 1);
+            }
+
+            direction = new IntVec3(System.Math.Sign(direction.x), 0, System.Math.Sign(direction.z));
+            IntVec3 destination = victim.Position + direction * 2;
+            if (!destination.InBounds(map) || !destination.Walkable(map))
+            {
+                destination = CellFinder.RandomClosewalkCellNear(victim.Position, map, 2);
+            }
+
+            ThingDef flyerDef = DefDatabase<ThingDef>.GetNamedSilentFail("CEO_GiantCrushVictimFlyer");
+            CEOImpactPawnFlyer flyer = CEOImpactPawnFlyer.MakeFlyer(flyerDef, victim, destination, null);
+            if (flyer != null)
+            {
+                GenSpawn.Spawn(flyer, victim.Position, map);
+            }
         }
 
         private static IEnumerable<Pawn> PawnsNearStart(Pawn caster, IntVec3 destination)

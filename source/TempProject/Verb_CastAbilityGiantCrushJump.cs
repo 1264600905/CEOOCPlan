@@ -1,12 +1,18 @@
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace TempProject
 {
     public class Verb_CastAbilityGiantCrushJump : Verb_CastAbilityJump
     {
         public override ThingDef JumpFlyerDef => DefDatabase<ThingDef>.GetNamedSilentFail("CEO_GiantCrushFlyer") ?? ThingDefOf.PawnFlyer;
+
+        public override void OrderForceTarget(LocalTargetInfo target)
+        {
+            ability.QueueCastingJob(target, null);
+        }
 
         protected override bool TryCastShot()
         {

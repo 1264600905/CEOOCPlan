@@ -6,6 +6,11 @@
     <driverClass>TempProject.JobDriver_CEOExterminationSlash</driverClass>
   </JobDef>
 
+  <JobDef ParentName="CastAbilityOnThing">
+    <defName>CEO_CastGiantCrush</defName>
+    <driverClass>TempProject.JobDriver_CEOGiantCrush</driverClass>
+  </JobDef>
+
   <JobDef>
     <defName>CEO_ExterminationSlashLock</defName>
     <driverClass>TempProject.JobDriver_CEOExterminationSlashLock</driverClass>

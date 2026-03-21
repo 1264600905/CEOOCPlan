@@ -67,6 +67,7 @@ namespace TempProject
                 {
                     crush.Caster.rotationTracker.FaceCell(crush.Target.Cell);
                     crush.Comp?.ApplyStartDamage(crush.Target.Cell);
+                    crush.Comp?.LaunchDraggedVictims(crush.Target.Cell);
                     JumpUtility.DoJump(crush.Caster, crush.Target, null, crush.VerbProps, crush.Ability, crush.Target, crush.FlyerDef);
                     crush.Launched = true;
                 }
@@ -87,6 +88,24 @@ namespace TempProject
             {
                 PendingExterminationSlash slash = pendingSlashes[i];
                 if (slash.Caster == pawn && currentTick < slash.ReleaseTick)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public bool IsGiantCrushPending(Pawn pawn)
+        {
+            if (pawn == null || pendingGiantCrushes.Count == 0)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < pendingGiantCrushes.Count; i++)
+            {
+                if (pendingGiantCrushes[i].Caster == pawn && !pendingGiantCrushes[i].Launched)
                 {
                     return true;
                 }
