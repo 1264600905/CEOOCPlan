@@ -182,8 +182,10 @@
         <hitJitterDistance>0.06</hitJitterDistance>
         <hitJitterTicks>8</hitJitterTicks>
         <reflectionMissRadius>1.9</reflectionMissRadius>
+        <reflectionKnownSourceAccuracyFactor>0.3</reflectionKnownSourceAccuracyFactor>
         <reflectionScatterFactor>0.25</reflectionScatterFactor>
         <reflectionFallbackDistance>60</reflectionFallbackDistance>
+        <reflectionFallbackMissRadius>0.5</reflectionFallbackMissRadius>
         <interceptMoteDefName>CEO_Mote_ReflectShieldImpact</interceptMoteDefName>
         <interceptScaleBase>0.55</interceptScaleBase>
         <interceptScaleFactor>50</interceptScaleFactor>

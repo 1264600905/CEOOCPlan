@@ -167,7 +167,8 @@ namespace TempProject
                 IntVec3 sourceCell = launcher.PositionHeld;
                 if (sourceCell.IsValid && sourceCell.InBounds(shieldPawn.Map))
                 {
-                    IntVec3 missOffset = Gen.RandomHorizontalVector(shield.Props.reflectionMissRadius).ToIntVec3();
+                    float missRadius = shield.Props.reflectionMissRadius * shield.Props.reflectionKnownSourceAccuracyFactor;
+                    IntVec3 missOffset = Gen.RandomHorizontalVector(missRadius).ToIntVec3();
                     targetCell = (sourceCell + missOffset).ClampInsideMap(shieldPawn.Map);
                     return true;
                 }
@@ -180,6 +181,7 @@ namespace TempProject
             }
 
             Vector3 fallback = projectile.ExactPosition + reverse.normalized * shield.Props.reflectionFallbackDistance;
+            fallback += Gen.RandomHorizontalVector(shield.Props.reflectionFallbackMissRadius);
             targetCell = fallback.ToIntVec3().ClampInsideMap(shieldPawn.Map);
             return targetCell.IsValid && targetCell.InBounds(shieldPawn.Map);
         }
