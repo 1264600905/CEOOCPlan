@@ -2,6 +2,37 @@
 <Defs>
 
   <ThingDef ParentName="MoteBase">
+    <defName>CEO_Mote_ReflectShieldImpact</defName>
+    <label>mote</label>
+    <category>Mote</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <thingClass>TempProject.Mote_CEOAnimated</thingClass>
+    <isSaveable>false</isSaveable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Mote</shaderType>
+      <texPath>Things/Mote/FeedbackGoto</texPath>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <mote>
+      <solidTime>0.10</solidTime>
+      <fadeInTime>0.01</fadeInTime>
+      <fadeOutTime>0.06</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="TempProject.CEOAnimatedMoteExtension">
+        <fps>1</fps>
+        <drawSize>1.2</drawSize>
+        <framePaths>
+          <li>CEO/Effects/ReflectShield/ATFieldOctagon</li>
+        </framePaths>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MoteBase">
     <defName>CEO_Mote_LeapOrbit</defName>
     <label>mote</label>
     <category>Mote</category>

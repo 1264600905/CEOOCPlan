@@ -181,7 +181,13 @@
         <bubbleMaxSize>1.95</bubbleMaxSize>
         <hitJitterDistance>0.06</hitJitterDistance>
         <hitJitterTicks>8</hitJitterTicks>
-        <reflectionMissRadius>0</reflectionMissRadius>
+        <reflectionMissRadius>1.9</reflectionMissRadius>
+        <reflectionScatterFactor>0.25</reflectionScatterFactor>
+        <reflectionFallbackDistance>60</reflectionFallbackDistance>
+        <interceptMoteDefName>CEO_Mote_ReflectShieldImpact</interceptMoteDefName>
+        <interceptScaleBase>0.55</interceptScaleBase>
+        <interceptScaleFactor>50</interceptScaleFactor>
+        <interceptScaleMax>1.35</interceptScaleMax>
       </li>
     </comps>
   </HediffDef>
