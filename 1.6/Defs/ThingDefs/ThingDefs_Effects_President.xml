@@ -2,6 +2,38 @@
 <Defs>
 
   <ThingDef ParentName="MoteBase">
+    <defName>CEO_Mote_LeapOrbit</defName>
+    <label>mote</label>
+    <category>Mote</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <thingClass>TempProject.Mote_CEOAnimated</thingClass>
+    <isSaveable>false</isSaveable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Mote</shaderType>
+      <texPath>Things/Mote/FeedbackGoto</texPath>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <mote>
+      <solidTime>130</solidTime>
+      <fadeInTime>0.01</fadeInTime>
+      <fadeOutTime>0.01</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="TempProject.CEOAnimatedMoteExtension">
+        <fps>7.5</fps>
+        <drawSize>1.04</drawSize>
+        <loop>true</loop>
+        <framePaths>
+          <li>CEO/Effects/LeapBoost/Slash_c</li>
+        </framePaths>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MoteBase">
     <defName>CEO_Mote_ExterminationSlash</defName>
     <label>mote</label>
     <category>Mote</category>

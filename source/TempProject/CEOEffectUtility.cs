@@ -27,17 +27,17 @@ namespace TempProject
             GenSpawn.Spawn(mote, pos.ToIntVec3(), map);
         }
 
-        public static void SpawnAttachedMote(string moteDefName, Thing thing, Vector3 offset, float scale = 1f, bool rotateWithTarget = false, int frameOffset = 0)
+        public static Mote_CEOAnimated SpawnAttachedMote(string moteDefName, Thing thing, Vector3 offset, float scale = 1f, bool rotateWithTarget = false, int frameOffset = 0)
         {
             if (thing?.Map == null)
             {
-                return;
+                return null;
             }
 
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(moteDefName);
             if (def == null)
             {
-                return;
+                return null;
             }
 
             Mote_CEOAnimated mote = (Mote_CEOAnimated)ThingMaker.MakeThing(def);
@@ -45,6 +45,7 @@ namespace TempProject
             mote.Scale = scale;
             mote.frameOffset = frameOffset;
             GenSpawn.Spawn(mote, thing.Position, thing.Map);
+            return mote;
         }
 
         public static void SpawnTrail(string moteDefName, Map map, Vector3 start, Vector3 end, int steps, float scale = 1f)

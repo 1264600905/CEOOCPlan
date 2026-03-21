@@ -1,6 +1,7 @@
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace TempProject
 {
@@ -32,6 +33,9 @@ namespace TempProject
 
             if (caster.MapHeld != null)
             {
+                FleckMaker.AttachedOverlay(caster, DefDatabase<FleckDef>.GetNamedSilentFail("PsycastPsychicEffect"), Vector3.zero, 1f);
+                DefDatabase<SoundDef>.GetNamedSilentFail("PsychicShockLanceCast")?.PlayOneShot(new TargetInfo(caster.PositionHeld, caster.MapHeld));
+
                 for (int i = 0; i < Props.puffCount; i++)
                 {
                     Vector3 pos = caster.DrawPos + Gen.RandomHorizontalVector(0.8f);
