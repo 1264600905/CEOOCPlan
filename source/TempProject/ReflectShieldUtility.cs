@@ -146,8 +146,9 @@ namespace TempProject
 
         private static void TryReflectProjectile(Projectile projectile, Pawn shieldPawn, HediffComp_ReflectShield shield)
         {
+            Thing targetThing;
             IntVec3 targetCell;
-            if (!TryGetReflectionTarget(projectile, shieldPawn, shield, out targetCell))
+            if (!TryGetReflectionTarget(projectile, shieldPawn, shield, out targetThing, out targetCell))
             {
                 LogUtils.RuntimeMessage($"[ReflectShield] reflect aborted projectile={projectile.def.defName} pawn={shieldPawn.LabelShortCap}");
                 return;
@@ -160,23 +161,24 @@ namespace TempProject
             reflected.extraDamages = new List<ExtraDamage>(projectile.extraDamages);
 
             Thing equipment = ProjectileEquipmentRef(projectile);
-            reflected.Launch(shieldPawn, reflectOrigin, targetCell, targetCell, ProjectileHitFlags.All, preventFriendlyFire: false, equipment: equipment);
+            LocalTargetInfo usedTarget = targetThing != null ? new LocalTargetInfo(targetThing) : new LocalTargetInfo(targetCell);
+            reflected.Launch(shieldPawn, reflectOrigin, usedTarget, usedTarget, ProjectileHitFlags.All, preventFriendlyFire: false, equipment: equipment);
             ProjectileEquipmentDefRef(reflected) = ProjectileEquipmentDefRef(projectile);
             ProjectileEquipmentQualityRef(reflected) = ProjectileEquipmentQualityRef(projectile);
-            LogUtils.RuntimeMessage($"[ReflectShield] reflected projectile={projectile.def.defName} pawn={shieldPawn.LabelShortCap} origin={reflectOrigin} targetCell={targetCell}");
+            LogUtils.RuntimeMessage($"[ReflectShield] reflected projectile={projectile.def.defName} pawn={shieldPawn.LabelShortCap} origin={reflectOrigin} targetThing={targetThing?.LabelCap ?? "null"} targetCell={targetCell}");
         }
 
-        private static bool TryGetReflectionTarget(Projectile projectile, Pawn shieldPawn, HediffComp_ReflectShield shield, out IntVec3 targetCell)
+        private static bool TryGetReflectionTarget(Projectile projectile, Pawn shieldPawn, HediffComp_ReflectShield shield, out Thing targetThing, out IntVec3 targetCell)
         {
+            targetThing = null;
             Thing launcher = projectile.Launcher;
             if (launcher != null && !launcher.Destroyed && launcher.Map == shieldPawn.Map && launcher != shieldPawn)
             {
                 IntVec3 sourceCell = launcher.PositionHeld;
                 if (sourceCell.IsValid && sourceCell.InBounds(shieldPawn.Map))
                 {
-                    float missRadius = shield.Props.reflectionMissRadius * shield.Props.reflectionKnownSourceAccuracyFactor;
-                    IntVec3 missOffset = Gen.RandomHorizontalVector(missRadius).ToIntVec3();
-                    targetCell = (sourceCell + missOffset).ClampInsideMap(shieldPawn.Map);
+                    targetThing = launcher;
+                    targetCell = sourceCell;
                     return true;
                 }
             }
