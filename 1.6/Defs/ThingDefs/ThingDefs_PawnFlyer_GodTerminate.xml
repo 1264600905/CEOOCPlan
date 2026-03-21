@@ -4,14 +4,14 @@
   <ThingDef ParentName="EtherealThingBase">
     <defName>CEO_GodTerminateFlyer</defName>
     <label>god terminate flight</label>
-    <thingClass>PawnFlyer</thingClass>
+    <thingClass>TempProject.CEOGodTerminateFlyer</thingClass>
     <useHitPoints>false</useHitPoints>
     <drawOffscreen>true</drawOffscreen>
     <tickerType>Normal</tickerType>
     <altitudeLayer>Pawn</altitudeLayer>
     <drawerType>RealtimeOnly</drawerType>
     <pawnFlyer>
-      <flightDurationMin>0.35</flightDurationMin>
+      <flightDurationMin>0.62</flightDurationMin>
       <flightSpeed>28</flightSpeed>
       <workerClass>PawnFlyerWorker</workerClass>
       <heightFactor>0.35</heightFactor>
@@ -26,6 +26,33 @@
         </points>
       </progressCurve>
     </pawnFlyer>
+    <modExtensions>
+      <li Class="TempProject.CEOGodTerminateFlightExtension">
+        <apexPositionPercent>0.3</apexPositionPercent>
+        <apexHeight>6</apexHeight>
+        <ascentDrawSize>3.8</ascentDrawSize>
+        <descentDrawSize>3.8</descentDrawSize>
+        <ascentRotationOffset>0</ascentRotationOffset>
+        <descentRotationOffset>0</descentRotationOffset>
+        <ascentFramePaths>
+          <li>CEO/Effects/GodTerminate/08</li>
+          <li>CEO/Effects/GodTerminate/09</li>
+          <li>CEO/Effects/GodTerminate/09_1</li>
+          <li>CEO/Effects/GodTerminate/10</li>
+          <li>CEO/Effects/GodTerminate/11</li>
+          <li>CEO/Effects/GodTerminate/12</li>
+          <li>CEO/Effects/GodTerminate/13</li>
+        </ascentFramePaths>
+        <descentFramePaths>
+          <li>CEO/Effects/GodTerminate/14</li>
+          <li>CEO/Effects/GodTerminate/15</li>
+          <li>CEO/Effects/GodTerminate/15_1</li>
+          <li>CEO/Effects/GodTerminate/16</li>
+          <li>CEO/Effects/GodTerminate/17</li>
+          <li>CEO/Effects/GodTerminate/18</li>
+        </descentFramePaths>
+      </li>
+    </modExtensions>
   </ThingDef>
 
 </Defs>

@@ -23,7 +23,6 @@ namespace TempProject
                 Vector3 origin = caster.DrawPos;
                 Vector3 destination = target.Cell.ToVector3Shifted();
                 CEOEffectUtility.SpawnStaticMote("CEO_Mote_GodTerminateStart", map, origin, 1f, origin.AngleToFlat(destination));
-                CEOEffectUtility.SpawnTrail("CEO_Mote_GodTerminateFlight", map, origin, destination, 4, 0.9f);
             }
 
             base.Apply(target, dest);
