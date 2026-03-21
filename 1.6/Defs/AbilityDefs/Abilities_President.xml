@@ -76,7 +76,6 @@
       <verbClass>TempProject.Verb_CastAbilityGiantCrushJump</verbClass>
       <range>15</range>
       <warmupTime>0.2</warmupTime>
-      <flightEffecterDef>CEO_GiantCrushSprint</flightEffecterDef>
       <soundCast>Psycast_Skip_Entry</soundCast>
       <soundLanding>Explosion_Bomb</soundLanding>
       <targetParams>
