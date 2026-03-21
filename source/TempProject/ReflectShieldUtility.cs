@@ -19,6 +19,7 @@ namespace TempProject
             MaterialPool.MatFrom("CEO/Effects/ReflectShield/PrototypeShieldC", ShaderDatabase.Transparent),
             MaterialPool.MatFrom("CEO/Effects/ReflectShield/PrototypeShieldD", ShaderDatabase.Transparent)
         };
+        private static readonly Material ForceFieldMat = MaterialPool.MatFrom("CEO/Effects/ReflectShield/ForceField", ShaderDatabase.Transparent);
 
         public static bool TryInterceptProjectile(Projectile projectile, Vector3 lastExactPos, Vector3 newExactPos, out bool intercepted)
         {
@@ -78,17 +79,16 @@ namespace TempProject
 
             Vector3 s = new Vector3(shield.BubbleSize, 1f, shield.BubbleSize);
             Matrix4x4 matrix = default;
-            matrix.SetTRS(shield.DrawPos, Quaternion.AngleAxis((Find.TickManager.TicksGame * 3f) % 360f, Vector3.up), s);
-            Material shieldMat = ShieldMats[(Find.TickManager.TicksGame / 3) % ShieldMats.Length];
+            matrix.SetTRS(shield.DrawPos, Quaternion.identity, s);
+            Material shieldMat = ShieldMats[(Find.TickManager.TicksGame / 8) % ShieldMats.Length];
             Graphics.DrawMesh(MeshPool.plane10, matrix, shieldMat, 0);
 
             if (shield.HasRecentImpact)
             {
-                Vector3 impactPos = shield.DrawPos + shield.ImpactAngleVect * 0.55f;
-                Vector3 impactScale = new Vector3(0.75f, 1f, 1.25f);
-                Matrix4x4 impactMatrix = default;
-                impactMatrix.SetTRS(impactPos, Quaternion.LookRotation(shield.ImpactAngleVect, Vector3.up), impactScale);
-                Graphics.DrawMesh(MeshPool.plane10, impactMatrix, FadedMaterialPool.FadedVersionOf(shieldMat, 0.85f), 0);
+                Vector3 flashScale = new Vector3(shield.BubbleSize * 1.04f, 1f, shield.BubbleSize * 1.04f);
+                Matrix4x4 flashMatrix = default;
+                flashMatrix.SetTRS(shield.DrawPos, Quaternion.identity, flashScale);
+                Graphics.DrawMesh(MeshPool.plane10, flashMatrix, FadedMaterialPool.FadedVersionOf(ForceFieldMat, 0.92f), 0);
             }
         }
 

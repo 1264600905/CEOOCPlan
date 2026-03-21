@@ -82,26 +82,6 @@ namespace TempProject
             lastAbsorbTick = Find.TickManager.TicksGame;
 
             SoundDefOf.EnergyShield_AbsorbDamage.PlayOneShot(new TargetInfo(Pawn.Position, Pawn.MapHeld));
-            Vector3 flashPos = Pawn.TrueCenter() + impactAngleVect * 0.45f;
-            SpawnInterceptMote(flashPos, damageAmount);
-        }
-
-        private void SpawnInterceptMote(Vector3 flashPos, float damageAmount)
-        {
-            ThingDef moteDef = DefDatabase<ThingDef>.GetNamedSilentFail(Props.interceptMoteDefName);
-            if (moteDef == null)
-            {
-                return;
-            }
-
-            float scale = Props.interceptScaleBase;
-            if (Props.interceptScaleFactor > 0.01f)
-            {
-                scale += damageAmount / Props.interceptScaleFactor;
-            }
-
-            scale = Mathf.Clamp(scale, Props.interceptScaleBase, Props.interceptScaleMax);
-            CEOEffectUtility.SpawnStaticMote(moteDef.defName, Pawn.MapHeld, flashPos, scale, impactAngleVect.AngleFlat() + 90f);
         }
     }
 }
