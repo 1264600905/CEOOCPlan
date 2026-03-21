@@ -50,38 +50,31 @@ namespace TempProject
 
         public override bool AICanTargetNow(LocalTargetInfo target)
         {
-            if (Caster.Faction == null)
+            if (!(target.Thing is Pawn pawn) || pawn == Caster)
+            {
+                return false;
+            }
+
+            if (Caster.Faction == null || pawn.Faction == null)
             {
                 return true;
             }
 
-            List<IntVec3> cells = AffectedCells(target);
-            bool foundHostile = false;
-
-            for (int i = 0; i < cells.Count; i++)
-            {
-                List<Thing> things = cells[i].GetThingList(Caster.MapHeld);
-                for (int j = 0; j < things.Count; j++)
-                {
-                    Thing thing = things[j];
-                    if (CanDamage(Caster, thing))
-                    {
-                        foundHostile = true;
-                        break;
-                    }
-                }
-
-                if (foundHostile)
-                {
-                    break;
-                }
-            }
-
-            return foundHostile;
+            return pawn.HostileTo(Caster);
         }
 
         public override bool Valid(LocalTargetInfo target, bool showMessages = true)
         {
+            if (!(target.Thing is Pawn pawn) || pawn == Caster)
+            {
+                if (showMessages)
+                {
+                    Messages.Message("CEO_ExterminationSlashInvalidTarget".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+                }
+
+                return false;
+            }
+
             if (AffectedCells(target).Count == 0)
             {
                 if (showMessages)
@@ -114,9 +107,9 @@ namespace TempProject
             IntVec3 right = new IntVec3(forward.z, 0, -forward.x);
             int halfWidth = Props.width / 2;
 
-            for (int depth = 1; depth <= Props.depth; depth++)
+            for (int depth = 0; depth < Props.depth; depth++)
             {
-                IntVec3 rowCenter = origin + forward * depth;
+                IntVec3 rowCenter = targetCell + forward * depth;
                 for (int offset = -halfWidth; offset <= halfWidth; offset++)
                 {
                     IntVec3 cell = rowCenter + right * offset;

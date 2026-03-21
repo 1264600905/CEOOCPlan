@@ -19,10 +19,13 @@ namespace TempProject
                 }
             });
 
+            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch).FailOn(() => !job.ability.CanApplyOn(job.targetA));
+
             Toil stop = ToilMaker.MakeToil("CEOExterminationSlashStop");
             stop.initAction = delegate
             {
                 pawn.pather.StopDead();
+                ForceFaceCurrentTarget();
             };
             stop.defaultCompleteMode = ToilCompleteMode.Instant;
             yield return stop;

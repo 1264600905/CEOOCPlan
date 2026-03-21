@@ -35,7 +35,7 @@
   <AbilityDef>
     <defName>CEO_ExterminationSlash</defName>
     <label>灭族切割</label>
-    <description>朝面前横扫出一道斩击，对前方 3x2 区域内的敌人造成高穿甲切割伤害。</description>
+    <description>锁定一个目标后高速逼近，在目标周围 2x3 范围内打出横扫斩击，造成高穿甲切割伤害。</description>
     <iconPath>CEO/Abilities/ExterminationSlash</iconPath>
     <cooldownTicksRange>540</cooldownTicksRange>
     <hostile>true</hostile>
@@ -45,10 +45,9 @@
     <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
     <verbProperties>
       <verbClass>Verb_CastAbility</verbClass>
-      <range>2.9</range>
+      <range>30</range>
       <warmupTime>0.15</warmupTime>
       <targetParams>
-        <canTargetLocations>true</canTargetLocations>
         <canTargetPawns>true</canTargetPawns>
       </targetParams>
     </verbProperties>
