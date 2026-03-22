@@ -7,9 +7,9 @@ namespace TempProject
     {
         public int width = 3;
         public int depth = 2;
-        public int damageAmount = 40;
+        public float damageMultiplier = 2.2f;
         public int damageFrameIndex = 2;
-        public float armorPenetration = 1.1f;
+        public float armorPenetrationMultiplier = 1.1f;
         public DamageDef damageDef;
 
         public CompProperties_AbilityExterminationSlash()

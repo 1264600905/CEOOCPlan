@@ -114,9 +114,15 @@ namespace TempProject
                 return;
             }
 
+            AbilityDamageProfile damageProfile = CEOAbilityDamageUtility.Resolve(caster, Props.damageDef, Props.startDamageMultiplier, Props.armorPenetrationMultiplier);
+            if (damageProfile.DamageDef == null)
+            {
+                return;
+            }
+
             foreach (Thing target in StartDamageTargets(caster, destination))
             {
-                target.TakeDamage(new DamageInfo(Props.explosionDamageDef, Props.startDamage, 0.4f, -1f, caster));
+                target.TakeDamage(new DamageInfo(damageProfile.DamageDef, damageProfile.DamageAmount, damageProfile.ArmorPenetration, -1f, caster));
             }
         }
 
@@ -141,6 +147,12 @@ namespace TempProject
 
         private void ApplyLandingDamage(Pawn caster, Map map, IntVec3 landingCell)
         {
+            AbilityDamageProfile damageProfile = CEOAbilityDamageUtility.Resolve(caster, Props.damageDef, Props.landingDamageMultiplier, Props.armorPenetrationMultiplier);
+            if (damageProfile.DamageDef == null)
+            {
+                return;
+            }
+
             HashSet<Thing> damagedTargets = new HashSet<Thing>();
             foreach (IntVec3 cell in LandingDamageCells(map, landingCell))
             {
@@ -153,7 +165,7 @@ namespace TempProject
                         continue;
                     }
 
-                    thing.TakeDamage(new DamageInfo(Props.explosionDamageDef, Props.explosionDamage, 0.4f, -1f, caster));
+                    thing.TakeDamage(new DamageInfo(damageProfile.DamageDef, damageProfile.DamageAmount, damageProfile.ArmorPenetration, -1f, caster));
                     if (thing is Pawn pawn && pawn.Spawned && !pawn.Dead)
                     {
                         LaunchImpactVictim(caster, pawn, landingCell, map);

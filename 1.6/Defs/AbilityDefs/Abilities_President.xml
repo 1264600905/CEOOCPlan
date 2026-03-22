@@ -54,8 +54,8 @@
     <comps>
       <li Class="TempProject.CompProperties_AbilityExterminationSlash">
         <damageDef>Cut</damageDef>
-        <damageAmount>40</damageAmount>
-        <armorPenetration>1.1</armorPenetration>
+        <damageMultiplier>2.2</damageMultiplier>
+        <armorPenetrationMultiplier>1.1</armorPenetrationMultiplier>
         <width>3</width>
         <depth>2</depth>
       </li>
@@ -87,10 +87,11 @@
       <li Class="TempProject.CompProperties_AbilityGiantCrush">
         <stunTicks>45</stunTicks>
         <jumpRange>15</jumpRange>
-        <startDamage>20</startDamage>
+        <startDamageMultiplier>1.1</startDamageMultiplier>
         <explosionRadius>1.5</explosionRadius>
-        <explosionDamage>40</explosionDamage>
-        <explosionDamageDef>Bomb</explosionDamageDef>
+        <landingDamageMultiplier>2.2</landingDamageMultiplier>
+        <armorPenetrationMultiplier>1.0</armorPenetrationMultiplier>
+        <damageDef>Bomb</damageDef>
       </li>
     </comps>
   </AbilityDef>
@@ -153,11 +154,12 @@
         <jumpRange>12.9</jumpRange>
         <explosionRadius>2.5</explosionRadius>
         <absorbRadius>7.5</absorbRadius>
-        <explosionDamage>40</explosionDamage>
+        <damageMultiplier>2.4</damageMultiplier>
+        <armorPenetrationMultiplier>1.0</armorPenetrationMultiplier>
         <explosionDelayTicks>0</explosionDelayTicks>
         <stunTicks>300</stunTicks>
         <launchDistance>8</launchDistance>
-        <explosionDamageDef>Bomb</explosionDamageDef>
+        <damageDef>Bomb</damageDef>
       </li>
     </comps>
   </AbilityDef>

@@ -32,9 +32,10 @@ namespace TempProject
                 CEOAbilitySequenceGameComponent controller = Current.Game?.GetComponent<CEOAbilitySequenceGameComponent>();
                 if (controller != null)
                 {
+                    AbilityDamageProfile damageProfile = CEOAbilityDamageUtility.Resolve(Caster, Props.damageDef, Props.damageMultiplier, Props.armorPenetrationMultiplier);
                     List<Thing> damageTargets = CollectDamageTargets(cells);
-                    LogUtils.RuntimeMessage($"[ExterminationSlash.Damage] queue caster={Caster.LabelShortCap} damageDef={Props.damageDef?.defName ?? "null"} damage={Props.damageAmount} ap={Props.armorPenetration} cells={cells.Count} targets={damageTargets.Count}");
-                    controller.QueueExterminationSlash(Caster, cells, damageTargets, Props.damageDef, Props.damageAmount, Props.armorPenetration, Props.damageFrameIndex);
+                    LogUtils.RuntimeMessage($"[ExterminationSlash.Damage] queue caster={Caster.LabelShortCap} damageDef={damageProfile.DamageDef?.defName ?? "null"} damage={damageProfile.DamageAmount} ap={damageProfile.ArmorPenetration} cells={cells.Count} targets={damageTargets.Count}");
+                    controller.QueueExterminationSlash(Caster, cells, damageTargets, damageProfile.DamageDef, damageProfile.DamageAmount, damageProfile.ArmorPenetration, Props.damageFrameIndex);
                 }
 
                 QueueLockJob(target);

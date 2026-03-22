@@ -95,6 +95,12 @@ namespace TempProject
                 return;
             }
 
+            AbilityDamageProfile damageProfile = CEOAbilityDamageUtility.Resolve(caster, Props.damageDef, Props.damageMultiplier, Props.armorPenetrationMultiplier);
+            if (damageProfile.DamageDef == null)
+            {
+                return;
+            }
+
             Vector3 effectPos = center.ToVector3Shifted() + new Vector3(0f, 0f, 1f);
             CEOEffectUtility.SpawnStaticMote("CEO_Mote_GodTerminateLand", map, effectPos, 1f);
             FleckMaker.ThrowDustPuff(effectPos, map, 3f);
@@ -103,7 +109,7 @@ namespace TempProject
 
             foreach (Pawn pawn in PawnsInBlast(map, center, caster))
             {
-                pawn.TakeDamage(new DamageInfo(Props.explosionDamageDef, Props.explosionDamage, 0.5f, -1f, caster));
+                pawn.TakeDamage(new DamageInfo(damageProfile.DamageDef, damageProfile.DamageAmount, damageProfile.ArmorPenetration, -1f, caster));
                 if (pawn.Spawned && !pawn.Dead)
                 {
                     LaunchPawnFar(caster, pawn, center, origin, map);
