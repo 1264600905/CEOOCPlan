@@ -14,6 +14,6 @@
   <CEO_ReflectShield.description>在自身周围展开短暂护盾。持续期间可拦截命中的常规射弹，并阻断射线类远程伤害。</CEO_ReflectShield.description>
 
   <CEO_GodTerminate.label>上帝终结</CEO_GodTerminate.label>
-  <CEO_GodTerminate.description>将自身化为黑白能量球冲向指定位置，在落点引发一次 3x3 的爆炸并击退范围内目标。</CEO_GodTerminate.description>
+  <CEO_GodTerminate.description>高速跃向指定位置，落地后将大范围内敌人吸附到中心并眩晕，短暂延迟后引爆终结特效，将敌人炸飞。</CEO_GodTerminate.description>
 
 </LanguageData>

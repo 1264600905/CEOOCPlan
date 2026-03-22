@@ -1,22 +1,29 @@
-using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
 
 namespace TempProject
 {
-    [StaticConstructorOnStartup]
     public class CEOGodTerminateFlyer : PawnFlyer
     {
-        private static readonly Dictionary<string, Material> MaterialCache = new Dictionary<string, Material>();
-        private static readonly Dictionary<string, Vector2> TextureSizeCache = new Dictionary<string, Vector2>();
-
         private int positionLastComputedTick = -1;
         private Vector3 customGroundPos;
         private Vector3 customEffectivePos;
         private float customEffectiveHeight;
 
         private CEOGodTerminateFlightExtension Ext => def.GetModExtension<CEOGodTerminateFlightExtension>();
+
+        protected override void TickInterval(int delta)
+        {
+            if (ShouldLandNow())
+            {
+                RespawnPawn();
+                Destroy();
+                return;
+            }
+
+            base.TickInterval(delta);
+        }
 
         public override Vector3 DrawPos
         {
@@ -42,7 +49,6 @@ namespace TempProject
             if (phase == DrawPhase.Draw)
             {
                 DrawShadow(customGroundPos, customEffectiveHeight);
-                DrawFlightEffect();
                 if (CarriedThing != null && FlyingPawn != null)
                 {
                     PawnRenderUtility.DrawCarriedThing(FlyingPawn, customEffectivePos, CarriedThing);
@@ -59,60 +65,48 @@ namespace TempProject
 
             positionLastComputedTick = ticksFlying;
             float t = Mathf.Clamp01((float)ticksFlying / Mathf.Max(1, ticksFlightTime));
-            customGroundPos = Vector3.Lerp(startVec, DestinationPos, t);
-            customEffectiveHeight = EvaluateHeight(t) * Mathf.Max(0.1f, Ext?.apexHeight ?? 2.8f);
+            float apex = Mathf.Clamp(Ext?.apexPositionPercent ?? 0.55f, 0.1f, 0.9f);
+            float horizontalProgress = t <= apex ? t / apex : 1f;
+            customGroundPos = Vector3.Lerp(startVec, DestinationPos, Mathf.Clamp01(horizontalProgress));
+            customEffectiveHeight = EvaluateHeight(t, apex) * Mathf.Max(0.1f, Ext?.apexHeight ?? 2.8f);
             Vector3 altitudeOffset = Altitudes.AltIncVect * customEffectiveHeight;
             Vector3 perspectiveOffset = Vector3.forward * (def.pawnFlyer.heightFactor * customEffectiveHeight);
             customEffectivePos = customGroundPos + altitudeOffset + perspectiveOffset;
             Position = customGroundPos.ToIntVec3();
         }
 
-        private float EvaluateHeight(float t)
+        private float EvaluateHeight(float t, float apex)
         {
-            float apex = Mathf.Clamp(Ext?.apexPositionPercent ?? 0.55f, 0.1f, 0.9f);
             if (t <= apex)
             {
                 float u = t / apex;
-                return 1f - Mathf.Pow(1f - u, 2f);
+                float ascentPower = Mathf.Max(0.01f, Ext?.ascentCurvePower ?? 2f);
+                return 1f - Mathf.Pow(1f - u, ascentPower);
             }
 
-            float v = (t - apex) / (1f - apex);
-            return 1f - v * v;
+            float descentSpeedFactor = Mathf.Max(0.01f, Ext?.descentSpeedFactor ?? 1f);
+            float v = Mathf.Clamp01(((t - apex) / (1f - apex)) * descentSpeedFactor);
+            float descentPower = Mathf.Max(0.01f, Ext?.descentCurvePower ?? 0.65f);
+            return 1f - Mathf.Pow(v, descentPower);
         }
 
-        private void DrawFlightEffect()
+        private bool ShouldLandNow()
         {
-            CEOGodTerminateFlightExtension ext = Ext;
-            if (ext == null)
+            if (ticksFlightTime <= 0)
             {
-                return;
+                return false;
             }
 
             float t = Mathf.Clamp01((float)ticksFlying / Mathf.Max(1, ticksFlightTime));
-            float apex = Mathf.Clamp(ext.apexPositionPercent, 0.1f, 0.9f);
-            bool ascending = t <= apex;
-            List<string> frames = ascending ? ext.ascentFramePaths : ext.descentFramePaths;
-            if (frames.NullOrEmpty())
+            float apex = Mathf.Clamp(Ext?.apexPositionPercent ?? 0.55f, 0.1f, 0.9f);
+            if (t <= apex)
             {
-                return;
+                return false;
             }
 
-            float local = ascending ? (t / apex) : ((t - apex) / (1f - apex));
-            int index = Mathf.Clamp(Mathf.FloorToInt(local * frames.Count), 0, frames.Count - 1);
-            string framePath = frames[index];
-            if (!TryGetMaterial(framePath, out Material mat))
-            {
-                return;
-            }
-
-            float drawSize = ascending ? ext.ascentDrawSize : ext.descentDrawSize;
-            float rotation = startVec.AngleToFlat(DestinationPos) + (ascending ? ext.ascentRotationOffset : ext.descentRotationOffset);
-            Vector2 textureSize = GetTextureSize(framePath);
-            float aspect = textureSize.y > 0.01f ? textureSize.x / textureSize.y : 1f;
-            Vector3 scale = new Vector3(drawSize * aspect, 1f, drawSize);
-            Matrix4x4 matrix = default;
-            matrix.SetTRS(customEffectivePos, Quaternion.AngleAxis(rotation, Vector3.up), scale);
-            Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0);
+            float descentSpeedFactor = Mathf.Max(0.01f, Ext?.descentSpeedFactor ?? 1f);
+            float descentProgress = ((t - apex) / (1f - apex)) * descentSpeedFactor;
+            return descentProgress >= 1f;
         }
 
         private void DrawShadow(Vector3 drawLoc, float height)
@@ -130,27 +124,5 @@ namespace TempProject
             Graphics.DrawMesh(MeshPool.plane10, matrix, shadowMaterial, 0);
         }
 
-        private static bool TryGetMaterial(string path, out Material mat)
-        {
-            if (!MaterialCache.TryGetValue(path, out mat))
-            {
-                mat = MaterialPool.MatFrom(path, ShaderDatabase.Mote);
-                MaterialCache[path] = mat;
-            }
-
-            return mat != null;
-        }
-
-        private static Vector2 GetTextureSize(string path)
-        {
-            if (!TextureSizeCache.TryGetValue(path, out Vector2 size))
-            {
-                Texture2D texture = ContentFinder<Texture2D>.Get(path, reportFailure: false);
-                size = texture != null ? new Vector2(texture.width, texture.height) : Vector2.one;
-                TextureSizeCache[path] = size;
-            }
-
-            return size;
-        }
     }
 }

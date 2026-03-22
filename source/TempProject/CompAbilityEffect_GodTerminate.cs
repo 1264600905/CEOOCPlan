@@ -1,13 +1,17 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace TempProject
 {
     public class CompAbilityEffect_GodTerminate : CompAbilityEffect, ICompAbilityEffectOnJumpCompleted
     {
         private new CompProperties_AbilityGodTerminate Props => (CompProperties_AbilityGodTerminate)props;
+
+        public int DelayTicks => Props.explosionDelayTicks;
 
         public override bool AICanTargetNow(LocalTargetInfo target)
         {
@@ -16,16 +20,19 @@ namespace TempProject
 
         public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
         {
+            base.Apply(target, dest);
+        }
+
+        public override void DrawEffectPreview(LocalTargetInfo target)
+        {
             Pawn caster = parent.pawn;
-            Map map = caster.MapHeld;
-            if (map != null)
+            Map map = caster?.MapHeld;
+            if (map == null || !target.IsValid)
             {
-                Vector3 origin = caster.DrawPos;
-                Vector3 destination = target.Cell.ToVector3Shifted();
-                CEOEffectUtility.SpawnStaticMote("CEO_Mote_GodTerminateStart", map, origin, 1f, origin.AngleToFlat(destination));
+                return;
             }
 
-            base.Apply(target, dest);
+            GenDraw.DrawFieldEdges(ExplosionDamageCells(map, target.Cell));
         }
 
         public override bool Valid(LocalTargetInfo target, bool showMessages = true)
@@ -66,21 +73,39 @@ namespace TempProject
             }
 
             IntVec3 landingCell = caster.Position;
-            CEOEffectUtility.SpawnStaticMote("CEO_Mote_GodTerminateLand", map, landingCell.ToVector3Shifted(), 1f);
-            FleckMaker.ThrowDustPuff(landingCell.ToVector3Shifted(), map, 3f);
-            GenExplosion.DoExplosion(
-                landingCell,
-                map,
-                Props.explosionRadius,
-                Props.explosionDamageDef,
-                caster,
-                Props.explosionDamage,
-                armorPenetration: 0.5f,
-                applyDamageToExplosionCellsNeighbors: true);
+            PullEnemiesToCenter(caster, map, landingCell);
 
-            foreach (Pawn pawn in PawnsInBlast(map, landingCell, caster))
+            CEOAbilitySequenceGameComponent controller = Current.Game?.GetComponent<CEOAbilitySequenceGameComponent>();
+            if (controller != null)
             {
-                KnockbackPawn(pawn, landingCell, map);
+                controller.QueueGodTerminate(caster, origin, landingCell, this);
+            }
+            else
+            {
+                ExecuteDelayedExplosion(caster, map, origin, landingCell);
+            }
+        }
+
+        public void ExecuteDelayedExplosion(Pawn caster, Map map, IntVec3 origin, IntVec3 center)
+        {
+            if (caster == null || map == null)
+            {
+                return;
+            }
+
+            Vector3 effectPos = center.ToVector3Shifted() + new Vector3(0f, 0f, 1f);
+            CEOEffectUtility.SpawnStaticMote("CEO_Mote_GodTerminateLand", map, effectPos, 1f);
+            FleckMaker.ThrowDustPuff(effectPos, map, 3f);
+            DefDatabase<SoundDef>.GetNamedSilentFail("Explosion_Bomb")?.PlayOneShot(new TargetInfo(center, map));
+            Find.CameraDriver?.shaker.DoShake(0.18f, 15);
+
+            foreach (Pawn pawn in PawnsInBlast(map, center, caster))
+            {
+                pawn.TakeDamage(new DamageInfo(Props.explosionDamageDef, Props.explosionDamage, 0.5f, -1f, caster));
+                if (pawn.Spawned && !pawn.Dead)
+                {
+                    LaunchPawnFar(caster, pawn, center, origin, map);
+                }
             }
         }
 
@@ -97,15 +122,10 @@ namespace TempProject
         private IEnumerable<Pawn> PawnsInBlast(Map map, IntVec3 center, Pawn caster)
         {
             List<Pawn> pawns = new List<Pawn>();
-            foreach (IntVec3 cell in GenRadial.RadialCellsAround(center, Props.explosionRadius, useCenter: true))
+            foreach (IntVec3 cell in ExplosionDamageCells(map, center))
             {
-                if (!cell.InBounds(map))
-                {
-                    continue;
-                }
-
                 Pawn pawn = cell.GetFirstPawn(map);
-                if (pawn != null && pawn != caster && pawn.Spawned && !pawns.Contains(pawn))
+                if (pawn != null && pawn.Spawned && !pawn.Dead && CompAbilityEffect_ExterminationSlash.CanDamage(caster, pawn) && !pawns.Contains(pawn))
                 {
                     pawns.Add(pawn);
                 }
@@ -114,31 +134,114 @@ namespace TempProject
             return pawns;
         }
 
-        private void KnockbackPawn(Pawn pawn, IntVec3 center, Map map)
+        private List<IntVec3> ExplosionDamageCells(Map map, IntVec3 center)
         {
-            IntVec3 delta = pawn.Position - center;
-            if (delta.x == 0 && delta.z == 0)
+            List<IntVec3> cells = new List<IntVec3>();
+            foreach (IntVec3 cell in GenRadial.RadialCellsAround(center, Props.explosionRadius, useCenter: true))
             {
-                delta = pawn.Position - parent.pawn.Position;
+                if (cell.InBounds(map))
+                {
+                    cells.Add(cell);
+                }
             }
 
-            IntVec3 step = ResolveStep(delta);
-            IntVec3 current = pawn.Position;
-            for (int i = 0; i < Props.knockbackDistance; i++)
+            return cells;
+        }
+
+        private void PullEnemiesToCenter(Pawn caster, Map map, IntVec3 center)
+        {
+            List<Pawn> targets = PawnsInAbsorbRadius(map, center, caster)
+                .OrderByDescending(p => p.Position.DistanceToSquared(center))
+                .ToList();
+            HashSet<IntVec3> reservedCells = new HashSet<IntVec3> { caster.Position };
+
+            for (int i = 0; i < targets.Count; i++)
             {
-                IntVec3 next = current + step;
-                if (!next.InBounds(map) || !next.Walkable(map) || next.Impassable(map))
+                Pawn pawn = targets[i];
+                IntVec3 destination = ResolveAbsorbDestination(map, center, pawn, reservedCells);
+                reservedCells.Add(destination);
+                if (pawn.Position != destination)
+                {
+                    pawn.Position = destination;
+                    FleckMaker.ThrowDustPuff(destination.ToVector3Shifted(), map, 1.2f);
+                }
+
+                pawn.stances?.stunner?.StunFor(Props.stunTicks, caster, addBattleLog: false, showMote: true, disableRotation: true);
+            }
+        }
+
+        private List<Pawn> PawnsInAbsorbRadius(Map map, IntVec3 center, Pawn caster)
+        {
+            List<Pawn> pawns = new List<Pawn>();
+            foreach (IntVec3 cell in GenRadial.RadialCellsAround(center, Props.absorbRadius, useCenter: true))
+            {
+                if (!cell.InBounds(map))
+                {
+                    continue;
+                }
+
+                Pawn pawn = cell.GetFirstPawn(map);
+                if (pawn != null && pawn.Spawned && !pawn.Dead && CompAbilityEffect_ExterminationSlash.CanDamage(caster, pawn) && !pawns.Contains(pawn))
+                {
+                    pawns.Add(pawn);
+                }
+            }
+
+            return pawns;
+        }
+
+        private IntVec3 ResolveAbsorbDestination(Map map, IntVec3 center, Pawn pawn, HashSet<IntVec3> reservedCells)
+        {
+            foreach (IntVec3 cell in GenRadial.RadialCellsAround(center, Props.absorbRadius, useCenter: true))
+            {
+                if (!cell.InBounds(map) || !cell.Walkable(map) || cell.Impassable(map) || reservedCells.Contains(cell))
+                {
+                    continue;
+                }
+
+                Pawn occupant = cell.GetFirstPawn(map);
+                if (occupant != null && occupant != pawn)
+                {
+                    continue;
+                }
+
+                return cell;
+            }
+
+            return pawn.Position;
+        }
+
+        private void LaunchPawnFar(Pawn caster, Pawn pawn, IntVec3 center, IntVec3 origin, Map map)
+        {
+            IntVec3 direction = pawn.Position - center;
+            if (direction == IntVec3.Zero)
+            {
+                direction = center - origin;
+            }
+
+            IntVec3 step = ResolveStep(direction);
+            IntVec3 destination = pawn.Position;
+            for (int i = 0; i < Props.launchDistance; i++)
+            {
+                IntVec3 next = destination + step;
+                if (!next.InBounds(map) || !next.Walkable(map) || next.Impassable(map) || next.GetFirstPawn(map) != null)
                 {
                     break;
                 }
 
-                current = next;
+                destination = next;
             }
 
-            if (current != pawn.Position)
+            if (destination == pawn.Position)
             {
-                pawn.Position = current;
-                FleckMaker.ThrowDustPuff(current.ToVector3Shifted(), map, 1.1f);
+                destination = CellFinder.RandomClosewalkCellNear(pawn.Position, map, 2);
+            }
+
+            ThingDef flyerDef = DefDatabase<ThingDef>.GetNamedSilentFail("CEO_GiantCrushVictimFlyer");
+            CEOImpactPawnFlyer flyer = CEOImpactPawnFlyer.MakeFlyer(flyerDef, pawn, destination, null);
+            if (flyer != null)
+            {
+                GenSpawn.Spawn(flyer, pawn.Position, map);
             }
         }
 

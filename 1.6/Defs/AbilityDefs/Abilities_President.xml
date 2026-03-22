@@ -129,7 +129,7 @@
   <AbilityDef>
     <defName>CEO_GodTerminate</defName>
     <label>上帝终结</label>
-    <description>将自身化为黑白能量球冲向指定位置，在落点引发一次 3x3 的爆炸并击退范围内目标。</description>
+    <description>高速跃向指定位置，落地后将大范围内敌人吸附到中心并眩晕，短暂延迟后引爆终结特效，将敌人炸飞。</description>
     <iconPath>CEO/Abilities/GodTerminate</iconPath>
     <cooldownTicksRange>1200</cooldownTicksRange>
     <hostile>true</hostile>
@@ -140,7 +140,6 @@
       <verbClass>TempProject.Verb_CastAbilityGodTerminateJump</verbClass>
       <range>12.9</range>
       <warmupTime>0.25</warmupTime>
-      <flightEffecterDef>Wolfein_Sprint</flightEffecterDef>
       <soundCast>Psycast_Skip_Entry</soundCast>
       <soundLanding>Psycast_Skip_Exit</soundLanding>
       <targetParams>
@@ -152,9 +151,12 @@
     <comps>
       <li Class="TempProject.CompProperties_AbilityGodTerminate">
         <jumpRange>12.9</jumpRange>
-        <explosionRadius>1.5</explosionRadius>
+        <explosionRadius>2.5</explosionRadius>
+        <absorbRadius>7.5</absorbRadius>
         <explosionDamage>40</explosionDamage>
-        <knockbackDistance>1</knockbackDistance>
+        <explosionDelayTicks>0</explosionDelayTicks>
+        <stunTicks>300</stunTicks>
+        <launchDistance>8</launchDistance>
         <explosionDamageDef>Bomb</explosionDamageDef>
       </li>
     </comps>

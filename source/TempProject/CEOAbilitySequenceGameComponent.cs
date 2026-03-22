@@ -12,6 +12,7 @@ namespace TempProject
 
         private readonly List<PendingExterminationSlash> pendingSlashes = new List<PendingExterminationSlash>();
         private readonly List<PendingGiantCrush> pendingGiantCrushes = new List<PendingGiantCrush>();
+        private readonly List<PendingGodTerminate> pendingGodTerminates = new List<PendingGodTerminate>();
 
         public CEOAbilitySequenceGameComponent(Game game)
         {
@@ -19,7 +20,7 @@ namespace TempProject
 
         public override void GameComponentTick()
         {
-            if (pendingSlashes.Count == 0 && pendingGiantCrushes.Count == 0)
+            if (pendingSlashes.Count == 0 && pendingGiantCrushes.Count == 0 && pendingGodTerminates.Count == 0)
             {
                 return;
             }
@@ -72,6 +73,24 @@ namespace TempProject
                 }
 
                 pendingGiantCrushes.RemoveAt(i);
+            }
+
+            for (int i = pendingGodTerminates.Count - 1; i >= 0; i--)
+            {
+                PendingGodTerminate godTerminate = pendingGodTerminates[i];
+                if (godTerminate.Caster == null || godTerminate.Caster.Destroyed || godTerminate.Caster.MapHeld == null)
+                {
+                    pendingGodTerminates.RemoveAt(i);
+                    continue;
+                }
+
+                if (currentTick < godTerminate.DetonationTick)
+                {
+                    continue;
+                }
+
+                godTerminate.Comp?.ExecuteDelayedExplosion(godTerminate.Caster, godTerminate.Caster.MapHeld, godTerminate.Origin, godTerminate.Center);
+                pendingGodTerminates.RemoveAt(i);
             }
         }
 
@@ -162,6 +181,23 @@ namespace TempProject
             });
         }
 
+        public void QueueGodTerminate(Pawn caster, IntVec3 origin, IntVec3 center, CompAbilityEffect_GodTerminate comp)
+        {
+            if (caster?.MapHeld == null || comp == null)
+            {
+                return;
+            }
+
+            pendingGodTerminates.Add(new PendingGodTerminate
+            {
+                Caster = caster,
+                Origin = origin,
+                Center = center,
+                Comp = comp,
+                DetonationTick = Find.TickManager.TicksGame + comp.DelayTicks
+            });
+        }
+
         public static void GetSlashTiming(int damageFrameIndex, out int damageDelayTicks, out int releaseTicks)
         {
             ThingDef moteDef = DefDatabase<ThingDef>.GetNamedSilentFail(ExterminationSlashMoteDefName);
@@ -222,6 +258,15 @@ namespace TempProject
             public CompAbilityEffect_GiantCrush Comp;
             public int LaunchTick;
             public bool Launched;
+        }
+
+        private class PendingGodTerminate
+        {
+            public Pawn Caster;
+            public IntVec3 Origin;
+            public IntVec3 Center;
+            public CompAbilityEffect_GodTerminate Comp;
+            public int DetonationTick;
         }
     }
 }

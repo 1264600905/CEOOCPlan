@@ -11,46 +11,29 @@
     <altitudeLayer>Pawn</altitudeLayer>
     <drawerType>RealtimeOnly</drawerType>
     <pawnFlyer>
-      <flightDurationMin>0.62</flightDurationMin>
-      <flightSpeed>28</flightSpeed>
+      <flightDurationMin>0.82</flightDurationMin>
+      <flightSpeed>24</flightSpeed>
       <workerClass>PawnFlyerWorker</workerClass>
-      <heightFactor>0.35</heightFactor>
+      <heightFactor>0.4</heightFactor>
       <progressCurve>
         <points>
           <li>(0, 0)</li>
-          <li>(0.15, 0.22)</li>
-          <li>(0.35, 0.52)</li>
-          <li>(0.65, 0.83)</li>
-          <li>(0.85, 0.96)</li>
+          <li>(0.12, 0.1)</li>
+          <li>(0.3, 0.22)</li>
+          <li>(0.55, 0.48)</li>
+          <li>(0.78, 0.78)</li>
+          <li>(0.92, 0.96)</li>
           <li>(1, 1)</li>
         </points>
       </progressCurve>
     </pawnFlyer>
     <modExtensions>
       <li Class="TempProject.CEOGodTerminateFlightExtension">
-        <apexPositionPercent>0.3</apexPositionPercent>
-        <apexHeight>6</apexHeight>
-        <ascentDrawSize>3.8</ascentDrawSize>
-        <descentDrawSize>3.8</descentDrawSize>
-        <ascentRotationOffset>0</ascentRotationOffset>
-        <descentRotationOffset>0</descentRotationOffset>
-        <ascentFramePaths>
-          <li>CEO/Effects/GodTerminate/08</li>
-          <li>CEO/Effects/GodTerminate/09</li>
-          <li>CEO/Effects/GodTerminate/09_1</li>
-          <li>CEO/Effects/GodTerminate/10</li>
-          <li>CEO/Effects/GodTerminate/11</li>
-          <li>CEO/Effects/GodTerminate/12</li>
-          <li>CEO/Effects/GodTerminate/13</li>
-        </ascentFramePaths>
-        <descentFramePaths>
-          <li>CEO/Effects/GodTerminate/14</li>
-          <li>CEO/Effects/GodTerminate/15</li>
-          <li>CEO/Effects/GodTerminate/15_1</li>
-          <li>CEO/Effects/GodTerminate/16</li>
-          <li>CEO/Effects/GodTerminate/17</li>
-          <li>CEO/Effects/GodTerminate/18</li>
-        </descentFramePaths>
+        <apexPositionPercent>0.42</apexPositionPercent>
+        <apexHeight>8.5</apexHeight>
+        <ascentCurvePower>2.2</ascentCurvePower>
+        <descentCurvePower>0.55</descentCurvePower>
+        <descentSpeedFactor>2.5</descentSpeedFactor>
       </li>
     </modExtensions>
   </ThingDef>
