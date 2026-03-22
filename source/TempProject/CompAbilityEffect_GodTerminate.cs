@@ -10,6 +10,7 @@ namespace TempProject
     public class CompAbilityEffect_GodTerminate : CompAbilityEffect, ICompAbilityEffectOnJumpCompleted
     {
         private new CompProperties_AbilityGodTerminate Props => (CompProperties_AbilityGodTerminate)props;
+        private readonly Dictionary<int, IntVec3> pendingLaunchDirections = new Dictionary<int, IntVec3>();
 
         public int DelayTicks => Props.explosionDelayTicks;
 
@@ -73,6 +74,7 @@ namespace TempProject
             }
 
             IntVec3 landingCell = caster.Position;
+            pendingLaunchDirections.Clear();
             PullEnemiesToCenter(caster, map, landingCell);
 
             CEOAbilitySequenceGameComponent controller = Current.Game?.GetComponent<CEOAbilitySequenceGameComponent>();
@@ -107,6 +109,8 @@ namespace TempProject
                     LaunchPawnFar(caster, pawn, center, origin, map);
                 }
             }
+
+            pendingLaunchDirections.Clear();
         }
 
         private bool Reject(bool showMessages, string key)
@@ -158,6 +162,7 @@ namespace TempProject
             for (int i = 0; i < targets.Count; i++)
             {
                 Pawn pawn = targets[i];
+                pendingLaunchDirections[pawn.thingIDNumber] = ResolveRelativeDirection(pawn.Position - center, center - caster.Position);
                 IntVec3 destination = ResolveAbsorbDestination(map, center, pawn, reservedCells);
                 reservedCells.Add(destination);
                 if (pawn.Position != destination)
@@ -213,10 +218,10 @@ namespace TempProject
 
         private void LaunchPawnFar(Pawn caster, Pawn pawn, IntVec3 center, IntVec3 origin, Map map)
         {
-            IntVec3 direction = pawn.Position - center;
-            if (direction == IntVec3.Zero)
+            IntVec3 direction;
+            if (!pendingLaunchDirections.TryGetValue(pawn.thingIDNumber, out direction) || direction == IntVec3.Zero)
             {
-                direction = center - origin;
+                direction = ResolveRelativeDirection(pawn.Position - center, center - origin);
             }
 
             IntVec3 step = ResolveStep(direction);
@@ -243,6 +248,21 @@ namespace TempProject
             {
                 GenSpawn.Spawn(flyer, pawn.Position, map);
             }
+        }
+
+        private static IntVec3 ResolveRelativeDirection(IntVec3 primary, IntVec3 fallback)
+        {
+            if (primary != IntVec3.Zero)
+            {
+                return primary;
+            }
+
+            if (fallback != IntVec3.Zero)
+            {
+                return fallback;
+            }
+
+            return new IntVec3(0, 0, 1);
         }
 
         private static IntVec3 ResolveStep(IntVec3 delta)

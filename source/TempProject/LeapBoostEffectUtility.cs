@@ -7,6 +7,8 @@ namespace TempProject
     [StaticConstructorOnStartup]
     public static class LeapBoostEffectUtility
     {
+        private static readonly float[] RingScaleFactors = { 1f, 0.72f, 0.46f };
+
         private static readonly Dictionary<string, Material> MaterialCache = new Dictionary<string, Material>();
         private static readonly Dictionary<string, Vector2> TextureSizeCache = new Dictionary<string, Vector2>();
 
@@ -51,11 +53,14 @@ namespace TempProject
             pos.y = AltitudeLayer.FloorEmplacement.AltitudeFor();
             Vector2 textureSize = GetTextureSize(framePath);
             float aspect = textureSize.y > 0.01f ? textureSize.x / textureSize.y : 1f;
-            float drawHeight = ext.drawSize * comp.Props.scale;
-            Vector3 scale = new Vector3(drawHeight * aspect, 1f, drawHeight);
-            Matrix4x4 matrix = default;
-            matrix.SetTRS(pos, Quaternion.identity, scale);
-            Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0);
+            for (int i = 0; i < RingScaleFactors.Length; i++)
+            {
+                float drawHeight = ext.drawSize * comp.Props.scale * RingScaleFactors[i];
+                Vector3 scale = new Vector3(drawHeight * aspect, 1f, drawHeight);
+                Matrix4x4 matrix = default;
+                matrix.SetTRS(pos, Quaternion.identity, scale);
+                Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0);
+            }
         }
 
         private static bool TryGetMaterial(string path, out Material mat)
