@@ -3,14 +3,16 @@
 
   <AlienRace.AlienBackstoryDef ParentName="Wolfein_SpecialBackstory">
     <defName>CEO_BackstoryChild_President</defName>
-    <title>契约孤狼</title>
-    <titleShort>契约孤狼</titleShort>
-    <description>[PAWN_nameDef] 自幼被放进一套冰冷而高压的培养环境里。她很早就学会了观察、忍耐与出手，也早早明白了自己无法像普通 Wolfein 那样生活。</description>
+    <shuffleable>false</shuffleable>
+    <title>武学奇才</title>
+    <titleShort>武学奇才</titleShort>
+    <description>卢卡尔从小就展现她的武学天赋，短短 3 年就精通各种武器使用，很多招式她看一遍就能学会。</description>
     <slot>Childhood</slot>
     <skillGains>
-      <Melee>4</Melee>
-      <Social>3</Social>
-      <Intellectual>2</Intellectual>
+      <Shooting>3</Shooting>
+      <Melee>3</Melee>
+      <Crafting>3</Crafting>
+      <Intellectual>3</Intellectual>
     </skillGains>
     <spawnCategories>
       <li>CEO_BackstoryChild_President</li>
@@ -21,14 +23,15 @@
 
   <AlienRace.AlienBackstoryDef ParentName="Wolfein_SpecialBackstory">
     <defName>CEO_BackstoryAdult_President</defName>
+    <shuffleable>false</shuffleable>
     <title>搬运社社长</title>
     <titleShort>社长</titleShort>
-    <description>[PAWN_nameDef] 以“社长”之名行动。她不喜欢冗长自述，也几乎不解释自己的来历，只留下足够让人记住的强势风格与压迫感。</description>
+    <description>卢卡尔在游历世界后建立了自己的公司，在名为“幻想乡”的地方学会了穿越世界的能力。她每天都感觉有人在偷窥她。</description>
     <slot>Adulthood</slot>
     <skillGains>
-      <Melee>8</Melee>
-      <Social>4</Social>
-      <Intellectual>2</Intellectual>
+      <Melee>6</Melee>
+      <Medicine>6</Medicine>
+      <Social>6</Social>
     </skillGains>
     <spawnCategories>
       <li>CEO_BackstoryAdult_President</li>

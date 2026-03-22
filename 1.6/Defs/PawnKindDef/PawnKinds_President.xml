@@ -55,6 +55,12 @@
           <li>
             <def>CEO_WildGentleman</def>
           </li>
+          <li>
+            <def>CEO_CarryMaster</def>
+          </li>
+          <li>
+            <def>CEO_LeaderOfThePack</def>
+          </li>
         </extraForcedTraits>
         <extraForcedHediffs>
           <li>

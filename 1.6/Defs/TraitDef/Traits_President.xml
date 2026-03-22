@@ -20,4 +20,41 @@
     </degreeDatas>
   </TraitDef>
 
+  <TraitDef>
+    <defName>CEO_CarryMaster</defName>
+    <commonality>0.0</commonality>
+    <degreeDatas>
+      <li>
+        <label>搬运大师</label>
+        <description>她对调度、搬运与近身压制有着夸张到不讲理的掌控力，无论是扛货、作业还是正面肉搏，都能维持远超常人的效率。</description>
+        <statOffsets>
+          <CarryingCapacity>300</CarryingCapacity>
+        </statOffsets>
+        <statFactors>
+          <WorkSpeedGlobal>1.3</WorkSpeedGlobal>
+          <MeleeHitChance>1.3</MeleeHitChance>
+          <MeleeDodgeChance>1.3</MeleeDodgeChance>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>CEO_LeaderOfThePack</defName>
+    <commonality>0.0</commonality>
+    <degreeDatas>
+      <li>
+        <label>群狼之首</label>
+        <description>她对兽群有天然的统率力，能迅速驯服、照料并高效收集动物产出，像是天生就站在狼群最前方的人。</description>
+        <skillGains>
+          <Animals>8</Animals>
+        </skillGains>
+        <statFactors>
+          <AnimalGatherSpeed>1.8</AnimalGatherSpeed>
+          <AnimalGatherYield>1.8</AnimalGatherYield>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
 </Defs>
