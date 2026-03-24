@@ -25,7 +25,7 @@
       <Mass>1.2</Mass>
     </statBases>
     <recipeMaker>
-      <researchPrerequisite>Wolfein_AIPTWeapon</researchPrerequisite>
+      <researchPrerequisite>Wolfein_Industrial_production</researchPrerequisite>
       <recipeUsers Inherit="False">
         <li>Wolfein_TableMachining</li>
       </recipeUsers>
