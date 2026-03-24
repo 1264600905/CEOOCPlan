@@ -54,8 +54,8 @@
     <comps>
       <li Class="CEOOCPlan.CompProperties_AbilityExterminationSlash">
         <damageDef>Cut</damageDef>
-        <damageMultiplier>2.2</damageMultiplier>
-        <armorPenetrationMultiplier>1.1</armorPenetrationMultiplier>
+        <damageMultiplier>5.0</damageMultiplier>
+        <armorPenetration>1.1</armorPenetration>
         <width>3</width>
         <depth>2</depth>
       </li>
@@ -87,10 +87,10 @@
       <li Class="CEOOCPlan.CompProperties_AbilityGiantCrush">
         <stunTicks>45</stunTicks>
         <jumpRange>15</jumpRange>
-        <startDamageMultiplier>1.1</startDamageMultiplier>
+        <startDamageMultiplier>2.5</startDamageMultiplier>
         <explosionRadius>1.5</explosionRadius>
-        <landingDamageMultiplier>2.2</landingDamageMultiplier>
-        <armorPenetrationMultiplier>1.0</armorPenetrationMultiplier>
+        <landingDamageMultiplier>2.5</landingDamageMultiplier>
+        <armorPenetration>0.4</armorPenetration>
         <damageDef>Bomb</damageDef>
       </li>
     </comps>
@@ -154,8 +154,8 @@
         <jumpRange>12.9</jumpRange>
         <explosionRadius>2.5</explosionRadius>
         <absorbRadius>7.5</absorbRadius>
-        <damageMultiplier>2.4</damageMultiplier>
-        <armorPenetrationMultiplier>1.0</armorPenetrationMultiplier>
+        <damageMultiplier>4.0</damageMultiplier>
+        <armorPenetration>0.45</armorPenetration>
         <explosionDelayTicks>0</explosionDelayTicks>
         <stunTicks>300</stunTicks>
         <launchDistance>8</launchDistance>

@@ -8,16 +8,14 @@ namespace CEOOCPlan
     {
         private const float FallbackDamage = 8f;
 
-        public static AbilityDamageProfile Resolve(Pawn caster, DamageDef damageDef, float damageMultiplier, float armorPenetrationMultiplier = 1f)
+        public static AbilityDamageProfile Resolve(Pawn caster, DamageDef damageDef, float damageMultiplier, float armorPenetration = 0f)
         {
             float baseDamage = FallbackDamage;
-            float baseArmorPenetration = FallbackDamage * 0.015f;
 
             if (caster?.meleeVerbs != null)
             {
                 List<VerbEntry> verbs = caster.meleeVerbs.GetUpdatedAvailableVerbsList(terrainTools: false);
                 float bestDamage = 0f;
-                float bestArmorPenetration = 0f;
                 for (int i = 0; i < verbs.Count; i++)
                 {
                     Verb verb = verbs[i].verb;
@@ -33,13 +31,11 @@ namespace CEOOCPlan
                     }
 
                     bestDamage = verbDamage;
-                    bestArmorPenetration = verb.verbProps.AdjustedArmorPenetration(verb, caster);
                 }
 
                 if (bestDamage > 0f)
                 {
                     baseDamage = bestDamage;
-                    baseArmorPenetration = bestArmorPenetration;
                 }
             }
 
@@ -47,7 +43,7 @@ namespace CEOOCPlan
             {
                 DamageDef = damageDef,
                 DamageAmount = System.Math.Max(1, GenMath.RoundRandom(baseDamage * damageMultiplier)),
-                ArmorPenetration = baseArmorPenetration * armorPenetrationMultiplier
+                ArmorPenetration = armorPenetration
             };
         }
     }

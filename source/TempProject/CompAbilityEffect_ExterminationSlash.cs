@@ -32,7 +32,7 @@ namespace CEOOCPlan
                 CEOAbilitySequenceGameComponent controller = Current.Game?.GetComponent<CEOAbilitySequenceGameComponent>();
                 if (controller != null)
                 {
-                    AbilityDamageProfile damageProfile = CEOAbilityDamageUtility.Resolve(Caster, Props.damageDef, Props.damageMultiplier, Props.armorPenetrationMultiplier);
+                    AbilityDamageProfile damageProfile = CEOAbilityDamageUtility.Resolve(Caster, Props.damageDef, Props.damageMultiplier, Props.armorPenetration);
                     List<Thing> damageTargets = CollectDamageTargets(cells);
                     LogUtils.RuntimeMessage($"[ExterminationSlash.Damage] queue caster={Caster.LabelShortCap} damageDef={damageProfile.DamageDef?.defName ?? "null"} damage={damageProfile.DamageAmount} ap={damageProfile.ArmorPenetration} cells={cells.Count} targets={damageTargets.Count}");
                     controller.QueueExterminationSlash(Caster, cells, damageTargets, damageProfile.DamageDef, damageProfile.DamageAmount, damageProfile.ArmorPenetration, Props.damageFrameIndex);

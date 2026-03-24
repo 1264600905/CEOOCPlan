@@ -8,6 +8,7 @@ namespace CEOOCPlan
 {
     public class CEOImpactPawnFlyer : PawnFlyer
     {
+        private const int EarlyRespawnTicks = 3;
         private static readonly BindingFlags Flags = BindingFlags.Instance | BindingFlags.NonPublic;
         private static readonly FieldInfo DestCellField = typeof(PawnFlyer).GetField("destCell", Flags);
         private static readonly FieldInfo FlightDistanceField = typeof(PawnFlyer).GetField("flightDistance", Flags);
@@ -67,7 +68,8 @@ namespace CEOOCPlan
 
         protected override void TickInterval(int delta)
         {
-            if (ticksFlying >= ticksFlightTime - 1)
+            int respawnThreshold = System.Math.Max(0, ticksFlightTime - 1 - EarlyRespawnTicks);
+            if (ticksFlying >= respawnThreshold)
             {
                 RespawnPawn();
                 Destroy();

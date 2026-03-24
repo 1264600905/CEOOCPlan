@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -10,7 +9,6 @@ namespace CEOOCPlan
     public class CompAbilityEffect_GodTerminate : CompAbilityEffect, ICompAbilityEffectOnJumpCompleted
     {
         private new CompProperties_AbilityGodTerminate Props => (CompProperties_AbilityGodTerminate)props;
-        private readonly Dictionary<int, IntVec3> pendingLaunchDirections = new Dictionary<int, IntVec3>();
 
         public int DelayTicks => Props.explosionDelayTicks;
 
@@ -74,8 +72,6 @@ namespace CEOOCPlan
             }
 
             IntVec3 landingCell = caster.Position;
-            pendingLaunchDirections.Clear();
-            PullEnemiesToCenter(caster, map, landingCell);
 
             CEOAbilitySequenceGameComponent controller = Current.Game?.GetComponent<CEOAbilitySequenceGameComponent>();
             if (controller != null)
@@ -95,7 +91,7 @@ namespace CEOOCPlan
                 return;
             }
 
-            AbilityDamageProfile damageProfile = CEOAbilityDamageUtility.Resolve(caster, Props.damageDef, Props.damageMultiplier, Props.armorPenetrationMultiplier);
+            AbilityDamageProfile damageProfile = CEOAbilityDamageUtility.Resolve(caster, Props.damageDef, Props.damageMultiplier, Props.armorPenetration);
             if (damageProfile.DamageDef == null)
             {
                 return;
@@ -112,11 +108,9 @@ namespace CEOOCPlan
                 pawn.TakeDamage(new DamageInfo(damageProfile.DamageDef, damageProfile.DamageAmount, damageProfile.ArmorPenetration, -1f, caster));
                 if (pawn.Spawned && !pawn.Dead)
                 {
-                    LaunchPawnFar(caster, pawn, center, origin, map);
+                    LaunchPawnFar(pawn, center, map);
                 }
             }
-
-            pendingLaunchDirections.Clear();
         }
 
         private bool Reject(bool showMessages, string key)
@@ -158,78 +152,9 @@ namespace CEOOCPlan
             return cells;
         }
 
-        private void PullEnemiesToCenter(Pawn caster, Map map, IntVec3 center)
+        private void LaunchPawnFar(Pawn pawn, IntVec3 center, Map map)
         {
-            List<Pawn> targets = PawnsInAbsorbRadius(map, center, caster)
-                .OrderByDescending(p => p.Position.DistanceToSquared(center))
-                .ToList();
-            HashSet<IntVec3> reservedCells = new HashSet<IntVec3> { caster.Position };
-
-            for (int i = 0; i < targets.Count; i++)
-            {
-                Pawn pawn = targets[i];
-                pendingLaunchDirections[pawn.thingIDNumber] = ResolveRelativeDirection(pawn.Position - center, center - caster.Position);
-                IntVec3 destination = ResolveAbsorbDestination(map, center, pawn, reservedCells);
-                reservedCells.Add(destination);
-                if (pawn.Position != destination)
-                {
-                    pawn.Position = destination;
-                    FleckMaker.ThrowDustPuff(destination.ToVector3Shifted(), map, 1.2f);
-                }
-
-                pawn.stances?.stunner?.StunFor(Props.stunTicks, caster, addBattleLog: false, showMote: true, disableRotation: true);
-            }
-        }
-
-        private List<Pawn> PawnsInAbsorbRadius(Map map, IntVec3 center, Pawn caster)
-        {
-            List<Pawn> pawns = new List<Pawn>();
-            foreach (IntVec3 cell in GenRadial.RadialCellsAround(center, Props.absorbRadius, useCenter: true))
-            {
-                if (!cell.InBounds(map))
-                {
-                    continue;
-                }
-
-                Pawn pawn = cell.GetFirstPawn(map);
-                if (pawn != null && pawn.Spawned && !pawn.Dead && CompAbilityEffect_ExterminationSlash.CanDamage(caster, pawn) && !pawns.Contains(pawn))
-                {
-                    pawns.Add(pawn);
-                }
-            }
-
-            return pawns;
-        }
-
-        private IntVec3 ResolveAbsorbDestination(Map map, IntVec3 center, Pawn pawn, HashSet<IntVec3> reservedCells)
-        {
-            foreach (IntVec3 cell in GenRadial.RadialCellsAround(center, Props.absorbRadius, useCenter: true))
-            {
-                if (!cell.InBounds(map) || !cell.Walkable(map) || cell.Impassable(map) || reservedCells.Contains(cell))
-                {
-                    continue;
-                }
-
-                Pawn occupant = cell.GetFirstPawn(map);
-                if (occupant != null && occupant != pawn)
-                {
-                    continue;
-                }
-
-                return cell;
-            }
-
-            return pawn.Position;
-        }
-
-        private void LaunchPawnFar(Pawn caster, Pawn pawn, IntVec3 center, IntVec3 origin, Map map)
-        {
-            IntVec3 direction;
-            if (!pendingLaunchDirections.TryGetValue(pawn.thingIDNumber, out direction) || direction == IntVec3.Zero)
-            {
-                direction = ResolveRelativeDirection(pawn.Position - center, center - origin);
-            }
-
+            IntVec3 direction = ResolveRelativeDirection(pawn.Position - center);
             IntVec3 step = ResolveStep(direction);
             IntVec3 destination = pawn.Position;
             for (int i = 0; i < Props.launchDistance; i++)
@@ -256,16 +181,11 @@ namespace CEOOCPlan
             }
         }
 
-        private static IntVec3 ResolveRelativeDirection(IntVec3 primary, IntVec3 fallback)
+        private static IntVec3 ResolveRelativeDirection(IntVec3 primary)
         {
             if (primary != IntVec3.Zero)
             {
                 return primary;
-            }
-
-            if (fallback != IntVec3.Zero)
-            {
-                return fallback;
             }
 
             return new IntVec3(0, 0, 1);

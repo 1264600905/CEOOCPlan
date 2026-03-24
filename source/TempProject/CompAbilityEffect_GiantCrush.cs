@@ -114,7 +114,7 @@ namespace CEOOCPlan
                 return;
             }
 
-            AbilityDamageProfile damageProfile = CEOAbilityDamageUtility.Resolve(caster, Props.damageDef, Props.startDamageMultiplier, Props.armorPenetrationMultiplier);
+            AbilityDamageProfile damageProfile = CEOAbilityDamageUtility.Resolve(caster, Props.damageDef, Props.startDamageMultiplier, Props.armorPenetration);
             if (damageProfile.DamageDef == null)
             {
                 return;
@@ -147,7 +147,7 @@ namespace CEOOCPlan
 
         private void ApplyLandingDamage(Pawn caster, Map map, IntVec3 landingCell)
         {
-            AbilityDamageProfile damageProfile = CEOAbilityDamageUtility.Resolve(caster, Props.damageDef, Props.landingDamageMultiplier, Props.armorPenetrationMultiplier);
+            AbilityDamageProfile damageProfile = CEOAbilityDamageUtility.Resolve(caster, Props.damageDef, Props.landingDamageMultiplier, Props.armorPenetration);
             if (damageProfile.DamageDef == null)
             {
                 return;

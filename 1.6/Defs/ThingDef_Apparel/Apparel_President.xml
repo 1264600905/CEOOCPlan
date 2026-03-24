@@ -12,6 +12,16 @@
       <shaderType>CutoutComplex</shaderType>
     </graphicData>
     <smeltable>false</smeltable>
+    <recipeMaker>
+      <unfinishedThingDef>Wolfein_UnfinishedApparel</unfinishedThingDef>
+      <recipeUsers Inherit="false">
+        <li>ElectricTailoringBench</li>
+        <li>HandTailoringBench</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>Wolfein_Industrial_production</li>
+      </researchPrerequisites>
+    </recipeMaker>
     <costList>
       <Wolfein_CompositeFabric>80</Wolfein_CompositeFabric>
       <Plasteel>20</Plasteel>
@@ -70,6 +80,16 @@
       <shaderType>CutoutComplex</shaderType>
     </graphicData>
     <smeltable>false</smeltable>
+    <recipeMaker>
+      <unfinishedThingDef>Wolfein_UnfinishedApparel</unfinishedThingDef>
+      <recipeUsers Inherit="false">
+        <li>ElectricTailoringBench</li>
+        <li>HandTailoringBench</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>Wolfein_Industrial_production</li>
+      </researchPrerequisites>
+    </recipeMaker>
     <costList>
       <Wolfein_AlloyMaterials>30</Wolfein_AlloyMaterials>
       <Wolfein_CompositeFabric>70</Wolfein_CompositeFabric>
@@ -131,6 +151,16 @@
       <drawSize>2.0</drawSize>
     </graphicData>
     <smeltable>false</smeltable>
+    <recipeMaker>
+      <unfinishedThingDef>Wolfein_UnfinishedApparel</unfinishedThingDef>
+      <recipeUsers Inherit="false">
+        <li>ElectricTailoringBench</li>
+        <li>HandTailoringBench</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>Wolfein_Industrial_production</li>
+      </researchPrerequisites>
+    </recipeMaker>
     <costList>
       <Cloth>20</Cloth>
       <Plasteel>5</Plasteel>

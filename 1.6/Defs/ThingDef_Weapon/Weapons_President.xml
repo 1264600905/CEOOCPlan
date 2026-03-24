@@ -24,6 +24,16 @@
       <WorkToMake>1</WorkToMake>
       <Mass>1.2</Mass>
     </statBases>
+    <recipeMaker>
+      <researchPrerequisite>Wolfein_AIPTWeapon</researchPrerequisite>
+      <recipeUsers Inherit="False">
+        <li>Wolfein_TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <displayPriority>400</displayPriority>
+    </recipeMaker>
     <weaponClasses>
       <li>Melee</li>
     </weaponClasses>
