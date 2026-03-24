@@ -1,6 +1,6 @@
-using Verse;
+﻿using Verse;
 
-namespace TempProject
+namespace CEOOCPlan
 {
     public class CEOGodTerminateFlightExtension : DefModExtension
     {

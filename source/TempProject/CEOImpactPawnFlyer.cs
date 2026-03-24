@@ -1,10 +1,10 @@
-using System.Reflection;
+﻿using System.Reflection;
 using RimWorld;
 using Verse;
 using Verse.AI;
 using Verse.Sound;
 
-namespace TempProject
+namespace CEOOCPlan
 {
     public class CEOImpactPawnFlyer : PawnFlyer
     {

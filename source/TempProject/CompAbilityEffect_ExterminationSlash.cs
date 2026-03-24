@@ -1,10 +1,10 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
 
-namespace TempProject
+namespace CEOOCPlan
 {
     public class CompAbilityEffect_ExterminationSlash : CompAbilityEffect
     {

@@ -1,7 +1,7 @@
-using Verse;
+﻿using Verse;
 using UnityEngine;
 
-namespace TempProject
+namespace CEOOCPlan
 {
     public class HediffCompProperties_LeapOrbit : HediffCompProperties
     {

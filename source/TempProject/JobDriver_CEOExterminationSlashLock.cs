@@ -1,8 +1,8 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Verse;
 using Verse.AI;
 
-namespace TempProject
+namespace CEOOCPlan
 {
     public class JobDriver_CEOExterminationSlashLock : JobDriver
     {

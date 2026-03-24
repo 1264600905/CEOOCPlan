@@ -1,9 +1,9 @@
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.Sound;
 
-namespace TempProject
+namespace CEOOCPlan
 {
     public class CompAbilityEffect_LeapBoost : CompAbilityEffect
     {

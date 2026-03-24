@@ -1,4 +1,4 @@
-# 自动化编译部署脚本,注意在第一次执行部署脚本之前先改名称，别再用TempProject去部署了好嘛？
+﻿# 自动化编译部署脚本,注意在第一次执行部署脚本之前先改名称，不要再用旧占位名部署。
 # 写完代码和XML必须执行此脚本部署！这是标准开发流程无需过问。
 
 # ==========================================
@@ -13,7 +13,12 @@ $RimWorldModDir = "H:\SteamLibrary\steamapps\common\RimWorld\Mods"
 
 # C# 项目文件路径
 $CsprojPaths = @(
-    "$PSScriptRoot\source\TempProject\TempProject.csproj"
+    "$PSScriptRoot\source\TempProject\CEOOCPlan.csproj"
+)
+
+# 历史遗留的冲突程序集；如果不清理，RimWorld 可能先加载同名旧 DLL，导致 XML 找不到本模组类型
+$ObsoleteAssemblyFiles = @(
+    "TempProject.dll"
 )
 
 # 需要同步到游戏目录的项目 (文件夹或文件)
@@ -107,7 +112,7 @@ Write-Host ">>> 步骤 1: 编译 C# 项目..." -ForegroundColor Gray
 foreach ($csprojPath in $CsprojPaths) {
     if (Test-Path $csprojPath) {
         Write-Host "  -> 编译: $csprojPath" -ForegroundColor DarkGray
-        dotnet build "$csprojPath"
+        dotnet build "$csprojPath" -c Debug
         if ($LASTEXITCODE -ne 0) {
             Write-Host "编译失败，请检查代码错误！" -ForegroundColor Red
             exit
@@ -118,6 +123,16 @@ foreach ($csprojPath in $CsprojPaths) {
     }
 }
 Write-Host "编译成功！" -ForegroundColor Green
+
+Write-Host "`n>>> 步骤 1.5: 清理历史遗留程序集..." -ForegroundColor Gray
+$localAssemblyDir = Join-Path $devPath "1.6\Assemblies"
+foreach ($assemblyFile in $ObsoleteAssemblyFiles) {
+    $localAssemblyPath = Join-Path $localAssemblyDir $assemblyFile
+    if (Test-Path $localAssemblyPath) {
+        Remove-Item -Path $localAssemblyPath -Force
+        Write-Host "  已删除本地旧程序集: $assemblyFile" -ForegroundColor DarkGray
+    }
+}
 
 # 2. 清理目标目录
 Write-Host "`n>>> 步骤 2: 清理目标目录 (排除保护文件)..." -ForegroundColor Gray

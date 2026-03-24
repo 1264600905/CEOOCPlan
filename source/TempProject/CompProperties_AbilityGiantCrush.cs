@@ -1,7 +1,7 @@
-using RimWorld;
+﻿using RimWorld;
 using Verse;
 
-namespace TempProject
+namespace CEOOCPlan
 {
     public class CompProperties_AbilityGiantCrush : CompProperties_AbilityEffect
     {

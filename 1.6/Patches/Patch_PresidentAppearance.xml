@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/AlienRace.ThingDef_AlienRace[defName='Wolfein_Race']/alienRace/generalSettings/alienPartGenerator/bodyAddons/li[name='Wolfein right ear']/conditions</xpath>
+    <value>
+      <Not>
+        <Or>
+          <Backstory>
+            <backstory>CEO_BackstoryAdult_President</backstory>
+          </Backstory>
+        </Or>
+      </Not>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/AlienRace.ThingDef_AlienRace[defName='Wolfein_Race']/alienRace/generalSettings/alienPartGenerator/bodyAddons/li[name='Wolfein left ear']/conditions</xpath>
+    <value>
+      <Not>
+        <Or>
+          <Backstory>
+            <backstory>CEO_BackstoryAdult_President</backstory>
+          </Backstory>
+        </Or>
+      </Not>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/AlienRace.ThingDef_AlienRace[defName='Wolfein_Race']/alienRace/generalSettings/alienPartGenerator/bodyAddons/li[name='Wolfein ahoge']/conditions</xpath>
+    <value>
+      <Not>
+        <Or>
+          <Backstory>
+            <backstory>CEO_BackstoryAdult_President</backstory>
+          </Backstory>
+        </Or>
+      </Not>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/AlienRace.ThingDef_AlienRace[defName='Wolfein_Race']/alienRace/generalSettings/alienPartGenerator/bodyAddons/li[name='Wolfein hair']/conditions</xpath>
+    <value>
+      <Not>
+        <Or>
+          <Backstory>
+            <backstory>CEO_BackstoryAdult_President</backstory>
+          </Backstory>
+        </Or>
+      </Not>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/AlienRace.ThingDef_AlienRace[defName='Wolfein_Race']/alienRace/generalSettings/alienPartGenerator/bodyAddons</xpath>
+    <value>
+      <li>
+        <name>CEO president right ear</name>
+        <userCustomizable>false</userCustomizable>
+        <path>CEO/PresidentAppearance/EarRight/president_ear_right</path>
+        <inFrontOfBody>true</inFrontOfBody>
+        <colorChannel>hair</colorChannel>
+        <layerInvert>true</layerInvert>
+        <angle>0</angle>
+        <drawSize>1</drawSize>
+        <scaleWithPawnDrawsize>true</scaleWithPawnDrawsize>
+        <defaultOffset>Center</defaultOffset>
+        <alignWithHead>true</alignWithHead>
+        <useSkipFlags>
+          <li>Wolfein_Rightear</li>
+        </useSkipFlags>
+        <conditions>
+          <BodyPart>
+            <bodyPartLabel>right ear</bodyPartLabel>
+          </BodyPart>
+          <Posture>
+            <drawnStanding>true</drawnStanding>
+            <drawnLaying>true</drawnLaying>
+            <drawnInBed>true</drawnInBed>
+          </Posture>
+          <Backstory>
+            <backstory>CEO_BackstoryAdult_President</backstory>
+          </Backstory>
+        </conditions>
+        <offsets>
+          <north>
+            <bodyTypes>
+              <Female>(0.0, 0.0)</Female>
+            </bodyTypes>
+            <layerOffset>-0.328</layerOffset>
+          </north>
+          <south>
+            <bodyTypes>
+              <Female>(0.0, 0.0)</Female>
+            </bodyTypes>
+            <layerOffset>-0.268</layerOffset>
+          </south>
+          <east>
+            <bodyTypes>
+              <Female>(0.0, 0.0)</Female>
+            </bodyTypes>
+            <layerOffset>0.32</layerOffset>
+          </east>
+        </offsets>
+      </li>
+
+      <li>
+        <name>CEO president left ear</name>
+        <userCustomizable>false</userCustomizable>
+        <path>CEO/PresidentAppearance/EarLeft/president_ear_left</path>
+        <inFrontOfBody>true</inFrontOfBody>
+        <colorChannel>hair</colorChannel>
+        <layerInvert>true</layerInvert>
+        <angle>0</angle>
+        <drawSize>1</drawSize>
+        <scaleWithPawnDrawsize>true</scaleWithPawnDrawsize>
+        <defaultOffset>Center</defaultOffset>
+        <alignWithHead>true</alignWithHead>
+        <useSkipFlags>
+          <li>Wolfein_Leftear</li>
+        </useSkipFlags>
+        <conditions>
+          <BodyPart>
+            <bodyPartLabel>left ear</bodyPartLabel>
+          </BodyPart>
+          <Posture>
+            <drawnStanding>true</drawnStanding>
+            <drawnLaying>true</drawnLaying>
+            <drawnInBed>true</drawnInBed>
+          </Posture>
+          <Backstory>
+            <backstory>CEO_BackstoryAdult_President</backstory>
+          </Backstory>
+        </conditions>
+        <offsets>
+          <north>
+            <bodyTypes>
+              <Female>(0.0, 0.0)</Female>
+            </bodyTypes>
+            <layerOffset>-0.328</layerOffset>
+          </north>
+          <south>
+            <bodyTypes>
+              <Female>(0.0, 0.0)</Female>
+            </bodyTypes>
+            <layerOffset>-0.268</layerOffset>
+          </south>
+          <east>
+            <bodyTypes>
+              <Female>(0.0, 0.0)</Female>
+            </bodyTypes>
+            <layerOffset>-0.32</layerOffset>
+          </east>
+        </offsets>
+      </li>
+
+      <li>
+        <name>CEO president hair front</name>
+        <userCustomizable>false</userCustomizable>
+        <path>CEO/PresidentAppearance/Hair/president_hair</path>
+        <inFrontOfBody>true</inFrontOfBody>
+        <colorChannel>hair</colorChannel>
+        <layerInvert>false</layerInvert>
+        <angle>0</angle>
+        <drawSize>1.42</drawSize>
+        <scaleWithPawnDrawsize>true</scaleWithPawnDrawsize>
+        <defaultOffset>Center</defaultOffset>
+        <alignWithHead>true</alignWithHead>
+        <useSkipFlags>
+          <li>Wolfein_Hair</li>
+        </useSkipFlags>
+        <conditions>
+          <BodyPart>
+            <bodyPart>Head</bodyPart>
+          </BodyPart>
+          <Posture>
+            <drawnStanding>true</drawnStanding>
+            <drawnLaying>true</drawnLaying>
+            <drawnInBed>true</drawnInBed>
+          </Posture>
+          <Backstory>
+            <backstory>CEO_BackstoryAdult_President</backstory>
+          </Backstory>
+        </conditions>
+        <offsets>
+          <west>
+            <bodyTypes>
+              <Female>(0.0, -0.3)</Female>
+            </bodyTypes>
+            <layerOffset>-0.278</layerOffset>
+          </west>
+          <south>
+            <bodyTypes>
+              <Female>(0.0, -0.3)</Female>
+            </bodyTypes>
+            <layerOffset>-0.278</layerOffset>
+          </south>
+          <north>
+            <bodyTypes>
+              <Female>(0.0, -0.3)</Female>
+            </bodyTypes>
+            <layerOffset>-0.278</layerOffset>
+          </north>
+          <east>
+            <bodyTypes>
+              <Female>(0.0, -0.3)</Female>
+            </bodyTypes>
+            <layerOffset>-0.278</layerOffset>
+          </east>
+        </offsets>
+      </li>
+
+      <li>
+        <name>CEO president hair back</name>
+        <userCustomizable>false</userCustomizable>
+        <path>CEO/PresidentAppearance/Hair/president_hair_bg</path>
+        <inFrontOfBody>false</inFrontOfBody>
+        <colorChannel>hair</colorChannel>
+        <layerInvert>false</layerInvert>
+        <angle>0</angle>
+        <drawSize>1.42</drawSize>
+        <scaleWithPawnDrawsize>true</scaleWithPawnDrawsize>
+        <defaultOffset>Center</defaultOffset>
+        <alignWithHead>true</alignWithHead>
+        <useSkipFlags>
+          <li>Wolfein_Hair</li>
+        </useSkipFlags>
+        <conditions>
+          <BodyPart>
+            <bodyPart>Head</bodyPart>
+          </BodyPart>
+          <Posture>
+            <drawnStanding>true</drawnStanding>
+            <drawnLaying>true</drawnLaying>
+            <drawnInBed>true</drawnInBed>
+          </Posture>
+          <Backstory>
+            <backstory>CEO_BackstoryAdult_President</backstory>
+          </Backstory>
+        </conditions>
+        <offsets>
+          <west>
+            <bodyTypes>
+              <Female>(0.0, -20.0)</Female>
+            </bodyTypes>
+            <layerOffset>-0.275</layerOffset>
+          </west>
+          <south>
+            <bodyTypes>
+              <Female>(0.0, -0.3)</Female>
+            </bodyTypes>
+            <layerOffset>-0.299</layerOffset>
+          </south>
+          <north>
+            <bodyTypes>
+              <Female>(0.0, -20.0)</Female>
+            </bodyTypes>
+            <layerOffset>-0.275</layerOffset>
+          </north>
+          <east>
+            <bodyTypes>
+              <Female>(0.0, -20.0)</Female>
+            </bodyTypes>
+            <layerOffset>-0.275</layerOffset>
+          </east>
+        </offsets>
+      </li>
+    </value>
+  </Operation>
+
+</Patch>

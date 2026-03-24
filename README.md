@@ -1,4 +1,4 @@
-# RimWorld Mod Template
+﻿# RimWorld Mod Template
 
 这是一个专门为AI开发者设计的RimWorld模组模板工程，用于快速创建和开发RimWorld模组。
 
@@ -13,15 +13,15 @@ RimWorld Mod Template/
 ├── 参考文档/                       # 参考文档和示例代码
 ├── Textures/                      # 贴图资源
 └── source/                       # C#源代码
-    └── TempProject/              # 主要模组项目
+    └── 模组主项目/               # 主要模组项目
 ```
 
 ## 重要路径说明
 
 ### 开发相关路径
-- **`source/TempProject/`** - 主要的C#模组代码存放位置
-  - `TempProject.csproj` - 项目文件
-  - `TempProject.sln` - 解决方案文件
+- **`source/`** - 主要的 C# 模组代码存放位置
+  - `CEOOCPlan.csproj` - 项目文件
+  - `CEOOCPlan.sln` - 解决方案文件
   - 包含模组的主要逻辑类文件
 
 ### 配置文件
@@ -47,7 +47,7 @@ RimWorld Mod Template/
 ## 开发指南
 
 ### 1. 项目设置
-- 主要C#代码位于 `source/TempProject/`
+- 主要 C# 代码位于 `source/`
 - 使用Visual Studio进行开发, 使用.net 4.8
 - 需要安装.NET框架和RimWorld开发环境
 
@@ -79,7 +79,7 @@ error CS0246: 未能找到类型或命名空间名"Verse"
 
 ## 快速开始
 1. 克隆或下载此模板
-2. 重命名 `TempProject` 为你的模组名称
+2. 清理模板遗留占位名并改成你的模组名称
 3. 修改 `About/About.xml` 中的模组信息
 4. 开始在 `source/` 目录下编写你的模组代码
 5. 参考示例文档学习具体的实现方法
@@ -88,7 +88,7 @@ error CS0246: 未能找到类型或命名空间名"Verse"
 
 作者提示： 注意使用rimworld-source mcp工具进行开发！
 注意阅读规则文件 D:\RimworldProject\模组模板\模组模板\.cursor\rules\rule.mdc
-如果正式开发，记得把TempProject重新命名为标准的模组名称！
+如果正式开发，记得把旧占位名重命名为标准的模组名称！
 
 deploy.ps1 是我们的部署脚本,会自动部署和清理残余文件。
 

@@ -1,13 +1,13 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Verse;
 
-namespace TempProject
+namespace CEOOCPlan
 {
     /// <summary>
-    /// TempProjectSettings
+    /// CEOOCPlanSettings
     /// 通用 Mod 设置数据类：启用开关、开发者工具、调试日志与强制放置蓝图示例项。
     /// </summary>
-    public class TempProjectSettings : ModSettings
+    public class CEOOCPlanSettings : ModSettings
     {
         public bool modEnabled = true;
         public bool enableDeveloperTools = false;

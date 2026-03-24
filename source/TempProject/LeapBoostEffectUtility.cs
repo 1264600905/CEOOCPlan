@@ -1,8 +1,8 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using Verse;
 
-namespace TempProject
+namespace CEOOCPlan
 {
     [StaticConstructorOnStartup]
     public static class LeapBoostEffectUtility

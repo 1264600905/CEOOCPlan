@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
   <ThingDef ParentName="MoteBase">
@@ -6,7 +6,7 @@
     <label>mote</label>
     <category>Mote</category>
     <altitudeLayer>MoteOverhead</altitudeLayer>
-    <thingClass>TempProject.Mote_CEOAnimated</thingClass>
+    <thingClass>CEOOCPlan.Mote_CEOAnimated</thingClass>
     <isSaveable>false</isSaveable>
     <tickerType>Normal</tickerType>
     <useHitPoints>false</useHitPoints>
@@ -22,7 +22,7 @@
       <fadeOutTime>0.06</fadeOutTime>
     </mote>
     <modExtensions>
-      <li Class="TempProject.CEOAnimatedMoteExtension">
+      <li Class="CEOOCPlan.CEOAnimatedMoteExtension">
         <fps>1</fps>
         <drawSize>1.2</drawSize>
         <framePaths>
@@ -37,7 +37,7 @@
     <label>mote</label>
     <category>Mote</category>
     <altitudeLayer>MoteOverhead</altitudeLayer>
-    <thingClass>TempProject.Mote_CEOAnimated</thingClass>
+    <thingClass>CEOOCPlan.Mote_CEOAnimated</thingClass>
     <isSaveable>false</isSaveable>
     <tickerType>Normal</tickerType>
     <useHitPoints>false</useHitPoints>
@@ -53,7 +53,7 @@
       <fadeOutTime>0</fadeOutTime>
     </mote>
     <modExtensions>
-      <li Class="TempProject.CEOAnimatedMoteExtension">
+      <li Class="CEOOCPlan.CEOAnimatedMoteExtension">
         <fps>7.5</fps>
         <drawSize>1.0</drawSize>
         <loop>true</loop>
@@ -72,7 +72,7 @@
     <label>mote</label>
     <category>Mote</category>
     <altitudeLayer>MoteOverhead</altitudeLayer>
-    <thingClass>TempProject.Mote_CEOAnimated</thingClass>
+    <thingClass>CEOOCPlan.Mote_CEOAnimated</thingClass>
     <isSaveable>false</isSaveable>
     <tickerType>Normal</tickerType>
     <useHitPoints>false</useHitPoints>
@@ -88,7 +88,7 @@
       <fadeOutTime>0.08</fadeOutTime>
     </mote>
     <modExtensions>
-      <li Class="TempProject.CEOAnimatedMoteExtension">
+      <li Class="CEOOCPlan.CEOAnimatedMoteExtension">
         <fps>36</fps>
         <drawSize>3.2</drawSize>
         <framePaths>
@@ -107,7 +107,7 @@
     <label>mote</label>
     <category>Mote</category>
     <altitudeLayer>MoteOverhead</altitudeLayer>
-    <thingClass>TempProject.Mote_CEOAnimated</thingClass>
+    <thingClass>CEOOCPlan.Mote_CEOAnimated</thingClass>
     <isSaveable>false</isSaveable>
     <tickerType>Normal</tickerType>
     <useHitPoints>false</useHitPoints>
@@ -123,7 +123,7 @@
       <fadeOutTime>0.08</fadeOutTime>
     </mote>
     <modExtensions>
-      <li Class="TempProject.CEOAnimatedMoteExtension">
+      <li Class="CEOOCPlan.CEOAnimatedMoteExtension">
         <fps>9</fps>
         <drawSize>3.8</drawSize>
         <framePaths>
@@ -141,7 +141,7 @@
     <label>mote</label>
     <category>Mote</category>
     <altitudeLayer>MoteOverhead</altitudeLayer>
-    <thingClass>TempProject.Mote_CEOAnimated</thingClass>
+    <thingClass>CEOOCPlan.Mote_CEOAnimated</thingClass>
     <isSaveable>false</isSaveable>
     <tickerType>Normal</tickerType>
     <useHitPoints>false</useHitPoints>
@@ -157,7 +157,7 @@
       <fadeOutTime>0.08</fadeOutTime>
     </mote>
     <modExtensions>
-      <li Class="TempProject.CEOAnimatedMoteExtension">
+      <li Class="CEOOCPlan.CEOAnimatedMoteExtension">
         <fps>9</fps>
         <drawSize>4.4</drawSize>
         <framePaths>
@@ -177,7 +177,7 @@
     <label>mote</label>
     <category>Mote</category>
     <altitudeLayer>MoteOverhead</altitudeLayer>
-    <thingClass>TempProject.Mote_CEOAnimated</thingClass>
+    <thingClass>CEOOCPlan.Mote_CEOAnimated</thingClass>
     <isSaveable>false</isSaveable>
     <tickerType>Normal</tickerType>
     <useHitPoints>false</useHitPoints>
@@ -193,7 +193,7 @@
       <fadeOutTime>0.08</fadeOutTime>
     </mote>
     <modExtensions>
-      <li Class="TempProject.CEOAnimatedMoteExtension">
+      <li Class="CEOOCPlan.CEOAnimatedMoteExtension">
         <fps>18</fps>
         <drawSize>4.0</drawSize>
         <framePaths>
@@ -214,7 +214,7 @@
     <label>mote</label>
     <category>Mote</category>
     <altitudeLayer>MoteOverhead</altitudeLayer>
-    <thingClass>TempProject.Mote_CEOAnimated</thingClass>
+    <thingClass>CEOOCPlan.Mote_CEOAnimated</thingClass>
     <isSaveable>false</isSaveable>
     <tickerType>Normal</tickerType>
     <useHitPoints>false</useHitPoints>
@@ -230,7 +230,7 @@
       <fadeOutTime>0.08</fadeOutTime>
     </mote>
     <modExtensions>
-      <li Class="TempProject.CEOAnimatedMoteExtension">
+      <li Class="CEOOCPlan.CEOAnimatedMoteExtension">
         <fps>18</fps>
         <drawSize>3.6</drawSize>
         <framePaths>
@@ -257,7 +257,7 @@
     <label>mote</label>
     <category>Mote</category>
     <altitudeLayer>MoteOverhead</altitudeLayer>
-    <thingClass>TempProject.Mote_CEOAnimated</thingClass>
+    <thingClass>CEOOCPlan.Mote_CEOAnimated</thingClass>
     <isSaveable>false</isSaveable>
     <tickerType>Normal</tickerType>
     <useHitPoints>false</useHitPoints>
@@ -273,7 +273,7 @@
       <fadeOutTime>0.08</fadeOutTime>
     </mote>
     <modExtensions>
-      <li Class="TempProject.CEOAnimatedMoteExtension">
+      <li Class="CEOOCPlan.CEOAnimatedMoteExtension">
         <fps>18</fps>
         <drawSize>4.8</drawSize>
         <framePaths>

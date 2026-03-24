@@ -1,9 +1,9 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Reflection;
 using RimWorld;
 using Verse;
 
-namespace TempProject
+namespace CEOOCPlan
 {
     public class CEOGiantCrushFlyer : PawnFlyer
     {

@@ -1,7 +1,7 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Verse;
 
-namespace TempProject
+namespace CEOOCPlan
 {
     public class CEOAnimatedMoteExtension : DefModExtension
     {

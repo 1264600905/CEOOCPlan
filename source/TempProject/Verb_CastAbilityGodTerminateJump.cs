@@ -1,9 +1,9 @@
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
 
-namespace TempProject
+namespace CEOOCPlan
 {
     public class Verb_CastAbilityGodTerminateJump : Verb_CastAbilityJump
     {

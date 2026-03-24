@@ -1,8 +1,8 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
-namespace TempProject
+namespace CEOOCPlan
 {
     public static class CEOAbilityDamageUtility
     {

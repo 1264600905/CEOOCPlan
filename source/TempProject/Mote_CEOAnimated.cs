@@ -1,9 +1,9 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace TempProject
+namespace CEOOCPlan
 {
     [StaticConstructorOnStartup]
     public class Mote_CEOAnimated : MoteAttached

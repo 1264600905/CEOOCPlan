@@ -1,8 +1,8 @@
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace TempProject
+namespace CEOOCPlan
 {
     public class CEOGodTerminateFlyer : PawnFlyer
     {

@@ -1,10 +1,10 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace TempProject
+namespace CEOOCPlan
 {
     [StaticConstructorOnStartup]
     public static class ReflectShieldUtility

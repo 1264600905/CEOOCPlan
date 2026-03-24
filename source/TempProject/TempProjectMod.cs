@@ -1,15 +1,15 @@
-using UnityEngine;
+﻿using UnityEngine;
 using Verse;
 
-namespace TempProject
+namespace CEOOCPlan
 {
-    public class TempProjectMod : Mod
+    public class CEOOCPlanMod : Mod
     {
-        public static TempProjectSettings settings;
+        public static CEOOCPlanSettings settings;
 
-        public TempProjectMod(ModContentPack content) : base(content)
+        public CEOOCPlanMod(ModContentPack content) : base(content)
         {
-            settings = GetSettings<TempProjectSettings>();
+            settings = GetSettings<CEOOCPlanSettings>();
         }
 
         public override string SettingsCategory()

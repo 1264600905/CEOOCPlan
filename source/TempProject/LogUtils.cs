@@ -1,7 +1,7 @@
-using Verse;
+﻿using Verse;
 using System;
 
-namespace TempProject
+namespace CEOOCPlan
 {
     /// <summary>
     /// 日志工具类，统一管理项目日志输出。
@@ -18,13 +18,13 @@ namespace TempProject
 
         public static void Message(string msg)
         {
-            if (!(TempProjectMod.settings?.enableLog ?? false)) return;
+            if (!(CEOOCPlanMod.settings?.enableLog ?? false)) return;
             Log.Message(Prefix + " " + msg);
         }
 
         public static void Warning(string msg)
         {
-            if (!(TempProjectMod.settings?.enableLog ?? false)) return;
+            if (!(CEOOCPlanMod.settings?.enableLog ?? false)) return;
             Log.Warning(Prefix + " " + msg);
         }
 
@@ -35,13 +35,13 @@ namespace TempProject
 
         public static void Message(string className, string msg)
         {
-            if (!(TempProjectMod.settings?.enableLog ?? false)) return;
+            if (!(CEOOCPlanMod.settings?.enableLog ?? false)) return;
             Log.Message($"{Prefix} [{className}] {msg}");
         }
 
         public static void Warning(string className, string msg)
         {
-            if (!(TempProjectMod.settings?.enableLog ?? false)) return;
+            if (!(CEOOCPlanMod.settings?.enableLog ?? false)) return;
             Log.Warning($"{Prefix} [{className}] {msg}");
         }
 

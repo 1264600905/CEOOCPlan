@@ -1,19 +1,19 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
   <JobDef ParentName="CastAbilityOnThing">
     <defName>CEO_CastExterminationSlash</defName>
-    <driverClass>TempProject.JobDriver_CEOExterminationSlash</driverClass>
+    <driverClass>CEOOCPlan.JobDriver_CEOExterminationSlash</driverClass>
   </JobDef>
 
   <JobDef ParentName="CastAbilityOnThing">
     <defName>CEO_CastGiantCrush</defName>
-    <driverClass>TempProject.JobDriver_CEOGiantCrush</driverClass>
+    <driverClass>CEOOCPlan.JobDriver_CEOGiantCrush</driverClass>
   </JobDef>
 
   <JobDef>
     <defName>CEO_ExterminationSlashLock</defName>
-    <driverClass>TempProject.JobDriver_CEOExterminationSlashLock</driverClass>
+    <driverClass>CEOOCPlan.JobDriver_CEOExterminationSlashLock</driverClass>
     <reportString>锁定灭族切割动作中。</reportString>
     <playerInterruptible>true</playerInterruptible>
   </JobDef>

@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
   <ThingDef ParentName="EtherealThingBase">
     <defName>CEO_GodTerminateFlyer</defName>
     <label>god terminate flight</label>
-    <thingClass>TempProject.CEOGodTerminateFlyer</thingClass>
+    <thingClass>CEOOCPlan.CEOGodTerminateFlyer</thingClass>
     <useHitPoints>false</useHitPoints>
     <drawOffscreen>true</drawOffscreen>
     <tickerType>Normal</tickerType>
@@ -28,7 +28,7 @@
       </progressCurve>
     </pawnFlyer>
     <modExtensions>
-      <li Class="TempProject.CEOGodTerminateFlightExtension">
+      <li Class="CEOOCPlan.CEOGodTerminateFlightExtension">
         <apexPositionPercent>0.42</apexPositionPercent>
         <apexHeight>8.5</apexHeight>
         <ascentCurvePower>2.2</ascentCurvePower>
