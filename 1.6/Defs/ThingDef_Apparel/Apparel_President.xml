@@ -146,7 +146,7 @@
   <ThingDef ParentName="Wolfein_OverHeadBase_Decorate">
     <defName>CEO_RedBlackMaidHeadband</defName>
     <label>社长红黑女仆头饰</label>
-    <description>社长专属的女仆头饰。当前阶段优先复用 Wolfein 现成头饰绘制规则，确保与耳朵层级兼容。</description>
+    <description>社长专属的女仆头饰。黑红配色简洁利落，与整套装束保持统一风格。</description>
     <tradeability>None</tradeability>
     <generateCommonality>0</generateCommonality>
     <graphicData>

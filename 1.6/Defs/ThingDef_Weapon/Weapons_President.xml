@@ -3,13 +3,15 @@
 
   <ThingDef ParentName="WolfeinBaseMeleeBlunt">
     <defName>CEO_BlackGauntlet</defName>
-    <label>社长黑色拳套</label>
-    <description>社长专属的黑色拳套。它强调高攻速近战压制，当前版本先做稳定的钝击近战闭环，火伤表现后续再补。</description>
+    <label>社长黑色长矛</label>
+    <description>社长专属的黑色长枪。通体漆黑，枪身细长，兼顾突刺距离与近身压制。</description>
     <tradeability>None</tradeability>
-    <generateCommonality>0</generateCommonality>
+    <generateCommonality>1</generateCommonality>
+    <uiIconPath>CEO/Weapon/PresidentSpear</uiIconPath>
     <graphicData>
-      <texPath>Wolfein/Weapon/Baton</texPath>
+      <texPath>CEO/Weapon/PresidentSpear</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
       <shaderType>CutoutComplex</shaderType>
     </graphicData>
     <uiIconScale>1</uiIconScale>

@@ -130,7 +130,7 @@
   <AbilityDef>
     <defName>CEO_GodTerminate</defName>
     <label>上帝终结</label>
-    <description>高速跃向指定位置，落地后将大范围内敌人吸附到中心并眩晕，短暂延迟后引爆终结特效，将敌人炸飞。</description>
+    <description>高速跃向指定位置，落地后立刻引爆终结特效，对范围内敌人造成重击并炸飞。</description>
     <iconPath>CEO/Abilities/GodTerminate</iconPath>
     <cooldownTicksRange>1200</cooldownTicksRange>
     <hostile>true</hostile>
