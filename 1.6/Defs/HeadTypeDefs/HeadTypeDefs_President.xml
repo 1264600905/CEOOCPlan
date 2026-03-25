@@ -2,8 +2,8 @@
 <Defs>
 
   <HeadTypeDef ParentName="AverageBase">
-    <defName>WolfeinHeadCEO</defName>
-    <graphicPath>CEO/Heads/WolfeinHeadCEO</graphicPath>
+    <defName>WolfeinHead11</defName>
+    <graphicPath>Wolfein/Heads/WolfeinHead11</graphicPath>
     <gender>None</gender>
   </HeadTypeDef>
 

@@ -2,6 +2,13 @@
 <Patch>
 
   <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/AlienRace.ThingDef_AlienRace[defName='Wolfein_Race']/alienRace/generalSettings/alienPartGenerator/headTypes</xpath>
+    <value>
+      <li>WolfeinHead11</li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
     <xpath>/Defs/AlienRace.ThingDef_AlienRace[defName='Wolfein_Race']/alienRace/generalSettings/alienPartGenerator/bodyAddons/li[name='Wolfein right ear']/conditions</xpath>
     <value>
       <Not>

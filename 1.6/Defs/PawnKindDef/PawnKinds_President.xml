@@ -45,7 +45,7 @@
         <adulthoodBackstoryDef>CEO_BackstoryAdult_President</adulthoodBackstoryDef>
         <forcedAgeYears>25</forcedAgeYears>
         <forcedChronologicalAgeYears>25</forcedChronologicalAgeYears>
-        <forcedHeadTypeDef>WolfeinHeadCEO</forcedHeadTypeDef>
+        <forcedHeadTypeDef>WolfeinHead11</forcedHeadTypeDef>
         <extraForcedTraits>
           <li>
             <def>CEO_WildGentleman</def>
