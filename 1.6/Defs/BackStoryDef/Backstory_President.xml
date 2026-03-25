@@ -15,7 +15,7 @@
       <Intellectual>3</Intellectual>
     </skillGains>
     <spawnCategories>
-      <li>CEO_BackstoryChild_President</li>
+      <li>CEO_PresidentExclusive_Child</li>
     </spawnCategories>
     <bodyTypeFemale>Female</bodyTypeFemale>
     <bodyTypeMale>Female</bodyTypeMale>
@@ -34,7 +34,7 @@
       <Social>6</Social>
     </skillGains>
     <spawnCategories>
-      <li>CEO_BackstoryAdult_President</li>
+      <li>CEO_PresidentExclusive_Adult</li>
     </spawnCategories>
     <bodyTypeFemale>Female</bodyTypeFemale>
     <bodyTypeMale>Female</bodyTypeMale>

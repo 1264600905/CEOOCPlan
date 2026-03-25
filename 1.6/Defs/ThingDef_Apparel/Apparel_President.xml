@@ -4,7 +4,7 @@
   <ThingDef ParentName="Wolfein_UnderwearBase_CombatI">
     <defName>CEO_BlackBodysuit</defName>
     <label>社长黑色连体紧身衣</label>
-    <description>社长专属的黑色连体紧身衣。它以极端防护与环境适应为目标，不进入正常生产链，仅作为固定初始装备存在。</description>
+    <description>社长专属的黑色连体紧身衣。它以极端防护与环境适应为目标，作为社长装备体系中的内层作战服存在。</description>
     <tradeability>None</tradeability>
     <generateCommonality>0</generateCommonality>
     <graphicData>
@@ -23,11 +23,12 @@
       </researchPrerequisites>
     </recipeMaker>
     <costList>
-      <Wolfein_CompositeFabric>80</Wolfein_CompositeFabric>
-      <Plasteel>20</Plasteel>
+      <Wolfein_CompositeFabric>20</Wolfein_CompositeFabric>
+      <Cloth>60</Cloth>
     </costList>
     <statBases>
       <MaxHitPoints>999</MaxHitPoints>
+      <WorkToMake>8000</WorkToMake>
       <Mass>0.8</Mass>
       <Flammability>0.0</Flammability>
       <ArmorRating_Sharp>1.2</ArmorRating_Sharp>
@@ -72,7 +73,7 @@
   <ThingDef ParentName="Wolfein_OnSkinBase_CombatI">
     <defName>CEO_RedBlackMaidDress</defName>
     <label>社长红黑女仆装</label>
-    <description>社长专属的红黑女仆装身体件。作为外层装甲服存在，优先保证初始穿戴稳定与层级兼容。</description>
+    <description>社长专属的红黑女仆装身体件。作为外层装甲服存在，兼顾社长造型与战斗环境下的稳定穿戴。</description>
     <tradeability>None</tradeability>
     <generateCommonality>0</generateCommonality>
     <graphicData>
@@ -91,12 +92,13 @@
       </researchPrerequisites>
     </recipeMaker>
     <costList>
-      <Wolfein_AlloyMaterials>30</Wolfein_AlloyMaterials>
+      <Wolfein_AlloyMaterials>10</Wolfein_AlloyMaterials>
       <Wolfein_CompositeFabric>70</Wolfein_CompositeFabric>
-      <Plasteel>10</Plasteel>
+      <Cloth>20</Cloth>
     </costList>
     <statBases>
       <MaxHitPoints>999</MaxHitPoints>
+      <WorkToMake>15000</WorkToMake>
       <Mass>1.0</Mass>
       <Flammability>0.0</Flammability>
       <ArmorRating_Sharp>1.2</ArmorRating_Sharp>
@@ -163,11 +165,11 @@
     </recipeMaker>
     <costList>
       <Cloth>20</Cloth>
-      <Plasteel>5</Plasteel>
     </costList>
     <statBases>
       <Mass>0.2</Mass>
       <MaxHitPoints>999</MaxHitPoints>
+      <WorkToMake>6000</WorkToMake>
       <ArmorRating_Sharp>1.2</ArmorRating_Sharp>
       <ArmorRating_Blunt>1.2</ArmorRating_Blunt>
       <ArmorRating_Heat>2.0</ArmorRating_Heat>
