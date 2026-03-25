@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <QuestScriptDef>
+    <defName>CEO_PresidentArrivalQuest</defName>
+    <autoAccept>false</autoAccept>
+    <defaultHidden>false</defaultHidden>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <isRootSpecial>true</isRootSpecial>
+    <expireDaysRange>1~1</expireDaysRange>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->异界来客</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->一个自称社长的沃芬出现在你的殖民地附近。她说：欢迎来到搬运社。</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="CEOOCPlan.QuestNode_Root_PresidentArrival" />
+  </QuestScriptDef>
+
+</Defs>

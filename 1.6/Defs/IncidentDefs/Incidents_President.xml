@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <IncidentDef>
+    <defName>CEO_GivePresidentArrivalQuest</defName>
+    <label>社长加入任务</label>
+    <workerClass>IncidentWorker_GiveQuest_Map</workerClass>
+    <category>GiveQuest</category>
+    <questScriptDef>CEO_PresidentArrivalQuest</questScriptDef>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <baseChance>0</baseChance>
+    <earliestDay>0</earliestDay>
+    <minRefireDays>0</minRefireDays>
+    <pointsScaleable>false</pointsScaleable>
+    <hidden>true</hidden>
+  </IncidentDef>
+
+</Defs>
