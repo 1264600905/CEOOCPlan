@@ -21,14 +21,6 @@
             <apparelDef>CEO_BlackBodysuit</apparelDef>
             <quality>Excellent</quality>
           </li>
-          <li>
-            <apparelDef>CEO_RedBlackMaidDress</apparelDef>
-            <quality>Excellent</quality>
-          </li>
-          <li>
-            <apparelDef>CEO_RedBlackMaidHeadband</apparelDef>
-            <quality>Excellent</quality>
-          </li>
         </items>
       </li>
     </comps>

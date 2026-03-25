@@ -16,9 +16,13 @@
     <techLevel>Industrial</techLevel>
     <smeltable>false</smeltable>
     <costList>
-      <Wolfein_AlloyMaterials>35</Wolfein_AlloyMaterials>
-      <Plasteel>10</Plasteel>
+      <Wolfein_AlloyMaterials>10</Wolfein_AlloyMaterials>
+      <Plasteel>5</Plasteel>
     </costList>
+    <costStuffCount>25</costStuffCount>
+    <stuffCategories>
+      <li>Metallic</li>
+    </stuffCategories>
     <equippedAngleOffset>-65</equippedAngleOffset>
     <statBases>
       <WorkToMake>9000</WorkToMake>

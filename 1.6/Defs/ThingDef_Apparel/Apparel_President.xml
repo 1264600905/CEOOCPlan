@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <ThingDef ParentName="Wolfein_UnderwearBase_CombatI">
+  <ThingDef ParentName="Wolfein_ApparelBase">
     <defName>CEO_BlackBodysuit</defName>
     <label>社长黑色连体紧身衣</label>
     <description>社长专属的黑色连体紧身衣。它以极端防护与环境适应为目标，作为社长装备体系中的内层作战服存在。</description>
@@ -11,25 +11,15 @@
       <texPath>CEO/Apparel/BlackBodysuit/BlackBodysuit</texPath>
       <shaderType>CutoutComplex</shaderType>
     </graphicData>
+    <useHitPoints>false</useHitPoints>
     <smeltable>false</smeltable>
-    <recipeMaker>
-      <unfinishedThingDef>Wolfein_UnfinishedApparel</unfinishedThingDef>
-      <recipeUsers Inherit="false">
-        <li>ElectricTailoringBench</li>
-        <li>HandTailoringBench</li>
-      </recipeUsers>
-      <researchPrerequisites>
-        <li>Wolfein_Industrial_production</li>
-      </researchPrerequisites>
-    </recipeMaker>
-    <costList>
-      <Wolfein_CompositeFabric>20</Wolfein_CompositeFabric>
-      <Cloth>60</Cloth>
-    </costList>
+    <thingCategories>
+      <li>Wolfein_Apparel_Underwear</li>
+    </thingCategories>
     <statBases>
       <MaxHitPoints>999</MaxHitPoints>
-      <WorkToMake>8000</WorkToMake>
       <Mass>0.8</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
       <Flammability>0.0</Flammability>
       <ArmorRating_Sharp>1.2</ArmorRating_Sharp>
       <ArmorRating_Blunt>1.2</ArmorRating_Blunt>
@@ -41,6 +31,9 @@
     <apparel>
       <useWornGraphicMask>false</useWornGraphicMask>
       <developmentalStageFilter>Adult</developmentalStageFilter>
+      <layers Inherit="False">
+        <li>Wolfein_Apparel_Underwear</li>
+      </layers>
       <bodyPartGroups>
         <li>Torso</li>
         <li>Shoulders</li>
@@ -70,10 +63,10 @@
     </colorGenerator>
   </ThingDef>
 
-  <ThingDef ParentName="Wolfein_OnSkinBase_CombatI">
+  <ThingDef ParentName="Wolfein_ShellBase_CombatI">
     <defName>CEO_RedBlackMaidDress</defName>
     <label>社长红黑女仆装</label>
-    <description>社长专属的红黑女仆装身体件。作为外层装甲服存在，兼顾社长造型与战斗环境下的稳定穿戴。</description>
+    <description>社长专属的红黑女仆装身体件。作为夹层装甲服存在，兼顾社长造型与战斗环境下的稳定穿戴。</description>
     <tradeability>None</tradeability>
     <generateCommonality>0</generateCommonality>
     <graphicData>
@@ -93,24 +86,33 @@
     </recipeMaker>
     <costList>
       <Wolfein_AlloyMaterials>10</Wolfein_AlloyMaterials>
-      <Wolfein_CompositeFabric>70</Wolfein_CompositeFabric>
-      <Cloth>20</Cloth>
     </costList>
+    <costStuffCount>80</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
     <statBases>
       <MaxHitPoints>999</MaxHitPoints>
       <WorkToMake>15000</WorkToMake>
       <Mass>1.0</Mass>
       <Flammability>0.0</Flammability>
-      <ArmorRating_Sharp>1.2</ArmorRating_Sharp>
-      <ArmorRating_Blunt>1.2</ArmorRating_Blunt>
-      <ArmorRating_Heat>2.0</ArmorRating_Heat>
-      <Insulation_Cold>273</Insulation_Cold>
-      <Insulation_Heat>1000</Insulation_Heat>
+      <ArmorRating_Sharp>0.55</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.20</ArmorRating_Heat>
+      <StuffEffectMultiplierArmor>0.35</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.28</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.16</StuffEffectMultiplierInsulation_Heat>
+      <Insulation_Cold>12</Insulation_Cold>
+      <Insulation_Heat>8</Insulation_Heat>
       <EquipDelay>1.0</EquipDelay>
     </statBases>
     <apparel>
       <useWornGraphicMask>false</useWornGraphicMask>
       <developmentalStageFilter>Adult</developmentalStageFilter>
+      <layers Inherit="False">
+        <li>Middle</li>
+      </layers>
       <bodyPartGroups>
         <li>Torso</li>
         <li>Shoulders</li>
@@ -163,18 +165,23 @@
         <li>Wolfein_Industrial_production</li>
       </researchPrerequisites>
     </recipeMaker>
-    <costList>
-      <Cloth>20</Cloth>
-    </costList>
+    <costStuffCount>25</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
     <statBases>
       <Mass>0.2</Mass>
       <MaxHitPoints>999</MaxHitPoints>
       <WorkToMake>6000</WorkToMake>
-      <ArmorRating_Sharp>1.2</ArmorRating_Sharp>
-      <ArmorRating_Blunt>1.2</ArmorRating_Blunt>
-      <ArmorRating_Heat>2.0</ArmorRating_Heat>
-      <Insulation_Cold>80</Insulation_Cold>
-      <Insulation_Heat>80</Insulation_Heat>
+      <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.10</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.10</ArmorRating_Heat>
+      <StuffEffectMultiplierArmor>0.20</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.10</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.10</StuffEffectMultiplierInsulation_Heat>
+      <Insulation_Cold>4</Insulation_Cold>
+      <Insulation_Heat>4</Insulation_Heat>
       <EquipDelay>0.5</EquipDelay>
     </statBases>
     <apparel>
