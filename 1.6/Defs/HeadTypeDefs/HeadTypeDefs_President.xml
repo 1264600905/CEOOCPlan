@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>WolfeinHeadCEO</defName>
+    <graphicPath>CEO/Heads/WolfeinHeadCEO</graphicPath>
+    <gender>None</gender>
+  </HeadTypeDef>
+
+</Defs>

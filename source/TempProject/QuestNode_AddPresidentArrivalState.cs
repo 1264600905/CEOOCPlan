@@ -16,6 +16,7 @@ namespace CEOOCPlan
             QuestPart_PresidentArrivalState part = new QuestPart_PresidentArrivalState
             {
                 acceptedSignal = QuestGen.quest.InitiateSignal,
+                presidentPawn = QuestGen.slate.Get<Pawn>("president"),
                 signalListenMode = QuestPart.SignalListenMode.Always
             };
 

@@ -18,13 +18,10 @@
     <apparelTags />
     <apparelAllowHeadgearChance>0.0</apparelAllowHeadgearChance>
     <weaponMoney>
-      <min>999999</min>
-      <max>999999</max>
+      <min>0</min>
+      <max>0</max>
     </weaponMoney>
-    <weaponTags>
-      <li>CEO_PresidentWeapon</li>
-    </weaponTags>
-    <forceWeaponQuality>Excellent</forceWeaponQuality>
+    <weaponTags />
     <abilities Inherit="False">
       <li>Wolfein_Sprint</li>
       <li>CEO_LeapBoost</li>
@@ -48,7 +45,7 @@
         <adulthoodBackstoryDef>CEO_BackstoryAdult_President</adulthoodBackstoryDef>
         <forcedAgeYears>25</forcedAgeYears>
         <forcedChronologicalAgeYears>25</forcedChronologicalAgeYears>
-        <forcedHeadTypeDef>WolfeinHead1</forcedHeadTypeDef>
+        <forcedHeadTypeDef>WolfeinHeadCEO</forcedHeadTypeDef>
         <extraForcedTraits>
           <li>
             <def>CEO_WildGentleman</def>
@@ -71,7 +68,8 @@
       <li Class="AriandelLibrary.SpecialPawnExtension">
         <uniqueID>CEO_President</uniqueID>
         <tabDef>AL_Wolfein_Tab</tabDef>
-        <iconPathRecruited>AriandelLibrary/Faction/Imperium_Icon_Grey</iconPathRecruited>
+        <iconPathRecruited>CEO/Icon/President</iconPathRecruited>
+        <iconPathLocked>CEO/Icon/President</iconPathLocked>
         <labelKey>SpecialPawnPresident.label</labelKey>
         <descKey>SpecialPawnPresident.desc</descKey>
         <order>30</order>
