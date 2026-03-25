@@ -3,11 +3,19 @@
 
   <QuestScriptDef>
     <defName>CEO_PresidentArrivalQuest</defName>
+    <rootMinPoints>0</rootMinPoints>
+    <rootIncreasesPopulation>true</rootIncreasesPopulation>
+    <defaultChallengeRating>1</defaultChallengeRating>
     <autoAccept>false</autoAccept>
+    <affectedByPoints>false</affectedByPoints>
+    <affectedByPopulation>false</affectedByPopulation>
     <defaultHidden>false</defaultHidden>
     <sendAvailableLetter>true</sendAvailableLetter>
     <isRootSpecial>true</isRootSpecial>
     <expireDaysRange>1~1</expireDaysRange>
+    <layerWhitelist>
+      <li>Surface</li>
+    </layerWhitelist>
     <questNameRules>
       <rulesStrings>
         <li>questName->异界来客</li>
@@ -18,7 +26,34 @@
         <li>questDescription->一个自称社长的沃芬出现在你的殖民地附近。她说：欢迎来到搬运社。</li>
       </rulesStrings>
     </questDescriptionRules>
-    <root Class="CEOOCPlan.QuestNode_Root_PresidentArrival" />
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap" />
+        <li Class="QuestNode_GetWalkInSpot" />
+        <li Class="QuestNode_GeneratePawn">
+          <storeAs>president</storeAs>
+          <kindDef>CEO_President</kindDef>
+          <allowAddictions>false</allowAddictions>
+          <biocodeWeaponChance>0</biocodeWeaponChance>
+          <biocodeApparelChance>0</biocodeApparelChance>
+          <allowPregnant>false</allowPregnant>
+          <mustBeCapableOfViolence>true</mustBeCapableOfViolence>
+        </li>
+        <li Class="CEOOCPlan.QuestNode_AddPresidentArrivalState" />
+        <li Class="QuestNode_PawnsArrive">
+          <pawns>$president</pawns>
+          <arrivalMode>EdgeWalkIn</arrivalMode>
+          <walkInSpot>$walkInSpot</walkInSpot>
+          <joinPlayer>true</joinPlayer>
+        </li>
+        <li Class="QuestNode_Delay">
+          <delayTicks>1</delayTicks>
+          <node Class="QuestNode_End">
+            <outcome>Success</outcome>
+          </node>
+        </li>
+      </nodes>
+    </root>
   </QuestScriptDef>
 
 </Defs>

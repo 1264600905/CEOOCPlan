@@ -1,13 +1,16 @@
-﻿using RimWorld;
+using RimWorld;
+using RimWorld.Planet;
+using RimWorld.QuestGen;
 using Verse;
 
 namespace CEOOCPlan
 {
     public class PresidentArrivalGameComponent : GameComponent
     {
-        private const string PresidentPawnKindDefName = "CEO_President";
+        private const string PresidentArrivalQuestDefName = "CEO_PresidentArrivalQuest";
+        private const string PresidentArrivalIncidentDefName = "CEO_GivePresidentArrivalQuest";
         private const int TriggerTick = 3 * GenDate.TicksPerDay;
-        private const int TickInterval = 250;
+        private const int TickInterval = GenDate.TicksPerDay;
 
         private bool letterSent;
         private bool accepted;
@@ -33,74 +36,33 @@ namespace CEOOCPlan
             }
 
             lastCheckTick = currentTick;
+            LogUtils.RuntimeMessage($"President arrival daily check: tick={currentTick}, day={(float)currentTick / GenDate.TicksPerDay:F2}, letterSent={letterSent}, accepted={accepted}, rejected={rejected}, spawned={spawned}.");
 
             Map map = Find.AnyPlayerHomeMap;
             if (map == null)
             {
+                LogUtils.RuntimeMessage("President arrival daily check skipped: no player home map available.");
                 return;
             }
 
-            SendArrivalLetter(map);
+            LogUtils.RuntimeMessage($"President arrival daily check found map: {map} tile={map.Tile}.");
+
+            SendArrivalQuest(map);
         }
 
-        public void Accept(Map map)
+        public void MarkAccepted()
         {
             if (accepted || rejected || spawned)
             {
                 return;
             }
 
-            Map targetMap = map ?? Find.AnyPlayerHomeMap;
-            if (targetMap == null)
-            {
-                Messages.Message("CEO_ArrivalLetterNoMap".Translate(), MessageTypeDefOf.RejectInput, historical: false);
-                return;
-            }
-
-            PawnKindDef pawnKind = DefDatabase<PawnKindDef>.GetNamedSilentFail(PresidentPawnKindDefName);
-            if (pawnKind == null)
-            {
-                LogUtils.Error("PresidentArrival", "Missing pawn kind CEO_President.");
-                Messages.Message("CEO_ArrivalSpawnFailed".Translate(), MessageTypeDefOf.RejectInput, historical: false);
-                return;
-            }
-
-            Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
-                pawnKind,
-                Faction.OfPlayer,
-                PawnGenerationContext.NonPlayer,
-                targetMap.Tile,
-                forceGenerateNewPawn: true,
-                allowDead: false,
-                allowDowned: false,
-                canGeneratePawnRelations: false,
-                mustBeCapableOfViolence: true,
-                forceRecruitable: true));
-
-            IntVec3 spawnCell;
-            if (!CellFinder.TryFindRandomEdgeCellWith(
-                    c => c.Standable(targetMap) && !c.Fogged(targetMap) && targetMap.reachability.CanReachColony(c),
-                    targetMap,
-                    CellFinder.EdgeRoadChance_Neutral,
-                    out spawnCell))
-            {
-                spawnCell = DropCellFinder.TradeDropSpot(targetMap);
-            }
-
-            GenSpawn.Spawn(pawn, spawnCell, targetMap);
-            spawned = true;
             accepted = true;
-
-            CameraJumper.TryJumpAndSelect(pawn);
-            Find.LetterStack.ReceiveLetter(
-                "CEO_ArrivalJoinedLabel".Translate(),
-                "CEO_ArrivalJoinedText".Translate(pawn.Named("PAWN")).AdjustedFor(pawn),
-                LetterDefOf.PositiveEvent,
-                pawn);
-            LogUtils.RuntimeMessage("President joined through arrival event.");
+            spawned = true;
+            LogUtils.RuntimeMessage("President arrival quest accepted.");
         }
 
-        public void Reject()
+        public void MarkRejected()
         {
             if (accepted || rejected || spawned)
             {
@@ -108,7 +70,7 @@ namespace CEOOCPlan
             }
 
             rejected = true;
-            LogUtils.RuntimeMessage("President arrival event rejected for this save.");
+            LogUtils.RuntimeMessage("President arrival quest rejected for this save.");
             Messages.Message("CEO_ArrivalRejectedMessage".Translate(), MessageTypeDefOf.NeutralEvent, historical: true);
         }
 
@@ -129,7 +91,7 @@ namespace CEOOCPlan
 
             if (!letterSent)
             {
-                SendArrivalLetter(map);
+                SendArrivalQuest(map);
             }
             else
             {
@@ -157,17 +119,44 @@ namespace CEOOCPlan
             Scribe_Values.Look(ref lastCheckTick, "lastCheckTick", 0);
         }
 
-        private void SendArrivalLetter(Map map)
+        private void SendArrivalQuest(Map map)
         {
-            PresidentArrivalChoiceLetter letter = (PresidentArrivalChoiceLetter)LetterMaker.MakeLetter(
-                "CEO_ArrivalLetterLabel".Translate(),
-                "CEO_ArrivalLetterText".Translate(),
-                LetterDefOf.AcceptJoiner);
-            letter.map = map;
-            letter.lookTargets = new TargetInfo(map.Center, map);
-            Find.LetterStack.ReceiveLetter(letter);
+            LogUtils.RuntimeMessage($"President arrival attempting quest incident on map={map} tile={map.Tile}.");
+            IncidentDef incidentDef = DefDatabase<IncidentDef>.GetNamedSilentFail(PresidentArrivalIncidentDefName);
+            if (incidentDef == null)
+            {
+                LogUtils.Error("PresidentArrival", "Missing incident def CEO_GivePresidentArrivalQuest.");
+                Messages.Message("CEO_ArrivalSpawnFailed".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+                return;
+            }
+
+            IncidentParms parms = StorytellerUtility.DefaultParmsNow(incidentDef.category, map);
+            parms.target = map;
+            parms.forced = true;
+            parms.questScriptDef = DefDatabase<QuestScriptDef>.GetNamedSilentFail(PresidentArrivalQuestDefName);
+            bool canFire = incidentDef.Worker.CanFireNow(parms);
+            LogUtils.RuntimeMessage($"President arrival incident CanFireNow result: {canFire} for def={incidentDef.defName}, questDef={parms.questScriptDef?.defName ?? "null"}.");
+            if (!canFire)
+            {
+                LogUtils.Error("PresidentArrival", "President arrival incident could not fire.");
+                Messages.Message("CEO_ArrivalSpawnFailed".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+                return;
+            }
+
+            bool executed = incidentDef.Worker.TryExecute(parms);
+            LogUtils.RuntimeMessage($"President arrival incident TryExecute result: {executed} for def={incidentDef.defName}.");
+            if (!executed)
+            {
+                Messages.Message("CEO_ArrivalSpawnFailed".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+                return;
+            }
+
             letterSent = true;
-            LogUtils.RuntimeMessage("Arrival letter sent on day 3.");
+            Quest latestQuest = Find.QuestManager.QuestsListForReading.FindLast(q => q.root?.defName == PresidentArrivalQuestDefName);
+            if (latestQuest != null)
+            {
+                LogUtils.RuntimeMessage($"President arrival quest generated through incident: id={latestQuest.id}, state={latestQuest.State}, initiallyAccepted={latestQuest.initiallyAccepted}, hidden={latestQuest.hidden}, name={latestQuest.name}.");
+            }
         }
     }
 }
