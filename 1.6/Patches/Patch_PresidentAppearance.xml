@@ -250,7 +250,7 @@
         <offsets>
           <west>
             <bodyTypes>
-              <Female>(0.0, -20.0)</Female>
+              <Female>(0.0, -0.3)</Female>
             </bodyTypes>
             <layerOffset>-0.275</layerOffset>
           </west>
@@ -262,13 +262,13 @@
           </south>
           <north>
             <bodyTypes>
-              <Female>(0.0, -20.0)</Female>
+              <Female>(0.0, -0.3)</Female>
             </bodyTypes>
             <layerOffset>-0.275</layerOffset>
           </north>
           <east>
             <bodyTypes>
-              <Female>(0.0, -20.0)</Female>
+              <Female>(0.0, -0.3)</Female>
             </bodyTypes>
             <layerOffset>-0.275</layerOffset>
           </east>
