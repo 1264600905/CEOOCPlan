@@ -81,3 +81,6 @@ CodeObfuscation/ObfuscarTarget/*
 
 # 临时安装的 dotnet 工具（用于反编译/检查 DLL，不应入库）
 .codex/.local-tools/
+
+# OpenCode 生成的 Node 锁文件不入库
+.opencode/package-lock.json

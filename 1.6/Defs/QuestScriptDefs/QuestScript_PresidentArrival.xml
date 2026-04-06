@@ -12,7 +12,7 @@
     <defaultHidden>false</defaultHidden>
     <sendAvailableLetter>true</sendAvailableLetter>
     <isRootSpecial>true</isRootSpecial>
-    <expireDaysRange>1~1</expireDaysRange>
+    <expireDaysRange>60~60</expireDaysRange>
     <layerWhitelist>
       <li>Surface</li>
     </layerWhitelist>
