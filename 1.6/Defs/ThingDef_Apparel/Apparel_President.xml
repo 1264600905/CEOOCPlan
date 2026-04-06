@@ -216,9 +216,9 @@
   </ThingDef>
 
   <ThingDef ParentName="Wolfein_ShellBase_CombatII">
-    <defName>CEO_PresidentPowerArmor</defName>
-    <label>社长动力甲</label>
-    <description>社长专属的重装动力甲。它以高防护和稳定压制为目标设计，能够将单次受到的近战、远程与爆炸伤害限制在可控范围内。</description>
+    <defName>CEO_PresidentCommanderArmor</defName>
+    <label>社长指挥官装甲</label>
+    <description>社长专属的指挥官装甲。它以高防护和稳定压制为目标设计，能够将单次受到的近战、远程与爆炸伤害限制在可控范围内。</description>
     <tradeability>None</tradeability>
     <generateCommonality>0</generateCommonality>
     <graphicData>
@@ -294,9 +294,9 @@
   </ThingDef>
 
   <ThingDef ParentName="Wolfein_OverHeadBase_CombatII">
-    <defName>CEO_PresidentPowerArmorMask</defName>
-    <label>社长动力甲面罩</label>
-    <description>社长动力甲的面罩组件，负责提供额外头部防护与密闭遮挡，但不承担限伤功能。</description>
+    <defName>CEO_PresidentCommanderArmorMask</defName>
+    <label>社长指挥官装甲面罩</label>
+    <description>社长指挥官装甲的面罩组件，负责提供额外头部防护与密闭遮挡，但不承担限伤功能。</description>
     <tradeability>None</tradeability>
     <generateCommonality>0</generateCommonality>
     <graphicData>

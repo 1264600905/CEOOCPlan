@@ -26,13 +26,18 @@
     <shuffleable>false</shuffleable>
     <title>搬运社社长</title>
     <titleShort>社长</titleShort>
-    <description>卢卡尔在游历世界后建立了自己的公司，在名为“幻想乡”的地方学会了穿越世界的能力。她每天都感觉有人在偷窥她。</description>
+    <description>卢卡尔在游历世界后建立了自己的公司，在名为“幻想乡”的地方学会了穿越世界的能力。长期管理生产与装备调度的经历，让她制出的装备往往比常人高出一个品质档次。她每天都感觉有人在偷窥她。</description>
     <slot>Adulthood</slot>
     <skillGains>
       <Melee>6</Melee>
       <Medicine>6</Medicine>
       <Social>6</Social>
     </skillGains>
+    <modExtensions>
+      <li Class="CEOOCPlan.ProductionQualityOffsetBackstoryExtension">
+        <offset>1</offset>
+      </li>
+    </modExtensions>
     <spawnCategories>
       <li>CEO_PresidentExclusive_Adult</li>
     </spawnCategories>

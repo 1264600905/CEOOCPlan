@@ -5,7 +5,7 @@ namespace CEOOCPlan
 {
     public static class PresidentPowerArmorUtility
     {
-        private const string PowerArmorDefName = "CEO_PresidentPowerArmor";
+        private const string PowerArmorDefName = "CEO_PresidentCommanderArmor";
         private const string DamageLimitHediffDefName = "CEO_PresidentPowerArmorDamageLimit";
         private const float DamageLimit = 6f;
 
