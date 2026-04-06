@@ -4,6 +4,12 @@
   <TraitDef>
     <defName>CEO_WildGentleman</defName>
     <commonality>0.0</commonality>
+    <forcedPassions>
+      <li>Melee</li>
+      <li>Crafting</li>
+      <li>Medicine</li>
+      <li>Intellectual</li>
+    </forcedPassions>
     <degreeDatas>
       <li>
         <label>狂绅士</label>
