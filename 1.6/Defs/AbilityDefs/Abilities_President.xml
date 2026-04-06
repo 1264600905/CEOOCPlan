@@ -100,7 +100,7 @@
     <defName>CEO_ReflectShield</defName>
     <label>反射盾</label>
     <description>在自身周围展开短暂护盾。持续期间可拦截命中的常规射弹，并阻断射线类远程伤害。</description>
-    <iconPath>CEO/Abilities/GodTerminate</iconPath>
+    <iconPath>CEO/Abilities/ReflectShield</iconPath>
     <cooldownTicksRange>1800</cooldownTicksRange>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <hostile>false</hostile>
