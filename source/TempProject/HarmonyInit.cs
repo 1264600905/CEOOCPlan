@@ -11,11 +11,24 @@ namespace CEOOCPlan
         static HarmonyInit()
         {
             Harmony harmony = new Harmony("trigger.ceoocplan");
+            harmony.Patch(AccessTools.Method(typeof(Pawn), nameof(Pawn.PreApplyDamage)), prefix: new HarmonyMethod(typeof(HarmonyInit), nameof(PawnPreApplyDamagePrefix)));
+            harmony.Patch(AccessTools.Method(typeof(Pawn_ApparelTracker), nameof(Pawn_ApparelTracker.Notify_ApparelChanged)), postfix: new HarmonyMethod(typeof(HarmonyInit), nameof(PawnApparelTrackerNotifyApparelChangedPostfix)));
             harmony.Patch(AccessTools.Method(typeof(Projectile), "CheckForFreeInterceptBetween"), prefix: new HarmonyMethod(typeof(HarmonyInit), nameof(ProjectileCheckForFreeInterceptBetweenPrefix)));
             harmony.Patch(AccessTools.Method(typeof(Projectile), "ImpactSomething"), prefix: new HarmonyMethod(typeof(HarmonyInit), nameof(ProjectileImpactSomethingPrefix)));
             harmony.Patch(AccessTools.Method(typeof(Verb_ShootBeam), "ApplyDamage", new[] { typeof(Thing), typeof(IntVec3), typeof(float) }), prefix: new HarmonyMethod(typeof(HarmonyInit), nameof(VerbShootBeamApplyDamagePrefix)));
             harmony.Patch(AccessTools.Method(typeof(PawnRenderer), nameof(PawnRenderer.RenderPawnAt), new[] { typeof(Vector3), typeof(Rot4?), typeof(bool) }), prefix: new HarmonyMethod(typeof(HarmonyInit), nameof(PawnRendererRenderPawnAtPrefix)));
             harmony.Patch(AccessTools.Method(typeof(PawnRenderer), nameof(PawnRenderer.RenderPawnAt), new[] { typeof(Vector3), typeof(Rot4?), typeof(bool) }), postfix: new HarmonyMethod(typeof(HarmonyInit), nameof(PawnRendererRenderPawnAtPostfix)));
+        }
+
+        public static void PawnPreApplyDamagePrefix(Pawn __instance, ref DamageInfo dinfo, out bool absorbed)
+        {
+            absorbed = false;
+            PresidentPowerArmorUtility.TryApplyDamageLimit(__instance, ref dinfo);
+        }
+
+        public static void PawnApparelTrackerNotifyApparelChangedPostfix(Pawn_ApparelTracker __instance)
+        {
+            PresidentPowerArmorUtility.RefreshDamageLimitHediff(__instance?.pawn);
         }
 
         public static bool ProjectileCheckForFreeInterceptBetweenPrefix(Projectile __instance, Vector3 lastExactPos, Vector3 newExactPos, ref bool __result)

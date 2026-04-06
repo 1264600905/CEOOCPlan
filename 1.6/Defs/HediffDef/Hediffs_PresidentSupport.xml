@@ -31,4 +31,18 @@
     </stages>
   </HediffDef>
 
+  <HediffDef>
+    <defName>CEO_PresidentPowerArmorDamageLimit</defName>
+    <label>damage limit</label>
+    <description>Limits incoming damage while the president power armor is worn.</description>
+    <hediffClass>CEOOCPlan.DamageLimitHediff</hediffClass>
+    <isBad>false</isBad>
+    <tendable>false</tendable>
+    <stages>
+      <li>
+        <becomeVisible>false</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
 </Defs>
