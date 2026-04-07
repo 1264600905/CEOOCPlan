@@ -18,10 +18,12 @@
     <apparelTags />
     <apparelAllowHeadgearChance>0.0</apparelAllowHeadgearChance>
     <weaponMoney>
-      <min>0</min>
-      <max>0</max>
+      <min>9999</min>
+      <max>9999</max>
     </weaponMoney>
-    <weaponTags />
+    <weaponTags>
+      <li>CEO_PresidentWeapon</li>
+    </weaponTags>
     <abilities Inherit="False">
       <li>Wolfein_Sprint</li>
       <li>CEO_LeapBoost</li>

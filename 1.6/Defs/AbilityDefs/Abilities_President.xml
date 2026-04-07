@@ -7,7 +7,7 @@
     <description>让黑气缠绕全身，短时间内进入极端强化状态。该能力只对自身生效。</description>
     <iconPath>CEO/Abilities/LeapBoost</iconPath>
     <cooldownTicksRange>1200</cooldownTicksRange>
-    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
     <hostile>false</hostile>
     <aiCanUse>true</aiCanUse>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -35,7 +35,7 @@
   <AbilityDef>
     <defName>CEO_ExterminationSlash</defName>
     <label>灭族切割</label>
-    <description>锁定一个目标后高速逼近，在目标周围 2x3 范围内打出横扫斩击，造成高穿甲切割伤害。</description>
+    <description>锁定目标后高速逼近，用腿部横扫斩开周围区域，像刀锋般撕裂目标，造成高穿甲切割伤害。</description>
     <iconPath>CEO/Abilities/ExterminationSlash</iconPath>
     <cooldownTicksRange>540</cooldownTicksRange>
     <hostile>true</hostile>
@@ -110,7 +110,7 @@
     <showCastingProgressBar>false</showCastingProgressBar>
     <verbProperties>
       <verbClass>Verb_CastAbility</verbClass>
-      <warmupTime>0.1</warmupTime>
+      <warmupTime>0</warmupTime>
       <range>-1</range>
       <drawAimPie>false</drawAimPie>
       <soundCast>EnergyShield_Reset</soundCast>
