@@ -13,13 +13,11 @@ $RimWorldModDir = "H:\SteamLibrary\steamapps\common\RimWorld\Mods"
 
 # C# 项目文件路径
 $CsprojPaths = @(
-    "$PSScriptRoot\source\TempProject\CEOOCPlan.csproj"
+    "$PSScriptRoot\source\CEOOCPlan\CEOOCPlan.csproj"
 )
 
 # 历史遗留的冲突程序集；如果不清理，RimWorld 可能先加载同名旧 DLL，导致 XML 找不到本模组类型
-$ObsoleteAssemblyFiles = @(
-    "TempProject.dll"
-)
+$ObsoleteAssemblyFiles = @()
 
 # 需要同步到游戏目录的项目 (文件夹或文件)
 # 注意：这些路径是相对于项目根目录的，不在列表中的文件（如 .gemini, .cursor, 参考文档等）将不会被部署

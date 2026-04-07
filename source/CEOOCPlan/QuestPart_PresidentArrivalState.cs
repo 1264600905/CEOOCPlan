@@ -19,7 +19,7 @@ namespace CEOOCPlan
             if (signal.tag == acceptedSignal)
             {
                 accepted = true;
-                LogUtils.RuntimeMessage($"President arrival state part received accepted signal: {signal.tag}.");
+                LogUtil.Message($"President arrival state part received accepted signal: {signal.tag}.");
                 Current.Game?.GetComponent<PresidentArrivalGameComponent>()?.MarkAccepted();
             }
         }
@@ -30,12 +30,12 @@ namespace CEOOCPlan
             if (accepted && !registeredToAriandel && quest != null && quest.State == QuestState.EndedSuccess && presidentPawn != null)
             {
                 registeredToAriandel = TryRegisterToAriandel(presidentPawn);
-                LogUtils.RuntimeMessage($"President arrival quest completed. Ariandel registration result: registered={registeredToAriandel}, pawn={presidentPawn.Name?.ToStringFull ?? presidentPawn.LabelShort}.");
+                LogUtil.Message($"President arrival quest completed. Ariandel registration result: registered={registeredToAriandel}, pawn={presidentPawn.Name?.ToStringFull ?? presidentPawn.LabelShort}.");
             }
 
             if (!accepted && quest != null && quest.State == QuestState.EndedOfferExpired)
             {
-                LogUtils.RuntimeMessage("President arrival quest expired before acceptance.");
+                LogUtil.Message("President arrival quest expired before acceptance.");
                 Current.Game?.GetComponent<PresidentArrivalGameComponent>()?.MarkRejected();
             }
         }
@@ -56,14 +56,14 @@ namespace CEOOCPlan
                 Type managerType = GenTypes.GetTypeInAnyAssembly("AriandelLibrary.VoidPawnManager");
                 if (managerType == null)
                 {
-                    LogUtils.RuntimeMessage("Ariandel registration skipped: VoidPawnManager type not found.");
+                    LogUtil.Message("Ariandel registration skipped: VoidPawnManager type not found.");
                     return false;
                 }
 
                 object manager = managerType.GetProperty("Instance", BindingFlags.Public | BindingFlags.Static)?.GetValue(null);
                 if (manager == null)
                 {
-                    LogUtils.RuntimeMessage("Ariandel registration skipped: VoidPawnManager.Instance is null.");
+                    LogUtil.Message("Ariandel registration skipped: VoidPawnManager.Instance is null.");
                     return false;
                 }
 
@@ -73,7 +73,7 @@ namespace CEOOCPlan
             }
             catch (Exception ex)
             {
-                LogUtils.Error("PresidentArrival", $"Failed to register president with Ariandel Library: {ex}");
+                LogUtil.Error("PresidentArrival", $"Failed to register president with Ariandel Library: {ex}");
                 return false;
             }
         }

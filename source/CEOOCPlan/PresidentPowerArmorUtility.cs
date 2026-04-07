@@ -24,23 +24,23 @@ namespace CEOOCPlan
 
             Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(hediffDef);
             bool hasPowerArmorEquipped = HasPowerArmorEquipped(pawn);
-            Log.Message($"[CEOOCPlan][DamageLimit] RefreshHediff pawn={pawn.LabelShortCap} hasArmor={hasPowerArmorEquipped} existing={(existing != null)}");
+            LogUtil.Message($"[DamageLimit] RefreshHediff pawn={pawn.LabelShortCap} hasArmor={hasPowerArmorEquipped} existing={(existing != null)}");
             if (hasPowerArmorEquipped)
             {
                 if (existing == null)
                 {
                     existing = HediffMaker.MakeHediff(hediffDef, pawn);
                     pawn.health.AddHediff(existing);
-                    Log.Message($"[CEOOCPlan][DamageLimit] Added damage limit hediff to {pawn.LabelShortCap}");
+                    LogUtil.Message($"[DamageLimit] Added damage limit hediff to {pawn.LabelShortCap}");
                 }
 
                 existing.Severity = DamageLimit;
-                Log.Message($"[CEOOCPlan][DamageLimit] Set severity to {DamageLimit:F1} for {pawn.LabelShortCap}");
+                LogUtil.Message($"[DamageLimit] Set severity to {DamageLimit:F1} for {pawn.LabelShortCap}");
             }
             else if (existing != null)
             {
                 pawn.health.RemoveHediff(existing);
-                Log.Message($"[CEOOCPlan][DamageLimit] Removed damage limit hediff from {pawn.LabelShortCap}");
+                LogUtil.Message($"[DamageLimit] Removed damage limit hediff from {pawn.LabelShortCap}");
             }
         }
 
@@ -51,7 +51,7 @@ namespace CEOOCPlan
                 return;
             }
 
-            Log.Message($"[CEOOCPlan][DamageLimit] PreApplyDamage ensure pawn={pawn.LabelShortCap}");
+            LogUtil.Message($"[DamageLimit] PreApplyDamage ensure pawn={pawn.LabelShortCap}");
             RefreshDamageLimitHediff(pawn);
         }
 

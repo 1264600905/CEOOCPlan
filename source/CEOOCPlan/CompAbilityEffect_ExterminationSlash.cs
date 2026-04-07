@@ -34,7 +34,7 @@ namespace CEOOCPlan
                 {
                     AbilityDamageProfile damageProfile = CEOAbilityDamageUtility.Resolve(Caster, Props.damageDef, Props.damageMultiplier, Props.armorPenetration);
                     List<Thing> damageTargets = CollectDamageTargets(cells);
-                    LogUtils.RuntimeMessage($"[ExterminationSlash.Damage] queue caster={Caster.LabelShortCap} damageDef={damageProfile.DamageDef?.defName ?? "null"} damage={damageProfile.DamageAmount} ap={damageProfile.ArmorPenetration} cells={cells.Count} targets={damageTargets.Count}");
+                    LogUtil.Message($"[ExterminationSlash.Damage] queue caster={Caster.LabelShortCap} damageDef={damageProfile.DamageDef?.defName ?? "null"} damage={damageProfile.DamageAmount} ap={damageProfile.ArmorPenetration} cells={cells.Count} targets={damageTargets.Count}");
                     controller.QueueExterminationSlash(Caster, cells, damageTargets, damageProfile.DamageDef, damageProfile.DamageAmount, damageProfile.ArmorPenetration, Props.damageFrameIndex);
                 }
 
@@ -129,13 +129,13 @@ namespace CEOOCPlan
             Map map = caster?.MapHeld;
             if (map == null)
             {
-                LogUtils.RuntimeMessage("[ExterminationSlash.Damage] abort map=null");
+                LogUtil.Message("[ExterminationSlash.Damage] abort map=null");
                 return;
             }
 
             if (damageDef == null)
             {
-                LogUtils.RuntimeMessage($"[ExterminationSlash.Damage] abort caster={caster?.LabelShortCap ?? "null"} damageDef=null");
+                LogUtil.Message($"[ExterminationSlash.Damage] abort caster={caster?.LabelShortCap ?? "null"} damageDef=null");
                 return;
             }
 
@@ -153,7 +153,7 @@ namespace CEOOCPlan
 
                     thing.TakeDamage(new DamageInfo(damageDef, damageAmount, armorPenetration, -1f, caster));
                     snapshotHits++;
-                    LogUtils.RuntimeMessage($"[ExterminationSlash.Damage] snapshot-hit target={thing.LabelCap} pos={thing.PositionHeld} damage={damageAmount}");
+                    LogUtil.Message($"[ExterminationSlash.Damage] snapshot-hit target={thing.LabelCap} pos={thing.PositionHeld} damage={damageAmount}");
                 }
             }
 
@@ -171,11 +171,11 @@ namespace CEOOCPlan
 
                     thing.TakeDamage(new DamageInfo(damageDef, damageAmount, armorPenetration, -1f, caster));
                     areaHits++;
-                    LogUtils.RuntimeMessage($"[ExterminationSlash.Damage] area-hit target={thing.LabelCap} cell={cell} damage={damageAmount}");
+                    LogUtil.Message($"[ExterminationSlash.Damage] area-hit target={thing.LabelCap} cell={cell} damage={damageAmount}");
                 }
             }
 
-            LogUtils.RuntimeMessage($"[ExterminationSlash.Damage] applied caster={caster.LabelShortCap} snapshotHits={snapshotHits} areaHits={areaHits} total={damagedTargets.Count}");
+            LogUtil.Message($"[ExterminationSlash.Damage] applied caster={caster.LabelShortCap} snapshotHits={snapshotHits} areaHits={areaHits} total={damagedTargets.Count}");
         }
 
         internal static bool CanDamage(Pawn caster, Thing thing)
@@ -242,7 +242,7 @@ namespace CEOOCPlan
             Map map = Caster.MapHeld;
             if (map == null)
             {
-                LogUtils.RuntimeMessage("[ExterminationSlash.Damage] collect abort map=null");
+                LogUtil.Message("[ExterminationSlash.Damage] collect abort map=null");
                 return targets;
             }
 
@@ -258,11 +258,11 @@ namespace CEOOCPlan
                     }
 
                     targets.Add(thing);
-                    LogUtils.RuntimeMessage($"[ExterminationSlash.Damage] collect target={thing.LabelCap} pos={thing.PositionHeld} cell={cells[i]}");
+                    LogUtil.Message($"[ExterminationSlash.Damage] collect target={thing.LabelCap} pos={thing.PositionHeld} cell={cells[i]}");
                 }
             }
 
-            LogUtils.RuntimeMessage($"[ExterminationSlash.Damage] collect done caster={Caster.LabelShortCap} targets={targets.Count}");
+            LogUtil.Message($"[ExterminationSlash.Damage] collect done caster={Caster.LabelShortCap} targets={targets.Count}");
             return targets;
         }
     }

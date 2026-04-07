@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Settings -->
+  <ShowDebugLog>啟用調試日誌</ShowDebugLog>
+  <ShowDebugLogDesc>關閉時僅保留錯誤日誌；開啟後輸出詳細運行日誌。</ShowDebugLogDesc>
+</LanguageData>

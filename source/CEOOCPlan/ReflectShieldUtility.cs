@@ -36,7 +36,7 @@ namespace CEOOCPlan
             }
 
             intercepted = true;
-            LogUtils.RuntimeMessage($"[ReflectShield] intercept projectile={projectile.def.defName} launcher={projectile.Launcher?.LabelCap ?? "null"} pawn={pawn.LabelShortCap} last={lastExactPos} new={newExactPos}");
+            LogUtil.Message($"[ReflectShield] intercept projectile={projectile.def.defName} launcher={projectile.Launcher?.LabelCap ?? "null"} pawn={pawn.LabelShortCap} last={lastExactPos} new={newExactPos}");
             Vector3 source = projectile.Launcher?.DrawPos ?? lastExactPos;
             shield.NotifyAbsorbed(source, projectile.DamageAmount);
             TryReflectProjectile(projectile, pawn, shield);
@@ -150,7 +150,7 @@ namespace CEOOCPlan
             IntVec3 targetCell;
             if (!TryGetReflectionTarget(projectile, shieldPawn, shield, out targetThing, out targetCell))
             {
-                LogUtils.RuntimeMessage($"[ReflectShield] reflect aborted projectile={projectile.def.defName} pawn={shieldPawn.LabelShortCap}");
+                LogUtil.Message($"[ReflectShield] reflect aborted projectile={projectile.def.defName} pawn={shieldPawn.LabelShortCap}");
                 return;
             }
 
@@ -165,7 +165,7 @@ namespace CEOOCPlan
             reflected.Launch(shieldPawn, reflectOrigin, usedTarget, usedTarget, ProjectileHitFlags.All, preventFriendlyFire: false, equipment: equipment);
             ProjectileEquipmentDefRef(reflected) = ProjectileEquipmentDefRef(projectile);
             ProjectileEquipmentQualityRef(reflected) = ProjectileEquipmentQualityRef(projectile);
-            LogUtils.RuntimeMessage($"[ReflectShield] reflected projectile={projectile.def.defName} pawn={shieldPawn.LabelShortCap} origin={reflectOrigin} targetThing={targetThing?.LabelCap ?? "null"} targetCell={targetCell}");
+            LogUtil.Message($"[ReflectShield] reflected projectile={projectile.def.defName} pawn={shieldPawn.LabelShortCap} origin={reflectOrigin} targetThing={targetThing?.LabelCap ?? "null"} targetCell={targetCell}");
         }
 
         private static bool TryGetReflectionTarget(Projectile projectile, Pawn shieldPawn, HediffComp_ReflectShield shield, out Thing targetThing, out IntVec3 targetCell)

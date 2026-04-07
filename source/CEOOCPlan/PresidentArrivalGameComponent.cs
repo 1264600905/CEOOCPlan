@@ -36,16 +36,16 @@ namespace CEOOCPlan
             }
 
             lastCheckTick = currentTick;
-            LogUtils.RuntimeMessage($"President arrival daily check: tick={currentTick}, day={(float)currentTick / GenDate.TicksPerDay:F2}, letterSent={letterSent}, accepted={accepted}, rejected={rejected}, spawned={spawned}.");
+            LogUtil.Message($"President arrival daily check: tick={currentTick}, day={(float)currentTick / GenDate.TicksPerDay:F2}, letterSent={letterSent}, accepted={accepted}, rejected={rejected}, spawned={spawned}.");
 
             Map map = Find.AnyPlayerHomeMap;
             if (map == null)
             {
-                LogUtils.RuntimeMessage("President arrival daily check skipped: no player home map available.");
+                LogUtil.Message("President arrival daily check skipped: no player home map available.");
                 return;
             }
 
-            LogUtils.RuntimeMessage($"President arrival daily check found map: {map} tile={map.Tile}.");
+            LogUtil.Message($"President arrival daily check found map: {map} tile={map.Tile}.");
 
             SendArrivalQuest(map);
         }
@@ -59,7 +59,7 @@ namespace CEOOCPlan
 
             accepted = true;
             spawned = true;
-            LogUtils.RuntimeMessage("President arrival quest accepted.");
+            LogUtil.Message("President arrival quest accepted.");
         }
 
         public void MarkRejected()
@@ -70,7 +70,7 @@ namespace CEOOCPlan
             }
 
             rejected = true;
-            LogUtils.RuntimeMessage("President arrival quest rejected for this save.");
+            LogUtil.Message("President arrival quest rejected for this save.");
             Messages.Message("CEO_ArrivalRejectedMessage".Translate(), MessageTypeDefOf.NeutralEvent, historical: true);
         }
 
@@ -107,7 +107,7 @@ namespace CEOOCPlan
             spawned = false;
             lastCheckTick = 0;
             Messages.Message("CEO_DebugArrivalReset".Translate(), MessageTypeDefOf.TaskCompletion, historical: false);
-            LogUtils.RuntimeMessage("President arrival state reset by developer tools.");
+            LogUtil.Message("President arrival state reset by developer tools.");
         }
 
         public override void ExposeData()
@@ -121,11 +121,11 @@ namespace CEOOCPlan
 
         private void SendArrivalQuest(Map map)
         {
-            LogUtils.RuntimeMessage($"President arrival attempting quest incident on map={map} tile={map.Tile}.");
+            LogUtil.Message($"President arrival attempting quest incident on map={map} tile={map.Tile}.");
             IncidentDef incidentDef = DefDatabase<IncidentDef>.GetNamedSilentFail(PresidentArrivalIncidentDefName);
             if (incidentDef == null)
             {
-                LogUtils.Error("PresidentArrival", "Missing incident def CEO_GivePresidentArrivalQuest.");
+                LogUtil.Error("PresidentArrival", "Missing incident def CEO_GivePresidentArrivalQuest.");
                 Messages.Message("CEO_ArrivalSpawnFailed".Translate(), MessageTypeDefOf.RejectInput, historical: false);
                 return;
             }
@@ -135,16 +135,16 @@ namespace CEOOCPlan
             parms.forced = true;
             parms.questScriptDef = DefDatabase<QuestScriptDef>.GetNamedSilentFail(PresidentArrivalQuestDefName);
             bool canFire = incidentDef.Worker.CanFireNow(parms);
-            LogUtils.RuntimeMessage($"President arrival incident CanFireNow result: {canFire} for def={incidentDef.defName}, questDef={parms.questScriptDef?.defName ?? "null"}.");
+            LogUtil.Message($"President arrival incident CanFireNow result: {canFire} for def={incidentDef.defName}, questDef={parms.questScriptDef?.defName ?? "null"}.");
             if (!canFire)
             {
-                LogUtils.Error("PresidentArrival", "President arrival incident could not fire.");
+                LogUtil.Error("PresidentArrival", "President arrival incident could not fire.");
                 Messages.Message("CEO_ArrivalSpawnFailed".Translate(), MessageTypeDefOf.RejectInput, historical: false);
                 return;
             }
 
             bool executed = incidentDef.Worker.TryExecute(parms);
-            LogUtils.RuntimeMessage($"President arrival incident TryExecute result: {executed} for def={incidentDef.defName}.");
+            LogUtil.Message($"President arrival incident TryExecute result: {executed} for def={incidentDef.defName}.");
             if (!executed)
             {
                 Messages.Message("CEO_ArrivalSpawnFailed".Translate(), MessageTypeDefOf.RejectInput, historical: false);
@@ -155,7 +155,7 @@ namespace CEOOCPlan
             Quest latestQuest = Find.QuestManager.QuestsListForReading.FindLast(q => q.root?.defName == PresidentArrivalQuestDefName);
             if (latestQuest != null)
             {
-                LogUtils.RuntimeMessage($"President arrival quest generated through incident: id={latestQuest.id}, state={latestQuest.State}, initiallyAccepted={latestQuest.initiallyAccepted}, hidden={latestQuest.hidden}, name={latestQuest.name}.");
+                LogUtil.Message($"President arrival quest generated through incident: id={latestQuest.id}, state={latestQuest.State}, initiallyAccepted={latestQuest.initiallyAccepted}, hidden={latestQuest.hidden}, name={latestQuest.name}.");
             }
         }
     }

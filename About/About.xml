@@ -44,16 +44,16 @@
     <description>
 [h1]社长 OC 计划[/h1]
 
-[b]为 Wolfein Race 接入固定特殊角色“天狼·卢卡尔（社长）”。[/b]
+[b]为 Wolfein Race 接入固定特殊角色“天狼·卢卡尔（社长）”，并补充专属事件、装备与技能演出。[/b]
 
-[h2]当前已落地内容[/h2]
-- 社长基础 PawnKind 定义
-- 固定姓名、昵称与特殊角色管理器接入
-- 专属特质“狂绅士”
-- 挂载 Ariandel 特殊角色框架，并接入 Wolfein 页签
+[h2]当前内容[/h2]
+- 固定特殊角色身份、姓名、背景与特质
+- 异界来客任务链与到访流程
+- 专属技能：跃升、灭族切割、巨人压杀、反射盾、上帝终结
+- 专属装备：女仆装、指挥官装甲、面罩与长枪
+- 社长专属头型、贴图与外观补丁
 
-[h2]开发阶段说明[/h2]
-- 当前版本优先搭建角色本体与框架接入
-- 事件、专属装备、技能与演出将继续补完
+[h2]依赖说明[/h2]
+- 依赖 Wolfein Race、Humanoid Alien Races、Ancot Library、Ariandel Library 与 Harmony
     </description>
 </ModMetaData>

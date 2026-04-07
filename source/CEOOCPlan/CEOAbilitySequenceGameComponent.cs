@@ -37,7 +37,7 @@ namespace CEOOCPlan
 
                 if (!slash.DamageApplied && currentTick >= slash.DamageTick)
                 {
-                    LogUtils.RuntimeMessage($"[ExterminationSlash.Damage] trigger caster={slash.Caster.LabelShortCap} tick={currentTick} releaseTick={slash.ReleaseTick} queuedTargets={slash.Targets?.Count ?? 0}");
+                    LogUtil.Message($"[ExterminationSlash.Damage] trigger caster={slash.Caster.LabelShortCap} tick={currentTick} releaseTick={slash.ReleaseTick} queuedTargets={slash.Targets?.Count ?? 0}");
                     CompAbilityEffect_ExterminationSlash.ApplyDamage(slash.Caster, slash.Cells, slash.Targets, slash.DamageDef, slash.DamageAmount, slash.ArmorPenetration);
                     slash.DamageApplied = true;
                 }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Settings -->
+  <ShowDebugLog>Enable Debug Log</ShowDebugLog>
+  <ShowDebugLogDesc>When disabled, only error logs are kept. When enabled, detailed runtime logs are printed.</ShowDebugLogDesc>
+</LanguageData>
