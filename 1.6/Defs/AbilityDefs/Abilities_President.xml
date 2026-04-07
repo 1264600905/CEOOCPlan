@@ -35,7 +35,7 @@
   <AbilityDef>
     <defName>CEO_ExterminationSlash</defName>
     <label>灭族切割</label>
-    <description>锁定目标后高速逼近，用腿部横扫斩开周围区域，像刀锋般撕裂目标，造成高穿甲切割伤害。</description>
+    <description>锁定目标后高速逼近，以腿部横扫斩开周围区域，像刀锋般切裂目标，造成高穿甲切割伤害。</description>
     <iconPath>CEO/Abilities/ExterminationSlash</iconPath>
     <cooldownTicksRange>540</cooldownTicksRange>
     <hostile>true</hostile>
@@ -202,7 +202,7 @@
     <label>跃升</label>
     <description>黑气缠绕着她的身体，让她在短时间内爆发出远超常态的速度、反应与意识。</description>
     <hediffClass>HediffWithComps</hediffClass>
-    <defaultLabelColor>(0.2,0.2,0.2)</defaultLabelColor>
+    <defaultLabelColor>(0.88,0.88,0.92)</defaultLabelColor>
     <initialSeverity>1.0</initialSeverity>
     <maxSeverity>1.0</maxSeverity>
     <isBad>false</isBad>

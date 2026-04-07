@@ -340,11 +340,6 @@
         <li>FullHead</li>
       </bodyPartGroups>
       <wornGraphicPath>CEO/Apparel/PresidentPowerArmorMask/PresidentPowerArmorMask</wornGraphicPath>
-      <renderSkipFlags>
-        <li>Wolfein_Hair</li>
-        <li>Wolfein_Brow</li>
-        <li>Wolfein_Ahoge</li>
-      </renderSkipFlags>
       <tags>
         <li>CEO_PresidentExclusive</li>
       </tags>

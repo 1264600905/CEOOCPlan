@@ -39,23 +39,14 @@ namespace CEOOCPlan
             }
         }
 
-        public static bool TryApplyDamageLimit(Pawn pawn, ref DamageInfo dinfo)
+        public static void EnsureDamageLimitHediff(Pawn pawn)
         {
             if (pawn?.health?.hediffSet == null)
             {
-                return false;
+                return;
             }
 
             RefreshDamageLimitHediff(pawn);
-            HediffDef hediffDef = DefDatabase<HediffDef>.GetNamedSilentFail(DamageLimitHediffDefName);
-            DamageLimitHediff hediff = pawn.health.hediffSet.GetFirstHediffOfDef(hediffDef) as DamageLimitHediff;
-            if (hediff == null || !hediff.ShouldApplyDamageLimit(dinfo))
-            {
-                return false;
-            }
-
-            dinfo.SetAmount(hediff.DamageLimit);
-            return true;
         }
 
         private static bool HasPowerArmorEquipped(Pawn pawn)

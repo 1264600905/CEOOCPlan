@@ -24,7 +24,7 @@ namespace CEOOCPlan
         public static void PawnPreApplyDamagePrefix(Pawn __instance, ref DamageInfo dinfo, out bool absorbed)
         {
             absorbed = false;
-            PresidentPowerArmorUtility.TryApplyDamageLimit(__instance, ref dinfo);
+            PresidentPowerArmorUtility.EnsureDamageLimitHediff(__instance);
         }
 
         public static void PawnApparelTrackerNotifyApparelChangedPostfix(Pawn_ApparelTracker __instance)
