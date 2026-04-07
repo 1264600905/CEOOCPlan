@@ -259,7 +259,7 @@
       <EquipDelay>4.5</EquipDelay>
     </statBases>
     <apparel>
-      <useWornGraphicMask>true</useWornGraphicMask>
+      <useWornGraphicMask>false</useWornGraphicMask>
       <developmentalStageFilter>Adult</developmentalStageFilter>
       <layers Inherit="False">
         <li>Middle</li>
@@ -342,7 +342,7 @@
       <EquipDelay>1.5</EquipDelay>
     </statBases>
     <apparel>
-      <useWornGraphicMask>true</useWornGraphicMask>
+      <useWornGraphicMask>false</useWornGraphicMask>
       <developmentalStageFilter>Adult</developmentalStageFilter>
       <bodyPartGroups>
         <li>FullHead</li>
