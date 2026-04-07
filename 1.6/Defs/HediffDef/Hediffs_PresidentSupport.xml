@@ -34,7 +34,7 @@
   <HediffDef>
     <defName>CEO_PresidentPowerArmorDamageLimit</defName>
     <label>限伤装甲</label>
-    <description>穿着社长指挥官装甲时生效，将单次最终受到的伤害限制为最多 6 点。</description>
+    <description>穿着社长指挥官装甲时生效，将单次最终受到的伤害限制为最多 30 点。</description>
     <hediffClass>CEOOCPlan.DamageLimitHediff</hediffClass>
     <isBad>false</isBad>
     <tendable>false</tendable>

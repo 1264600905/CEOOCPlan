@@ -8,6 +8,6 @@
   <CEO_ReflectShield.description>黑白能量在体表构成薄而坚硬的护盾层，足以截断绝大多数远程攻击。</CEO_ReflectShield.description>
 
   <CEO_PresidentPowerArmorDamageLimit.label>限伤装甲</CEO_PresidentPowerArmorDamageLimit.label>
-  <CEO_PresidentPowerArmorDamageLimit.description>穿着社长指挥官装甲时生效，将单次最终受到的伤害限制为最多 6 点。</CEO_PresidentPowerArmorDamageLimit.description>
+  <CEO_PresidentPowerArmorDamageLimit.description>穿着社长指挥官装甲时生效，将单次最终受到的伤害限制为最多 30 点。</CEO_PresidentPowerArmorDamageLimit.description>
 
 </LanguageData>

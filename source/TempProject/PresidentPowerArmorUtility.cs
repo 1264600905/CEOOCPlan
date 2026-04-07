@@ -7,7 +7,7 @@ namespace CEOOCPlan
     {
         private const string PowerArmorDefName = "CEO_PresidentCommanderArmor";
         private const string DamageLimitHediffDefName = "CEO_PresidentPowerArmorDamageLimit";
-        private const float DamageLimit = 6f;
+        private const float DamageLimit = 30f;
 
         public static void RefreshDamageLimitHediff(Pawn pawn)
         {
@@ -23,19 +23,24 @@ namespace CEOOCPlan
             }
 
             Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(hediffDef);
-            if (HasPowerArmorEquipped(pawn))
+            bool hasPowerArmorEquipped = HasPowerArmorEquipped(pawn);
+            Log.Message($"[CEOOCPlan][DamageLimit] RefreshHediff pawn={pawn.LabelShortCap} hasArmor={hasPowerArmorEquipped} existing={(existing != null)}");
+            if (hasPowerArmorEquipped)
             {
                 if (existing == null)
                 {
                     existing = HediffMaker.MakeHediff(hediffDef, pawn);
                     pawn.health.AddHediff(existing);
+                    Log.Message($"[CEOOCPlan][DamageLimit] Added damage limit hediff to {pawn.LabelShortCap}");
                 }
 
                 existing.Severity = DamageLimit;
+                Log.Message($"[CEOOCPlan][DamageLimit] Set severity to {DamageLimit:F1} for {pawn.LabelShortCap}");
             }
             else if (existing != null)
             {
                 pawn.health.RemoveHediff(existing);
+                Log.Message($"[CEOOCPlan][DamageLimit] Removed damage limit hediff from {pawn.LabelShortCap}");
             }
         }
 
@@ -46,6 +51,7 @@ namespace CEOOCPlan
                 return;
             }
 
+            Log.Message($"[CEOOCPlan][DamageLimit] PreApplyDamage ensure pawn={pawn.LabelShortCap}");
             RefreshDamageLimitHediff(pawn);
         }
 
