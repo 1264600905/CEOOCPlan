@@ -225,6 +225,9 @@
       <texPath>CEO/Apparel/PresidentPowerArmor/PresidentPowerArmor</texPath>
       <shaderType>CutoutComplex</shaderType>
     </graphicData>
+    <stuffCategories>
+      <li>Metallic</li>
+    </stuffCategories>
     <smeltable>false</smeltable>
     <recipeMaker>
       <unfinishedThingDef>Wolfein_UnfinishedApparel</unfinishedThingDef>
@@ -233,20 +236,21 @@
       </recipeUsers>
       <researchPrerequisites>
         <li>Wolfein_Industrial_production</li>
+        <li>AdvancedFabrication</li>
       </researchPrerequisites>
     </recipeMaker>
     <costList>
       <ComponentSpacer>2</ComponentSpacer>
-      <Wolfein_CompositeFabric>120</Wolfein_CompositeFabric>
     </costList>
+    <costStuffCount>120</costStuffCount>
     <statBases>
       <MaxHitPoints>999</MaxHitPoints>
       <WorkToMake>32000</WorkToMake>
       <Mass>9.0</Mass>
       <Flammability>0.4</Flammability>
-      <ArmorRating_Sharp>1.2</ArmorRating_Sharp>
-      <ArmorRating_Blunt>0.5</ArmorRating_Blunt>
-      <ArmorRating_Heat>2.0</ArmorRating_Heat>
+      <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+      <ArmorRating_Heat>1.0</ArmorRating_Heat>
       <StuffEffectMultiplierArmor>0.35</StuffEffectMultiplierArmor>
       <StuffEffectMultiplierInsulation_Cold>0.30</StuffEffectMultiplierInsulation_Cold>
       <StuffEffectMultiplierInsulation_Heat>0.18</StuffEffectMultiplierInsulation_Heat>
@@ -304,6 +308,9 @@
       <shaderType>CutoutComplex</shaderType>
       <drawSize>2.0</drawSize>
     </graphicData>
+    <stuffCategories>
+      <li>Metallic</li>
+    </stuffCategories>
     <smeltable>false</smeltable>
     <recipeMaker>
       <unfinishedThingDef>Wolfein_UnfinishedApparel</unfinishedThingDef>
@@ -312,20 +319,21 @@
       </recipeUsers>
       <researchPrerequisites>
         <li>Wolfein_Industrial_production</li>
+        <li>AdvancedFabrication</li>
       </researchPrerequisites>
     </recipeMaker>
     <costList>
       <ComponentSpacer>1</ComponentSpacer>
-      <Wolfein_CompositeFabric>35</Wolfein_CompositeFabric>
     </costList>
+    <costStuffCount>40</costStuffCount>
     <statBases>
       <Mass>1.2</Mass>
       <MaxHitPoints>999</MaxHitPoints>
       <WorkToMake>12000</WorkToMake>
       <Flammability>0.4</Flammability>
-      <ArmorRating_Sharp>1.2</ArmorRating_Sharp>
-      <ArmorRating_Blunt>0.5</ArmorRating_Blunt>
-      <ArmorRating_Heat>2.0</ArmorRating_Heat>
+      <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+      <ArmorRating_Heat>1.0</ArmorRating_Heat>
       <StuffEffectMultiplierArmor>0.20</StuffEffectMultiplierArmor>
       <StuffEffectMultiplierInsulation_Cold>0.12</StuffEffectMultiplierInsulation_Cold>
       <StuffEffectMultiplierInsulation_Heat>0.12</StuffEffectMultiplierInsulation_Heat>
