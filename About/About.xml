@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-    <name>社长 OC 计划</name>
+    <name>幻想乡物流服务</name>
     <author>trigger</author>
     <url></url>
     <supportedVersions>
@@ -42,66 +42,66 @@
         </li>
     </modDependencies>
     <description>
-[h1][b]CEO OC Plan (社长 OC 计划)[/b][/h1]
+[h1][b]Moving and Delivery Service (幻想乡物流服务)[/b][/h1]
 
 [b]Summary[/b]
-This mod adds a fixed special Wolfein character, Lucar the President, into RimWorld 1.6. She arrives through a dedicated quest, brings custom combat abilities, uses exclusive apparel and weapons, and keeps a consistent identity across generation and story events.
+This mod adds a fixed special Wolfein character based on a feminized Lucar the President from The King of Fighters. She arrives through a dedicated quest, brings custom melee-focused abilities, uses exclusive gear, and serves as a named delivery-service executive with a stable identity across story events.
 
 [h2][b]Features[/b][/h2]
 [list]
-[*][b]Special arrival quest[/b]: Built for players who want the character to enter a colony through a proper in-game event instead of random generation. When the event triggers, you receive a dedicated arrival quest and can recruit the President through that flow.
+[*][b]Special arrival quest[/b]: Built for players who want this character to join through a proper story event instead of random generation. When the event appears, you receive a dedicated arrival quest and can bring her into the colony through that route.
 [/list]
-[img]Image showcase: the President arrival quest letter and quest screen[/img]
+[img]Image showcase: the arrival letter and quest screen for Lucar the President[/img]
 [list]
-[*][b]Fixed character identity[/b]: Built for players who want a named story character instead of a random pawn. When she appears, her name, backstory, traits, appearance, and special-role registration stay tied to the President identity.
-[*][b]Exclusive combat abilities[/b]: Built for direct frontline combat. Leap Boost raises mobility and reaction speed, Extermination Slash sweeps with the leg like a blade, Giant Crush crashes into an area, Reflect Shield blocks incoming ranged pressure, and God Terminate delivers a heavy finishing impact.
+[*][b]Fixed identity character[/b]: Built for players who want a named crossover-style character instead of a generic pawn. When she appears, her identity, name, appearance, backstory, and special character registration stay tied to the President version of Lucar.
+[*][b]Close-range pressure abilities[/b]: Built for aggressive frontline fighting. Leap Boost raises mobility, Extermination Slash sweeps with the leg like a blade, Giant Crush slams into an area, Reflect Shield handles ranged pressure, and God Terminate delivers a heavy finishing strike.
 [/list]
-[img]Image showcase: the President using Leap Boost, Reflect Shield, and heavy melee finishers in battle[/img]
+[img]Image showcase: the President using mobility, shield, and finishing abilities in combat[/img]
 [list]
-[*][b]Exclusive equipment set[/b]: Built for keeping the character visually and mechanically distinct. The set includes maid-style apparel, a commander armor set, a matching mask, and a dedicated spear so the President can spawn and fight with her own loadout.
+[*][b]Exclusive delivery-service loadout[/b]: Built for giving the character a complete visual and combat identity. She can appear with her own spear, themed apparel, commander armor, and matching mask instead of relying on random gear.
 [*][b]Commander armor damage cap[/b]: Built for reducing sudden burst damage. While the commander armor is worn, the damage-limit effect keeps a single final hit from going above the configured cap.
-[*][b]Custom appearance support[/b]: Built for players who want the character to look stable across directions and renders. The mod provides a dedicated head type, custom hair resources, and Wolfein appearance patches for the President.
+[*][b]Custom Wolfein appearance support[/b]: Built for keeping the character readable in play. The mod includes a dedicated head type, custom hair resources, and appearance patches so the President keeps a stable look across directions and renders.
 [/list]
 
 [b]Compatibility[/b]
 Supports RimWorld 1.6.
 Requires Harmony, Humanoid Alien Races 2.0, Ancot Library, Wolfein Race, and Ariandel Library.
-The mod is designed around Wolfein Race content and Ariandel special character support.
+The mod is built around Wolfein Race content and Ariandel special character support.
 
 [b]Credits[/b]
 Depends on Harmony, Humanoid Alien Races 2.0, Ancot Library, Wolfein Race, and Ariandel Library.
-Special compatibility work is built around Wolfein Race and Ariandel Library.
+Special compatibility work is based on Wolfein Race and Ariandel Library.
 
 ------
 
-[h1][b]CEO OC Plan (社长 OC 计划)[/b][/h1]
+[h1][b]Moving and Delivery Service (幻想乡物流服务)[/b][/h1]
 
 [b]简介[/b]
-本模组为 RimWorld 1.6 添加固定特殊角色“天狼·卢卡尔（社长）”。她会通过专属任务来到殖民地，拥有独立技能、专属装备与固定身份表现，适合想把特定 OC 角色正式接入游玩的玩家。
+本模组为 RimWorld 1.6 添加固定特殊角色“社长卢卡尔”的娘化版本，并以“幻想乡物流服务”为主题组织她的任务、装备与战斗内容。角色会通过专属任务来到殖民地，拥有稳定身份、独立技能和专属装备，适合想把明确设定角色接入游玩的玩家。
 
 [h2][b]详细功能介绍[/b][/h2]
 [list]
-[*][b]异界来客任务[/b]：适合希望通过正式事件迎接角色的玩家。事件触发后，你会收到社长专属任务，并通过该流程完成她的到访与加入。
+[*][b]异界来客任务[/b]：适合希望通过正式事件迎接角色的玩家。任务触发后，你会收到专属到访流程，并通过这条路线让社长卢卡尔加入殖民地。
 [/list]
-[img]图片展示：社长到访信件与任务界面[/img]
+[img]图片展示：社长卢卡尔的到访信件与任务界面[/img]
 [list]
-[*][b]固定角色身份[/b]：适合想要稳定故事角色，而不是随机生成同类 Pawn 的玩家。社长出现后会保持固定姓名、背景故事、特质、外观和特殊角色登记结果。
-[*][b]专属战斗技能[/b]：适合让社长承担前线战斗职责。跃升会强化速度与反应，灭族切割会以腿部横扫斩开范围内目标，巨人压杀会突进并制造冲击，反射盾用于阻断远程压力，上帝终结则用于重击落点区域。
+[*][b]固定角色身份[/b]：适合想要稳定故事角色，而不是随机生成同类 Pawn 的玩家。社长卢卡尔出现后会保持固定姓名、外观、背景故事、特质和特殊角色登记结果，不会在流程中变成普通随机角色。
+[*][b]近战压制技能组[/b]：适合让她承担前线突破和压制职责。跃升会强化机动与反应，灭族切割会以腿部横扫斩开目标，巨人压杀会制造范围冲击，反射盾负责拦截远程压力，上帝终结则用于重击收尾。
 [/list]
-[img]图片展示：社长在战斗中使用跃升、反射盾与近战终结技[/img]
+[img]图片展示：社长卢卡尔使用跃升、反射盾与近战终结技能作战[/img]
 [list]
-[*][b]专属装备组合[/b]：适合让角色在外观和战斗定位上都与普通 Pawn 区分开来。模组提供女仆装、指挥官装甲、配套面罩与专属长枪，社长可以按自己的套装与武器出生和作战。
-[*][b]指挥官装甲限伤[/b]：适合应对高爆发伤害。穿着指挥官装甲时，限伤效果会把单次最终伤害限制在设定上限以内，降低被瞬间重创的风险。
-[*][b]专属外观补丁[/b]：适合在不同朝向和渲染情况下保持角色形象稳定。模组为社长提供独立头型、头发资源，并补充 Wolfein 外观补丁来保证显示效果。
+[*][b]物流服务主题装备[/b]：适合让角色在战斗定位和视觉表现上都保持统一。模组为她提供专属长枪、主题服装、指挥官装甲与面罩，使她可以用固定装备出生并投入战斗。
+[*][b]指挥官装甲限伤[/b]：适合降低高爆发伤害带来的突然减员风险。穿着指挥官装甲时，限伤效果会把单次最终伤害限制在设定上限以内。
+[*][b]Wolfein 外观补丁[/b]：适合在不同朝向和渲染情况下维持角色形象。模组提供专属头型、头发资源和种族外观补丁，保证社长卢卡尔的显示更稳定。
 [/list]
 
 [b]兼容性与前置[/b]
 支持 RimWorld 1.6。
 需要 Harmony、Humanoid Alien Races 2.0、Ancot Library、Wolfein Race 与 Ariandel Library。
-本模组围绕 Wolfein Race 内容和 Ariandel 特殊角色框架制作。
+本模组围绕 Wolfein Race 内容与 Ariandel 特殊角色框架制作。
 
 [b]致谢名单[/b]
 本模组依赖 Harmony、Humanoid Alien Races 2.0、Ancot Library、Wolfein Race 与 Ariandel Library。
-角色接入与兼容工作主要建立在 Wolfein Race 和 Ariandel Library 提供的能力之上。
+角色接入、外观补丁与特殊角色兼容工作主要建立在 Wolfein Race 和 Ariandel Library 提供的能力之上。
     </description>
 </ModMetaData>
