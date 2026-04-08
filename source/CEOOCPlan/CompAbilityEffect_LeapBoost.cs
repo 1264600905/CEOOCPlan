@@ -33,7 +33,11 @@ namespace CEOOCPlan
 
             if (caster.MapHeld != null)
             {
-                FleckMaker.AttachedOverlay(caster, DefDatabase<FleckDef>.GetNamedSilentFail("PsycastPsychicEffect"), Vector3.zero, 1f);
+                if (!string.IsNullOrEmpty(Props.castMoteDefName))
+                {
+                    CEOEffectUtility.SpawnAttachedMote(Props.castMoteDefName, caster, Vector3.zero, 1f);
+                }
+
                 DefDatabase<SoundDef>.GetNamedSilentFail("PsychicShockLanceCast")?.PlayOneShot(new TargetInfo(caster.PositionHeld, caster.MapHeld));
 
                 for (int i = 0; i < Props.puffCount; i++)

@@ -68,6 +68,134 @@
   </ThingDef>
 
   <ThingDef ParentName="MoteBase">
+    <defName>CEO_Mote_LeapCast</defName>
+    <label>mote</label>
+    <category>Mote</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <thingClass>CEOOCPlan.Mote_CEOAnimated</thingClass>
+    <isSaveable>false</isSaveable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Mote</shaderType>
+      <texPath>Things/Mote/FeedbackGoto</texPath>
+      <drawSize>1.3</drawSize>
+    </graphicData>
+    <mote>
+      <solidTime>0.16</solidTime>
+      <fadeInTime>0</fadeInTime>
+      <fadeOutTime>0.03</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="CEOOCPlan.CEOAnimatedMoteExtension">
+        <fps>18</fps>
+        <drawSize>1.8</drawSize>
+        <framePaths>
+          <li>CEO/Effects/LeapBoost/Cast1</li>
+          <li>CEO/Effects/LeapBoost/Cast2</li>
+          <li>CEO/Effects/LeapBoost/Cast3</li>
+          <li>CEO/Effects/LeapBoost/Cast4</li>
+          <li>CEO/Effects/LeapBoost/Cast5</li>
+        </framePaths>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MoteBase">
+    <defName>CEO_Mote_LeapFlickerA</defName>
+    <label>mote</label>
+    <category>Mote</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <thingClass>CEOOCPlan.Mote_CEOAnimated</thingClass>
+    <isSaveable>false</isSaveable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Mote</shaderType>
+      <texPath>Things/Mote/FeedbackGoto</texPath>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <mote>
+      <solidTime>0.08</solidTime>
+      <fadeInTime>0</fadeInTime>
+      <fadeOutTime>0.03</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="CEOOCPlan.CEOAnimatedMoteExtension">
+        <fps>1</fps>
+        <drawSize>0.8</drawSize>
+        <framePaths>
+          <li>CEO/Effects/LeapBoost/Flicker7</li>
+        </framePaths>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MoteBase">
+    <defName>CEO_Mote_LeapFlickerB</defName>
+    <label>mote</label>
+    <category>Mote</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <thingClass>CEOOCPlan.Mote_CEOAnimated</thingClass>
+    <isSaveable>false</isSaveable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Mote</shaderType>
+      <texPath>Things/Mote/FeedbackGoto</texPath>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <mote>
+      <solidTime>0.08</solidTime>
+      <fadeInTime>0</fadeInTime>
+      <fadeOutTime>0.03</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="CEOOCPlan.CEOAnimatedMoteExtension">
+        <fps>1</fps>
+        <drawSize>0.8</drawSize>
+        <framePaths>
+          <li>CEO/Effects/LeapBoost/Flicker8</li>
+        </framePaths>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MoteBase">
+    <defName>CEO_Mote_LeapFlickerC</defName>
+    <label>mote</label>
+    <category>Mote</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <thingClass>CEOOCPlan.Mote_CEOAnimated</thingClass>
+    <isSaveable>false</isSaveable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Mote</shaderType>
+      <texPath>Things/Mote/FeedbackGoto</texPath>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <mote>
+      <solidTime>0.08</solidTime>
+      <fadeInTime>0</fadeInTime>
+      <fadeOutTime>0.03</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="CEOOCPlan.CEOAnimatedMoteExtension">
+        <fps>1</fps>
+        <drawSize>0.8</drawSize>
+        <framePaths>
+          <li>CEO/Effects/LeapBoost/Flicker9</li>
+        </framePaths>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MoteBase">
     <defName>CEO_Mote_ExterminationSlash</defName>
     <label>mote</label>
     <category>Mote</category>

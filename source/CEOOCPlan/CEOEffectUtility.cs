@@ -27,7 +27,7 @@ namespace CEOOCPlan
             GenSpawn.Spawn(mote, pos.ToIntVec3(), map);
         }
 
-        public static Mote_CEOAnimated SpawnAttachedMote(string moteDefName, Thing thing, Vector3 offset, float scale = 1f, bool rotateWithTarget = false, int frameOffset = 0)
+        public static Mote_CEOAnimated SpawnAttachedMote(string moteDefName, Thing thing, Vector3 offset, float scale = 1f, bool rotateWithTarget = false, int frameOffset = 0, float rotation = 0f)
         {
             if (thing?.Map == null)
             {
@@ -44,6 +44,7 @@ namespace CEOOCPlan
             mote.Attach(thing, offset, rotateWithTarget);
             mote.Scale = scale;
             mote.frameOffset = frameOffset;
+            mote.exactRotation = rotation;
             GenSpawn.Spawn(mote, thing.Position, thing.Map);
             return mote;
         }

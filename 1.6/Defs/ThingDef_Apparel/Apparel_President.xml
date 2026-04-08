@@ -86,12 +86,8 @@
     </recipeMaker>
     <costList>
       <Wolfein_AlloyMaterials>10</Wolfein_AlloyMaterials>
+      <Cloth>80</Cloth>
     </costList>
-    <costStuffCount>80</costStuffCount>
-    <stuffCategories>
-      <li>Fabric</li>
-      <li>Leathery</li>
-    </stuffCategories>
     <statBases>
       <MaxHitPoints>999</MaxHitPoints>
       <WorkToMake>15000</WorkToMake>
@@ -100,9 +96,6 @@
       <ArmorRating_Sharp>0.55</ArmorRating_Sharp>
       <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
       <ArmorRating_Heat>0.20</ArmorRating_Heat>
-      <StuffEffectMultiplierArmor>0.35</StuffEffectMultiplierArmor>
-      <StuffEffectMultiplierInsulation_Cold>0.28</StuffEffectMultiplierInsulation_Cold>
-      <StuffEffectMultiplierInsulation_Heat>0.16</StuffEffectMultiplierInsulation_Heat>
       <Insulation_Cold>12</Insulation_Cold>
       <Insulation_Heat>8</Insulation_Heat>
       <EquipDelay>1.0</EquipDelay>
@@ -165,11 +158,9 @@
         <li>Wolfein_Industrial_production</li>
       </researchPrerequisites>
     </recipeMaker>
-    <costStuffCount>25</costStuffCount>
-    <stuffCategories>
-      <li>Fabric</li>
-      <li>Leathery</li>
-    </stuffCategories>
+    <costList>
+      <Cloth>25</Cloth>
+    </costList>
     <statBases>
       <Mass>0.2</Mass>
       <MaxHitPoints>999</MaxHitPoints>
@@ -177,9 +168,6 @@
       <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
       <ArmorRating_Blunt>0.10</ArmorRating_Blunt>
       <ArmorRating_Heat>0.10</ArmorRating_Heat>
-      <StuffEffectMultiplierArmor>0.20</StuffEffectMultiplierArmor>
-      <StuffEffectMultiplierInsulation_Cold>0.10</StuffEffectMultiplierInsulation_Cold>
-      <StuffEffectMultiplierInsulation_Heat>0.10</StuffEffectMultiplierInsulation_Heat>
       <Insulation_Cold>4</Insulation_Cold>
       <Insulation_Heat>4</Insulation_Heat>
       <EquipDelay>0.5</EquipDelay>
@@ -225,9 +213,6 @@
       <texPath>CEO/Apparel/PresidentPowerArmor/PresidentPowerArmor</texPath>
       <shaderType>CutoutComplex</shaderType>
     </graphicData>
-    <stuffCategories>
-      <li>Metallic</li>
-    </stuffCategories>
     <smeltable>false</smeltable>
     <recipeMaker>
       <unfinishedThingDef>Wolfein_UnfinishedApparel</unfinishedThingDef>
@@ -241,8 +226,8 @@
     </recipeMaker>
     <costList>
       <ComponentSpacer>2</ComponentSpacer>
+      <Wolfein_AlloyMaterials>120</Wolfein_AlloyMaterials>
     </costList>
-    <costStuffCount>120</costStuffCount>
     <statBases>
       <MaxHitPoints>999</MaxHitPoints>
       <WorkToMake>32000</WorkToMake>
@@ -251,9 +236,6 @@
       <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
       <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
       <ArmorRating_Heat>1.0</ArmorRating_Heat>
-      <StuffEffectMultiplierArmor>0.35</StuffEffectMultiplierArmor>
-      <StuffEffectMultiplierInsulation_Cold>0.30</StuffEffectMultiplierInsulation_Cold>
-      <StuffEffectMultiplierInsulation_Heat>0.18</StuffEffectMultiplierInsulation_Heat>
       <Insulation_Cold>24</Insulation_Cold>
       <Insulation_Heat>14</Insulation_Heat>
       <EquipDelay>4.5</EquipDelay>
@@ -308,9 +290,6 @@
       <shaderType>CutoutComplex</shaderType>
       <drawSize>2.0</drawSize>
     </graphicData>
-    <stuffCategories>
-      <li>Metallic</li>
-    </stuffCategories>
     <smeltable>false</smeltable>
     <recipeMaker>
       <unfinishedThingDef>Wolfein_UnfinishedApparel</unfinishedThingDef>
@@ -324,8 +303,8 @@
     </recipeMaker>
     <costList>
       <ComponentSpacer>1</ComponentSpacer>
+      <Wolfein_AlloyMaterials>40</Wolfein_AlloyMaterials>
     </costList>
-    <costStuffCount>40</costStuffCount>
     <statBases>
       <Mass>1.2</Mass>
       <MaxHitPoints>999</MaxHitPoints>
@@ -334,9 +313,6 @@
       <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
       <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
       <ArmorRating_Heat>1.0</ArmorRating_Heat>
-      <StuffEffectMultiplierArmor>0.20</StuffEffectMultiplierArmor>
-      <StuffEffectMultiplierInsulation_Cold>0.12</StuffEffectMultiplierInsulation_Cold>
-      <StuffEffectMultiplierInsulation_Heat>0.12</StuffEffectMultiplierInsulation_Heat>
       <Insulation_Cold>6</Insulation_Cold>
       <Insulation_Heat>6</Insulation_Heat>
       <EquipDelay>1.5</EquipDelay>
