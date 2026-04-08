@@ -29,7 +29,7 @@
       <EquipDelay>1.0</EquipDelay>
     </statBases>
     <apparel>
-      <useWornGraphicMask>false</useWornGraphicMask>
+      <useWornGraphicMask>true</useWornGraphicMask>
       <developmentalStageFilter>Adult</developmentalStageFilter>
       <layers Inherit="False">
         <li>Wolfein_Apparel_Underwear</li>
@@ -108,7 +108,7 @@
       <EquipDelay>1.0</EquipDelay>
     </statBases>
     <apparel>
-      <useWornGraphicMask>false</useWornGraphicMask>
+      <useWornGraphicMask>true</useWornGraphicMask>
       <developmentalStageFilter>Adult</developmentalStageFilter>
       <layers Inherit="False">
         <li>Middle</li>
