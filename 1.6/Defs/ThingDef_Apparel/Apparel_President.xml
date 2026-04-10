@@ -268,6 +268,8 @@
       <MoveSpeed>-0.08</MoveSpeed>
       <MeleeDodgeChance>0.15</MeleeDodgeChance>
       <IncomingDamageFactor>-0.12</IncomingDamageFactor>
+      <ToxicEnvironmentResistance>1.0</ToxicEnvironmentResistance>
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1.0</VacuumResistance>
     </equippedStatOffsets>
     <colorGenerator Class="ColorGenerator_Options">
       <options>
@@ -331,6 +333,10 @@
         <li>Soldier</li>
       </defaultOutfitTags>
     </apparel>
+    <equippedStatOffsets>
+      <ToxicEnvironmentResistance>1.0</ToxicEnvironmentResistance>
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1.0</VacuumResistance>
+    </equippedStatOffsets>
     <colorGenerator Class="ColorGenerator_Options">
       <options>
         <li>
