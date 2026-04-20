@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <AL_Name_President_First>天狼</AL_Name_President_First>
+  <AL_Name_President_Last>盧卡爾</AL_Name_President_Last>
+  <AL_Name_President_Nick>社長</AL_Name_President_Nick>
+
+  <SpecialPawnPresident.label>天狼·盧卡爾</SpecialPawnPresident.label>
+  <SpecialPawnPresident.desc>一位自稱「社長」的沃芬。她已接入 Ariandel 特殊角色管理器，並歸入 Wolfein 頁籤。</SpecialPawnPresident.desc>
+
+  <AL_Wolfein_Tab>沃芬</AL_Wolfein_Tab>
+
+  <CEO_ArrivalLetterLabel>異界來客</CEO_ArrivalLetterLabel>
+  <CEO_ArrivalLetterText>在落地後的第三天，一位自稱「社長」的沃芬主動與你們取得了聯繫。她只留下了一句簡短的自我介紹：歡迎來到搬運社。你願意接納她加入殖民地嗎？</CEO_ArrivalLetterText>
+  <CEO_ArrivalLetterAccept>接受</CEO_ArrivalLetterAccept>
+  <CEO_ArrivalLetterReject>拒絕</CEO_ArrivalLetterReject>
+  <CEO_ArrivalLetterNoMap>當前沒有可用的玩家地圖，無法讓社長加入。</CEO_ArrivalLetterNoMap>
+  <CEO_ArrivalSpawnFailed>社長生成失敗，請檢查 Def 配置。</CEO_ArrivalSpawnFailed>
+  <CEO_ArrivalJoinedLabel>社長加入</CEO_ArrivalJoinedLabel>
+  <CEO_ArrivalJoinedText>{PAWN_nameDef}從地圖邊緣步入，並正式加入了你的殖民地。</CEO_ArrivalJoinedText>
+  <CEO_ArrivalRejectedMessage>你拒絕了這位自稱社長的沃芬。本存檔後續將不再出現這次邀請。</CEO_ArrivalRejectedMessage>
+  <CEO_DebugSendArrivalLetter>立即觸發異界來客</CEO_DebugSendArrivalLetter>
+  <CEO_DebugResetArrivalState>重置異界來客狀態</CEO_DebugResetArrivalState>
+  <CEO_DebugArrivalUnavailable>當前存檔的異界來客狀態已鎖定，不能直接重新觸發。</CEO_DebugArrivalUnavailable>
+  <CEO_DebugArrivalAlreadySent>異界來客信件已經發出，請先處理當前信件。</CEO_DebugArrivalAlreadySent>
+  <CEO_DebugArrivalReset>異界來客狀態已重置，可重新測試。</CEO_DebugArrivalReset>
+  <CEO_ExterminationSlashInvalidTarget>請選擇社長面前的有效方向。</CEO_ExterminationSlashInvalidTarget>
+  <CEO_GiantCrushInvalidTarget>請選擇有效的衝刺目標點。</CEO_GiantCrushInvalidTarget>
+  <CEO_GiantCrushOutOfRange>目標超出巨人壓殺的衝刺距離。</CEO_GiantCrushOutOfRange>
+  <CEO_GiantCrushBlocked>目標位置無法落腳，請選擇可通行位置。</CEO_GiantCrushBlocked>
+  <CEO_GodTerminateInvalidTarget>請選擇上帝終結的有效落點。</CEO_GodTerminateInvalidTarget>
+  <CEO_GodTerminateOutOfRange>目標超出上帝終結的施法距離。</CEO_GodTerminateOutOfRange>
+  <CEO_GodTerminateBlocked>目標位置無法落腳，請選擇可通行位置。</CEO_GodTerminateBlocked>
+
+</LanguageData>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <CEO_LeapBoost.label>躍升</CEO_LeapBoost.label>
+  <CEO_LeapBoost.description>黑氣纏繞著她的身體，讓她在短時間內爆發出遠超常態的速度、反應與意識。</CEO_LeapBoost.description>
+
+  <CEO_ReflectShield.label>反射盾</CEO_ReflectShield.label>
+  <CEO_ReflectShield.description>黑白能量在體表構成薄而堅硬的護盾層，足以截斷絕大多數遠程攻擊。</CEO_ReflectShield.description>
+
+  <CEO_PresidentPowerArmorDamageLimit.label>限傷裝甲</CEO_PresidentPowerArmorDamageLimit.label>
+  <CEO_PresidentPowerArmorDamageLimit.description>穿著社長指揮官裝甲時生效，將單次最終受到的傷害限制為最多 30 點。</CEO_PresidentPowerArmorDamageLimit.description>
+
+</LanguageData>

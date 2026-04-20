@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <CEO_LeapBoost.label>Leap Boost</CEO_LeapBoost.label>
+  <CEO_LeapBoost.description>Wraps the body in dark energy and enters a state of extreme enhancement for a short time. This ability only affects the caster.</CEO_LeapBoost.description>
+
+  <CEO_ExterminationSlash.label>Extermination Slash</CEO_ExterminationSlash.label>
+  <CEO_ExterminationSlash.description>Rapidly closes in on the target, then sweeps the surrounding area with a leg strike like a blade, dealing high armor-piercing cut damage.</CEO_ExterminationSlash.description>
+
+  <CEO_GiantCrush.label>Giant Crush</CEO_GiantCrush.label>
+  <CEO_GiantCrush.description>Suppresses the target with a claw strike, then rushes to the target point and triggers a 3x3 shock explosion on landing.</CEO_GiantCrush.description>
+
+  <CEO_ReflectShield.label>Reflect Shield</CEO_ReflectShield.label>
+  <CEO_ReflectShield.description>Deploys a short-lived shield around the caster. While active, it intercepts standard projectiles and blocks beam-style ranged damage.</CEO_ReflectShield.description>
+
+  <CEO_GodTerminate.label>God Terminate</CEO_GodTerminate.label>
+  <CEO_GodTerminate.description>Leaps at high speed to the chosen location, then detonates an execution effect on landing that heavily strikes and blasts enemies in the area.</CEO_GodTerminate.description>
+
+</LanguageData>

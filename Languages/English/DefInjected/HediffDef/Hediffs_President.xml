@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <CEO_LeapBoost.label>Leap Boost</CEO_LeapBoost.label>
+  <CEO_LeapBoost.description>Dark energy coils around her body, letting her burst into speed, reaction, and awareness far beyond normal for a short time.</CEO_LeapBoost.description>
+
+  <CEO_ReflectShield.label>Reflect Shield</CEO_ReflectShield.label>
+  <CEO_ReflectShield.description>Black and white energy forms a thin but rigid shield over the body, enough to cut off most ranged attacks.</CEO_ReflectShield.description>
+
+  <CEO_PresidentPowerArmorDamageLimit.label>Damage Limit Armor</CEO_PresidentPowerArmorDamageLimit.label>
+  <CEO_PresidentPowerArmorDamageLimit.description>Active while wearing the President's commander armor. Limits the final damage of a single hit to at most 30.</CEO_PresidentPowerArmorDamageLimit.description>
+
+</LanguageData>

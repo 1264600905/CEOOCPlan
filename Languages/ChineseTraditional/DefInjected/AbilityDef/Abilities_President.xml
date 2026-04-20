@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <CEO_LeapBoost.label>躍升</CEO_LeapBoost.label>
+  <CEO_LeapBoost.description>讓黑氣纏繞全身，短時間內進入極端強化狀態。該能力只對自身生效。</CEO_LeapBoost.description>
+
+  <CEO_ExterminationSlash.label>滅族切割</CEO_ExterminationSlash.label>
+  <CEO_ExterminationSlash.description>鎖定目標後高速逼近，以腿部橫掃斬開周圍區域，像刀鋒般切裂目標，造成高穿甲切割傷害。</CEO_ExterminationSlash.description>
+
+  <CEO_GiantCrush.label>巨人壓殺</CEO_GiantCrush.label>
+  <CEO_GiantCrush.description>先以爪擊壓制面前目標，再高速衝向目標點，在落點引發一次 3x3 的衝擊爆炸。</CEO_GiantCrush.description>
+
+  <CEO_ReflectShield.label>反射盾</CEO_ReflectShield.label>
+  <CEO_ReflectShield.description>在自身周圍展開短暫護盾。持續期間可攔截命中的常規射彈，並阻斷射線類遠程傷害。</CEO_ReflectShield.description>
+
+  <CEO_GodTerminate.label>上帝終結</CEO_GodTerminate.label>
+  <CEO_GodTerminate.description>高速躍向指定位置，落地後立刻引爆終結特效，對範圍內敵人造成重擊並炸飛。</CEO_GodTerminate.description>
+
+</LanguageData>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <AL_Name_President_First>Heavenly Wolf</AL_Name_President_First>
+  <AL_Name_President_Last>Lucar</AL_Name_President_Last>
+  <AL_Name_President_Nick>President</AL_Name_President_Nick>
+
+  <SpecialPawnPresident.label>Heavenly Wolf Lucar</SpecialPawnPresident.label>
+  <SpecialPawnPresident.desc>A Wolfein who calls herself the President. She has been registered to the Ariandel special character manager and placed under the Wolfein tab.</SpecialPawnPresident.desc>
+
+  <AL_Wolfein_Tab>Wolfein</AL_Wolfein_Tab>
+
+  <CEO_ArrivalLetterLabel>Visitor from Another World</CEO_ArrivalLetterLabel>
+  <CEO_ArrivalLetterText>On the third day after landing, a Wolfein calling herself the President made contact with your colony. She left only one short introduction: Welcome to the moving service. Will you accept her into the colony?</CEO_ArrivalLetterText>
+  <CEO_ArrivalLetterAccept>Accept</CEO_ArrivalLetterAccept>
+  <CEO_ArrivalLetterReject>Reject</CEO_ArrivalLetterReject>
+  <CEO_ArrivalLetterNoMap>No valid player map is currently available for the President to join.</CEO_ArrivalLetterNoMap>
+  <CEO_ArrivalSpawnFailed>Failed to generate the President. Please check Def configuration.</CEO_ArrivalSpawnFailed>
+  <CEO_ArrivalJoinedLabel>President Joined</CEO_ArrivalJoinedLabel>
+  <CEO_ArrivalJoinedText>{PAWN_nameDef} walks in from the edge of the map and officially joins your colony.</CEO_ArrivalJoinedText>
+  <CEO_ArrivalRejectedMessage>You rejected the Wolfein who called herself the President. This invitation will not appear again in this save.</CEO_ArrivalRejectedMessage>
+  <CEO_DebugSendArrivalLetter>Trigger Arrival Now</CEO_DebugSendArrivalLetter>
+  <CEO_DebugResetArrivalState>Reset Arrival State</CEO_DebugResetArrivalState>
+  <CEO_DebugArrivalUnavailable>The arrival state in this save is locked and cannot be triggered again directly.</CEO_DebugArrivalUnavailable>
+  <CEO_DebugArrivalAlreadySent>The arrival letter has already been sent. Please resolve the current letter first.</CEO_DebugArrivalAlreadySent>
+  <CEO_DebugArrivalReset>The arrival state has been reset and can be tested again.</CEO_DebugArrivalReset>
+  <CEO_ExterminationSlashInvalidTarget>Please choose a valid forward direction for Extermination Slash.</CEO_ExterminationSlashInvalidTarget>
+  <CEO_GiantCrushInvalidTarget>Please choose a valid dash target point.</CEO_GiantCrushInvalidTarget>
+  <CEO_GiantCrushOutOfRange>The target is beyond Giant Crush dash range.</CEO_GiantCrushOutOfRange>
+  <CEO_GiantCrushBlocked>The target position cannot be landed on. Please choose a walkable cell.</CEO_GiantCrushBlocked>
+  <CEO_GodTerminateInvalidTarget>Please choose a valid landing point for God Terminate.</CEO_GodTerminateInvalidTarget>
+  <CEO_GodTerminateOutOfRange>The target is beyond God Terminate cast range.</CEO_GodTerminateOutOfRange>
+  <CEO_GodTerminateBlocked>The target position cannot be landed on. Please choose a walkable cell.</CEO_GodTerminateBlocked>
+
+</LanguageData>

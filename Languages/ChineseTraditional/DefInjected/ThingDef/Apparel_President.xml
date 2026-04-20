@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <CEO_BlackBodysuit.label>黑色連體緊身衣</CEO_BlackBodysuit.label>
+  <CEO_BlackBodysuit.description>社長專屬的黑色連體緊身衣。它以極端防護與環境適應為目標，作為社長裝備體系中的內層作戰服存在。</CEO_BlackBodysuit.description>
+
+  <CEO_RedBlackMaidDress.label>紅黑女僕裝</CEO_RedBlackMaidDress.label>
+  <CEO_RedBlackMaidDress.description>社長專屬的紅黑女僕裝身體件。作為夾層裝甲服存在，兼顧社長造型與戰鬥環境下的穩定穿戴。</CEO_RedBlackMaidDress.description>
+
+  <CEO_RedBlackMaidHeadband.label>紅黑女僕頭飾</CEO_RedBlackMaidHeadband.label>
+  <CEO_RedBlackMaidHeadband.description>社長專屬的女僕頭飾。黑紅配色簡潔利落，與整套裝束保持統一風格。</CEO_RedBlackMaidHeadband.description>
+
+</LanguageData>
