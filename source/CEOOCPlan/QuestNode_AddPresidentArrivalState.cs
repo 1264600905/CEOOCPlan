@@ -13,10 +13,13 @@ namespace CEOOCPlan
 
         protected override void RunInt()
         {
+            Pawn presidentPawn = QuestGen.slate.Get<Pawn>("president");
+            PresidentGeneFactorCache.EnsurePresidentGene(presidentPawn);
+
             QuestPart_PresidentArrivalState part = new QuestPart_PresidentArrivalState
             {
                 acceptedSignal = QuestGen.quest.InitiateSignal,
-                presidentPawn = QuestGen.slate.Get<Pawn>("president"),
+                presidentPawn = presidentPawn,
                 signalListenMode = QuestPart.SignalListenMode.Always
             };
 

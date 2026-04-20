@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <StatDef>
+    <defName>CEO_BodyPartMaxHealthFactor</defName>
+    <label>部位最大血量倍率</label>
+    <description>作用于全身各身体部位最大血量的倍率。</description>
+    <category>PawnHealth</category>
+    <defaultBaseValue>1</defaultBaseValue>
+    <minValue>0.05</minValue>
+    <hideAtValue>1</hideAtValue>
+    <toStringStyle>PercentZero</toStringStyle>
+    <showIfUndefined>false</showIfUndefined>
+  </StatDef>
+
+</Defs>

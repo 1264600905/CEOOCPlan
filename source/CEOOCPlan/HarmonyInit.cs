@@ -1,5 +1,6 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
+using System.Collections.Generic;
 using UnityEngine;
 using Verse;
 
@@ -19,6 +20,11 @@ namespace CEOOCPlan
             harmony.Patch(AccessTools.Method(typeof(Verb_ShootBeam), "ApplyDamage", new[] { typeof(Thing), typeof(IntVec3), typeof(float) }), prefix: new HarmonyMethod(typeof(HarmonyInit), nameof(VerbShootBeamApplyDamagePrefix)));
             harmony.Patch(AccessTools.Method(typeof(PawnRenderer), nameof(PawnRenderer.RenderPawnAt), new[] { typeof(Vector3), typeof(Rot4?), typeof(bool) }), prefix: new HarmonyMethod(typeof(HarmonyInit), nameof(PawnRendererRenderPawnAtPrefix)));
             harmony.Patch(AccessTools.Method(typeof(PawnRenderer), nameof(PawnRenderer.RenderPawnAt), new[] { typeof(Vector3), typeof(Rot4?), typeof(bool) }), postfix: new HarmonyMethod(typeof(HarmonyInit), nameof(PawnRendererRenderPawnAtPostfix)));
+            harmony.Patch(AccessTools.Method(typeof(BodyPartDef), nameof(BodyPartDef.GetMaxHealth), new[] { typeof(Pawn) }), postfix: new HarmonyMethod(typeof(HarmonyInit), nameof(BodyPartDefGetMaxHealthPostfix)));
+            harmony.Patch(AccessTools.PropertyGetter(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.LethalDamageThreshold)), postfix: new HarmonyMethod(typeof(HarmonyInit), nameof(PawnHealthTrackerLethalDamageThresholdPostfix)));
+            harmony.Patch(AccessTools.PropertyGetter(typeof(Pawn), nameof(Pawn.BodySize)), postfix: new HarmonyMethod(typeof(HarmonyInit), nameof(PawnBodySizePostfix)));
+            harmony.Patch(AccessTools.Method(typeof(Pawn_GeneTracker), "Notify_GenesChanged", new[] { typeof(GeneDef) }), postfix: new HarmonyMethod(typeof(HarmonyInit), nameof(PawnGeneTrackerNotifyGenesChangedPostfix)));
+            harmony.Patch(AccessTools.Method(typeof(Thing), nameof(Thing.SpecialDisplayStats)), postfix: new HarmonyMethod(typeof(HarmonyInit), nameof(ThingSpecialDisplayStatsPostfix)));
         }
 
         public static void PawnPreApplyDamagePrefix(Pawn __instance, ref DamageInfo dinfo, out bool absorbed)
@@ -68,6 +74,73 @@ namespace CEOOCPlan
         {
             Pawn pawn = (Pawn)AccessTools.Field(typeof(PawnRenderer), "pawn").GetValue(__instance);
             ReflectShieldUtility.DrawShieldBubble(pawn);
+        }
+
+        public static void BodyPartDefGetMaxHealthPostfix(Pawn pawn, ref float __result)
+        {
+            if (__result <= 0f)
+            {
+                return;
+            }
+
+            float factor = PresidentGeneFactorCache.GetBodyPartMaxHealthFactor(pawn);
+            if (factor == 1f)
+            {
+                return;
+            }
+
+            __result = Mathf.Max(1f, Mathf.Floor(__result * factor));
+        }
+
+        public static void PawnHealthTrackerLethalDamageThresholdPostfix(Pawn_HealthTracker __instance, ref float __result)
+        {
+            if (__result <= 0f)
+            {
+                return;
+            }
+
+            Pawn pawn = (Pawn)AccessTools.Field(typeof(Pawn_HealthTracker), "pawn").GetValue(__instance);
+            float factor = PresidentGeneFactorCache.GetBodyPartMaxHealthFactor(pawn);
+            if (factor == 1f)
+            {
+                return;
+            }
+
+            __result *= factor;
+        }
+
+        public static void PawnBodySizePostfix(Pawn __instance, ref float __result)
+        {
+            if (__result <= 0f)
+            {
+                return;
+            }
+
+            float factor = PresidentGeneFactorCache.GetBodySizeFactor(__instance);
+            if (factor == 1f)
+            {
+                return;
+            }
+
+            __result *= factor;
+        }
+
+        public static void PawnGeneTrackerNotifyGenesChangedPostfix(Pawn_GeneTracker __instance)
+        {
+            Pawn pawn = (Pawn)AccessTools.Field(typeof(Pawn_GeneTracker), "pawn").GetValue(__instance);
+            PresidentGeneFactorCache.NotifyGenesChanged(pawn);
+        }
+
+        public static void ThingSpecialDisplayStatsPostfix(Thing __instance, ref IEnumerable<StatDrawEntry> __result)
+        {
+            if (!(__instance is Pawn pawn))
+            {
+                return;
+            }
+
+            List<StatDrawEntry> stats = __result == null ? new List<StatDrawEntry>() : new List<StatDrawEntry>(__result);
+            InfoCardGeneStatUtility.AddPresidentGeneStats(pawn, stats);
+            __result = stats;
         }
     }
 }
