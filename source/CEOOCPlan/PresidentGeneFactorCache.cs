@@ -7,6 +7,7 @@ namespace CEOOCPlan
     public static class PresidentGeneFactorCache
     {
         private const string PresidentGeneDefName = "CEO_PresidentGeneticPower";
+        private const string RemovedPresidentGeneDefName = "AptitudePoor_Artistic";
 
         private static readonly Dictionary<Pawn, FactorSet> CachedFactors = new Dictionary<Pawn, FactorSet>();
 
@@ -82,6 +83,8 @@ namespace CEOOCPlan
                 return;
             }
 
+            RemoveUnwantedPresidentGene(pawn);
+
             GeneDef geneDef = DefDatabase<GeneDef>.GetNamedSilentFail(PresidentGeneDefName);
             if (geneDef == null)
             {
@@ -96,6 +99,24 @@ namespace CEOOCPlan
             }
 
             Refresh(pawn);
+        }
+
+        private static void RemoveUnwantedPresidentGene(Pawn pawn)
+        {
+            GeneDef removedGeneDef = DefDatabase<GeneDef>.GetNamedSilentFail(RemovedPresidentGeneDefName);
+            if (removedGeneDef == null)
+            {
+                return;
+            }
+
+            Gene gene = pawn.genes.GetGene(removedGeneDef);
+            if (gene == null)
+            {
+                return;
+            }
+
+            pawn.genes.RemoveGene(gene);
+            LogUtil.Message("[PresidentGene] Removed AptitudePoor_Artistic from generated president pawn.");
         }
 
         public static void NotifyGenesChanged(Pawn pawn)

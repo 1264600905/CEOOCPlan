@@ -3,14 +3,14 @@
 
   <GeneDef MayRequire="Ludeon.RimWorld.Biotech">
     <defName>CEO_PresidentGeneticPower</defName>
-    <label>异界魔躯</label>
-    <description>这副身体并不遵循寻常生物的尺度。她的骨骼、肌肉与脏器都以近乎异质的方式被强化，能够承受远超外表所示的创伤，同时具备压倒性的实体规模。</description>
+    <label>狂血</label>
+    <description>虎符咒平衡了她的力量，包括疯狂之血。</description>
     <iconPath>CEO/Genes/OtherworldDemonBody</iconPath>
     <displayCategory>Miscellaneous</displayCategory>
     <biostatMet>2</biostatMet>
     <biostatCpx>2</biostatCpx>
-    <selectionWeight>0.0</selectionWeight>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>3.0</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
     <customEffectDescriptions>
       <li>部位最大血量 x200%</li>
       <li>体型 x200%</li>
