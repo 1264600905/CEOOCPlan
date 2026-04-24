@@ -1,6 +1,7 @@
 using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
+using System.Reflection;
 using UnityEngine;
 using Verse;
 
@@ -9,6 +10,8 @@ namespace CEOOCPlan
     [StaticConstructorOnStartup]
     public static class HarmonyInit
     {
+        private static readonly FieldInfo PawnRendererPawnField = AccessTools.Field(typeof(PawnRenderer), "pawn");
+
         static HarmonyInit()
         {
             Harmony harmony = new Harmony("trigger.ceoocplan");
@@ -66,13 +69,14 @@ namespace CEOOCPlan
 
         public static void PawnRendererRenderPawnAtPrefix(PawnRenderer __instance, Vector3 drawLoc)
         {
-            Pawn pawn = (Pawn)AccessTools.Field(typeof(PawnRenderer), "pawn").GetValue(__instance);
+            Pawn pawn = (Pawn)PawnRendererPawnField.GetValue(__instance);
             LeapBoostEffectUtility.DrawUnderPawn(pawn, drawLoc);
+            HarHeadOverrideUtility.TryLockPresidentHead(pawn);
         }
 
         public static void PawnRendererRenderPawnAtPostfix(PawnRenderer __instance)
         {
-            Pawn pawn = (Pawn)AccessTools.Field(typeof(PawnRenderer), "pawn").GetValue(__instance);
+            Pawn pawn = (Pawn)PawnRendererPawnField.GetValue(__instance);
             ReflectShieldUtility.DrawShieldBubble(pawn);
         }
 
