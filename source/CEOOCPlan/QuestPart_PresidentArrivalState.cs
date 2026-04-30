@@ -53,7 +53,7 @@ namespace CEOOCPlan
         {
             try
             {
-                Type managerType = GenTypes.GetTypeInAnyAssembly("AriandelLibrary.VoidPawnManager");
+                Type managerType = GenTypes.GetTypeInAnyAssembly("AriandelLibrary.AriandelLibrary_GameComponent_VoidPawnManager");
                 if (managerType == null)
                 {
                     LogUtil.Message("Ariandel registration skipped: VoidPawnManager type not found.");
