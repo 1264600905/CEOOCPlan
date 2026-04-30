@@ -82,8 +82,7 @@ namespace CEOOCPlan
             }
 
             int currentVariant = (int)(AlienCompHeadVariantField?.GetValue(alienComp) ?? -1);
-            string currentRendererPath = pawn.Drawer?.renderer?.HeadGraphic?.path ?? "null";
-            if (currentVariant == target.Value.SavedIndex && string.Equals(currentRendererPath, PresidentHeadPath, StringComparison.OrdinalIgnoreCase))
+            if (currentVariant == target.Value.SavedIndex)
             {
                 return;
             }

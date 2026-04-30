@@ -15,6 +15,7 @@ namespace CEOOCPlan
         static HarmonyInit()
         {
             Harmony harmony = new Harmony("trigger.ceoocplan");
+            harmony.Patch(AccessTools.Method(typeof(Pawn), nameof(Pawn.SpawnSetup)), postfix: new HarmonyMethod(typeof(HarmonyInit), nameof(PawnSpawnSetupPostfix)));
             harmony.Patch(AccessTools.Method(typeof(Pawn), nameof(Pawn.PreApplyDamage)), prefix: new HarmonyMethod(typeof(HarmonyInit), nameof(PawnPreApplyDamagePrefix)));
             harmony.Patch(AccessTools.Method(typeof(Pawn_ApparelTracker), nameof(Pawn_ApparelTracker.Notify_ApparelChanged)), postfix: new HarmonyMethod(typeof(HarmonyInit), nameof(PawnApparelTrackerNotifyApparelChangedPostfix)));
             harmony.Patch(AccessTools.Method(typeof(QualityUtility), nameof(QualityUtility.GenerateQualityCreatedByPawn), new[] { typeof(Pawn), typeof(SkillDef), typeof(bool) }), postfix: new HarmonyMethod(typeof(HarmonyInit), nameof(QualityUtilityGenerateQualityCreatedByPawnPostfix)));
@@ -27,6 +28,7 @@ namespace CEOOCPlan
             harmony.Patch(AccessTools.PropertyGetter(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.LethalDamageThreshold)), postfix: new HarmonyMethod(typeof(HarmonyInit), nameof(PawnHealthTrackerLethalDamageThresholdPostfix)));
             harmony.Patch(AccessTools.PropertyGetter(typeof(Pawn), nameof(Pawn.BodySize)), postfix: new HarmonyMethod(typeof(HarmonyInit), nameof(PawnBodySizePostfix)));
             harmony.Patch(AccessTools.Method(typeof(Pawn_GeneTracker), "Notify_GenesChanged", new[] { typeof(GeneDef) }), postfix: new HarmonyMethod(typeof(HarmonyInit), nameof(PawnGeneTrackerNotifyGenesChangedPostfix)));
+            harmony.Patch(AccessTools.Method(typeof(Pawn), nameof(Pawn.ExposeData)), postfix: new HarmonyMethod(typeof(HarmonyInit), nameof(PawnExposeDataPostfix)));
             harmony.Patch(AccessTools.Method(typeof(Thing), nameof(Thing.SpecialDisplayStats)), postfix: new HarmonyMethod(typeof(HarmonyInit), nameof(ThingSpecialDisplayStatsPostfix)));
         }
 
@@ -71,7 +73,11 @@ namespace CEOOCPlan
         {
             Pawn pawn = (Pawn)PawnRendererPawnField.GetValue(__instance);
             LeapBoostEffectUtility.DrawUnderPawn(pawn, drawLoc);
-            HarHeadOverrideUtility.TryLockPresidentHead(pawn);
+        }
+
+        public static void PawnSpawnSetupPostfix(Pawn __instance)
+        {
+            HarHeadOverrideUtility.TryLockPresidentHead(__instance);
         }
 
         public static void PawnRendererRenderPawnAtPostfix(PawnRenderer __instance)
@@ -133,6 +139,15 @@ namespace CEOOCPlan
         {
             Pawn pawn = (Pawn)AccessTools.Field(typeof(Pawn_GeneTracker), "pawn").GetValue(__instance);
             PresidentGeneFactorCache.NotifyGenesChanged(pawn);
+            HarHeadOverrideUtility.TryLockPresidentHead(pawn);
+        }
+
+        public static void PawnExposeDataPostfix(Pawn __instance)
+        {
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                HarHeadOverrideUtility.TryLockPresidentHead(__instance);
+            }
         }
 
         public static void ThingSpecialDisplayStatsPostfix(Thing __instance, ref IEnumerable<StatDrawEntry> __result)
