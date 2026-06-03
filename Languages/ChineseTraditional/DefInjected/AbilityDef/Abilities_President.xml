@@ -16,4 +16,19 @@
   <CEO_GodTerminate.label>上帝終結</CEO_GodTerminate.label>
   <CEO_GodTerminate.description>高速躍向指定位置，落地後立刻引爆終結特效，對範圍內敵人造成重擊並炸飛。</CEO_GodTerminate.description>
 
+  <CEO_ExtendedGiantCrush.label>巨人壓殺·拓</CEO_ExtendedGiantCrush.label>
+  <CEO_ExtendedGiantCrush.description>抓取敵人後強行攜帶衝刺。若途中撞到障礙會立刻停下並引發爆炸；若一路無阻，則在最遠點爆炸後再攜帶目標返回原位並再次爆炸。</CEO_ExtendedGiantCrush.description>
+
+  <CEO_AsuraFlash.label>阿修羅空閃</CEO_AsuraFlash.label>
+  <CEO_AsuraFlash.description>以殘影劃開路徑，瞬間移動到 30 格內的目標位置。</CEO_AsuraFlash.description>
+
+  <CEO_CaesarWave.label>凱撒波</CEO_CaesarWave.label>
+  <CEO_CaesarWave.description>向 60 格內的指定位置發射一枚仿 Diabolus 主炮的高能毀滅彈。</CEO_CaesarWave.description>
+
+  <CEO_AstonishingDeathEnd.label>驚異的死亡終結</CEO_AstonishingDeathEnd.label>
+  <CEO_AstonishingDeathEnd.description>抓取並壓制一個敵人，自身進入無敵狀態，隨後以連續殘影斬與衝擊波反覆處刑，最後以滅族切割收尾。</CEO_AstonishingDeathEnd.description>
+
+  <CEO_PurpleAid.label>援助（紫）</CEO_PurpleAid.label>
+  <CEO_PurpleAid.description>在目標位置放置一個僅對敵對單位觸發的紫色爆炸地雷。</CEO_PurpleAid.description>
+
 </LanguageData>

@@ -196,6 +196,99 @@
   </ThingDef>
 
   <ThingDef ParentName="MoteBase">
+    <defName>CEO_Mote_ExterminationSlashEXArcSmall</defName>
+    <label>mote</label>
+    <category>Mote</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <thingClass>CEOOCPlan.Mote_CEOAnimated</thingClass>
+    <isSaveable>false</isSaveable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Mote</shaderType>
+      <texPath>Things/Mote/FeedbackGoto</texPath>
+      <drawSize>2.4</drawSize>
+    </graphicData>
+    <mote>
+      <solidTime>0.16</solidTime>
+      <fadeInTime>0.01</fadeInTime>
+      <fadeOutTime>0.06</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="CEOOCPlan.CEOAnimatedMoteExtension">
+        <fps>1</fps>
+        <drawSize>2.8</drawSize>
+        <framePaths>
+          <li>CEO/Effects/ExterminationSlashEX/ArcSmall</li>
+        </framePaths>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MoteBase">
+    <defName>CEO_Mote_ExterminationSlashEXLines</defName>
+    <label>mote</label>
+    <category>Mote</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <thingClass>CEOOCPlan.Mote_CEOAnimated</thingClass>
+    <isSaveable>false</isSaveable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Mote</shaderType>
+      <texPath>Things/Mote/FeedbackGoto</texPath>
+      <drawSize>2.1</drawSize>
+    </graphicData>
+    <mote>
+      <solidTime>0.10</solidTime>
+      <fadeInTime>0.01</fadeInTime>
+      <fadeOutTime>0.05</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="CEOOCPlan.CEOAnimatedMoteExtension">
+        <fps>1</fps>
+        <drawSize>2.2</drawSize>
+        <framePaths>
+          <li>CEO/Effects/ExterminationSlashEX/Lines</li>
+        </framePaths>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MoteBase">
+    <defName>CEO_Mote_ExterminationSlashEXArcLarge</defName>
+    <label>mote</label>
+    <category>Mote</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <thingClass>CEOOCPlan.Mote_CEOAnimated</thingClass>
+    <isSaveable>false</isSaveable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Mote</shaderType>
+      <texPath>Things/Mote/FeedbackGoto</texPath>
+      <drawSize>2.8</drawSize>
+    </graphicData>
+    <mote>
+      <solidTime>0.18</solidTime>
+      <fadeInTime>0.01</fadeInTime>
+      <fadeOutTime>0.07</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="CEOOCPlan.CEOAnimatedMoteExtension">
+        <fps>1</fps>
+        <drawSize>3.5</drawSize>
+        <framePaths>
+          <li>CEO/Effects/ExterminationSlashEX/ArcLarge</li>
+        </framePaths>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MoteBase">
     <defName>CEO_Mote_ExterminationSlash</defName>
     <label>mote</label>
     <category>Mote</category>
@@ -414,6 +507,62 @@
         </framePaths>
       </li>
     </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MoteBase">
+    <defName>CEO_Mote_AsuraAfterimage</defName>
+    <label>mote</label>
+    <category>Mote</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <thingClass>CEOOCPlan.Mote_AsuraAfterimage</thingClass>
+    <isSaveable>false</isSaveable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Mote</shaderType>
+      <texPath>Things/Mote/FeedbackGoto</texPath>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <mote>
+      <solidTime>0.15</solidTime>
+      <fadeInTime>0</fadeInTime>
+      <fadeOutTime>0.80</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="CEOOCPlan.CEOAsuraAfterimageExtension">
+        <presidentHairFrontNorth>(0,0,-0.258)</presidentHairFrontNorth>
+        <presidentHairFrontEast>(-0.083,0,-0.31)</presidentHairFrontEast>
+        <presidentHairFrontSouth>(0.042,0,-0.258)</presidentHairFrontSouth>
+        <presidentHairFrontWest>(0.083,0,-0.31)</presidentHairFrontWest>
+        <presidentHairBackNorth>(0,0,-0.3)</presidentHairBackNorth>
+        <presidentHairBackEast>(0,0,-0.3)</presidentHairBackEast>
+        <presidentHairBackSouth>(0,0,-0.3)</presidentHairBackSouth>
+        <presidentHairBackWest>(0,0,-0.3)</presidentHairBackWest>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MoteBase">
+    <defName>CEO_Mote_PurpleAidPortal</defName>
+    <label>mote</label>
+    <category>Mote</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <thingClass>CEOOCPlan.Mote_PurpleAidPortal</thingClass>
+    <isSaveable>false</isSaveable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Mote</shaderType>
+      <texPath>Things/Mote/FeedbackGoto</texPath>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <mote>
+      <solidTime>0.78</solidTime>
+      <fadeInTime>0</fadeInTime>
+      <fadeOutTime>0</fadeOutTime>
+    </mote>
   </ThingDef>
 
 </Defs>

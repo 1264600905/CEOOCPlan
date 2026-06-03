@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- Settings -->
+  <CEO_EnableExtendedSkills>开启拓展技能</CEO_EnableExtendedSkills>
+  <CEO_EnableExtendedSkillsDesc>开启后为社长追加拓展技能、1000 能量槽、能量回复与对应 Gizmo。关闭后完整移除整套拓展系统。</CEO_EnableExtendedSkillsDesc>
   <ShowDebugLog>启用调试日志</ShowDebugLog>
   <ShowDebugLogDesc>关闭时仅保留错误日志；开启后输出详细运行日志。</ShowDebugLogDesc>
 </LanguageData>

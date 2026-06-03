@@ -18,17 +18,23 @@ namespace CEOOCPlan
 
         private static readonly FieldInfo AlienResolveDataAlienPropsField = AlienRenderTreePatchesType == null ? null : AccessTools.Field(AccessTools.Inner(AlienRenderTreePatchesType, "PawnRenderResolveData"), "alienProps");
 
-        private static readonly FieldInfo AlienThingDefAlienRaceField = AccessTools.Field("AlienRace.ThingDef_AlienRace:alienRace");
+        private static readonly Type AlienThingDefAlienRaceType = AccessTools.TypeByName("AlienRace.ThingDef_AlienRace");
 
-        private static readonly FieldInfo AlienSettingsGraphicPathsField = AccessTools.Field("AlienRace.ThingDef_AlienRace+AlienSettings:graphicPaths");
+        private static readonly FieldInfo AlienThingDefAlienRaceField = AlienThingDefAlienRaceType == null ? null : AccessTools.Field(AlienThingDefAlienRaceType, "alienRace");
 
-        private static readonly FieldInfo GraphicPathsHeadField = AccessTools.Field("AlienRace.GraphicPaths:head");
+        private static readonly Type AlienSettingsType = AccessTools.TypeByName("AlienRace.ThingDef_AlienRace+AlienSettings");
+
+        private static readonly FieldInfo AlienSettingsGraphicPathsField = AlienSettingsType == null ? null : AccessTools.Field(AlienSettingsType, "graphicPaths");
+
+        private static readonly Type GraphicPathsType = AccessTools.TypeByName("AlienRace.GraphicPaths");
+
+        private static readonly FieldInfo GraphicPathsHeadField = GraphicPathsType == null ? null : AccessTools.Field(GraphicPathsType, "head");
 
         private static readonly MethodInfo ExtendedGraphicTopGetPathMethod = AccessTools.Method("AlienRace.AlienPartGenerator+ExtendedGraphicTop:GetPath", new[] { typeof(Pawn), typeof(int).MakeByRefType(), typeof(int?), typeof(string) });
 
-        private static readonly FieldInfo AlienCompHeadVariantField = AccessTools.Field("AlienRace.AlienPartGenerator+AlienComp:headVariant");
+        private static readonly FieldInfo AlienCompHeadVariantField = AlienCompType == null ? null : AccessTools.Field(AlienCompType, "headVariant");
 
-        private static readonly FieldInfo AlienCompHeadMaskVariantField = AccessTools.Field("AlienRace.AlienPartGenerator+AlienComp:headMaskVariant");
+        private static readonly FieldInfo AlienCompHeadMaskVariantField = AlienCompType == null ? null : AccessTools.Field(AlienCompType, "headMaskVariant");
 
         private static readonly MethodInfo AlienCompRegenerateAddonsForcedMethod = AccessTools.Method("AlienRace.AlienPartGenerator+AlienComp:RegenerateAddonsForced", new[] { typeof(Pawn) });
 

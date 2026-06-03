@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- Settings -->
+  <CEO_EnableExtendedSkills>Enable Extended Skills</CEO_EnableExtendedSkills>
+  <CEO_EnableExtendedSkillsDesc>When enabled, the President gains extended skills, a 1000-point energy bar, energy regeneration, and a dedicated gizmo UI. Disabling it removes the whole extended system.</CEO_EnableExtendedSkillsDesc>
   <ShowDebugLog>Enable Debug Log</ShowDebugLog>
   <ShowDebugLogDesc>When disabled, only error logs are kept. When enabled, detailed runtime logs are printed.</ShowDebugLogDesc>
 </LanguageData>

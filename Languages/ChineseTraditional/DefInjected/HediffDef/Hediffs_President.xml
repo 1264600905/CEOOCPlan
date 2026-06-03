@@ -10,4 +10,10 @@
   <CEO_PresidentPowerArmorDamageLimit.label>限傷裝甲</CEO_PresidentPowerArmorDamageLimit.label>
   <CEO_PresidentPowerArmorDamageLimit.description>穿著社長指揮官裝甲時生效，將單次最終受到的傷害限制為最多 30 點。</CEO_PresidentPowerArmorDamageLimit.description>
 
+  <CEO_PresidentEnergy.label>社長能量</CEO_PresidentEnergy.label>
+  <CEO_PresidentEnergy.description>社長專屬的黑白能量儲備。只有在開啟拓展技能時才會存在，並會持續緩慢回復。</CEO_PresidentEnergy.description>
+
+  <CEO_AstonishingDeathEndInvulnerable.label>驚異終結無敵</CEO_AstonishingDeathEndInvulnerable.label>
+  <CEO_AstonishingDeathEndInvulnerable.description>驚異的死亡終結連段進行期間的臨時無敵狀態。</CEO_AstonishingDeathEndInvulnerable.description>
+
 </LanguageData>

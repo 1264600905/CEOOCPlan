@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>CEO_Bullet_CaesarWave</defName>
+    <label>caesar wave shot</label>
+    <thingClass>CEOOCPlan.Projectile_CaesarWave</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/HellsphereCannon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(1.5, 3)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Vaporize</damageDef>
+      <damageAmountBase>120</damageAmountBase>
+      <armorPenetrationBase>1.0</armorPenetrationBase>
+      <speed>75</speed>
+      <explosionRadius>4.9</explosionRadius>
+      <screenShakeFactor>1.5</screenShakeFactor>
+      <explosionChanceToStartFire>0.35</explosionChanceToStartFire>
+      <filth>Filth_BlastMark</filth>
+      <filthCount>1</filthCount>
+      <explosionSpawnsSingleFilth>true</explosionSpawnsSingleFilth>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="TrapIEDBase">
+    <defName>CEO_PurpleAidMine</defName>
+    <label>purple aid mine</label>
+    <description>A temporary mine deployed by the President. It only reacts to hostile units and explodes with a purple shock blast.</description>
+    <thingClass>CEOOCPlan.Building_PurpleAidMine</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Security/IEDHighExplosive</texPath>
+    </graphicData>
+    <costList />
+    <uiOrder>60</uiOrder>
+    <statBases>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>20</MaxHitPoints>
+      <WorkToBuild>1</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+      <TrapSpringChance>1.0</TrapSpringChance>
+    </statBases>
+    <designationCategory />
+    <researchPrerequisites />
+    <placeWorkers />
+    <building>
+      <isTrap>true</isTrap>
+      <expandHomeArea>false</expandHomeArea>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>3.0</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <damageAmountBase>66</damageAmountBase>
+        <startWickHitPointsPercent>1.0</startWickHitPointsPercent>
+        <wickTicks>1</wickTicks>
+        <explosionEffect>GiantExplosion</explosionEffect>
+        <explosionSound>Explosion_Bomb</explosionSound>
+        <preExplosionSpawnSingleThingDef>Filth_BlastMark</preExplosionSpawnSingleThingDef>
+      </li>
+    </comps>
+    <specialDisplayRadius>3.0</specialDisplayRadius>
+  </ThingDef>
+
+</Defs>

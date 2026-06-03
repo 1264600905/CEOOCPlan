@@ -238,4 +238,244 @@
     </stages>
   </HediffDef>
 
+  <AbilityDef>
+    <defName>CEO_ExterminationSlashEX</defName>
+    <label>灭族切割EX</label>
+    <description>三段式灭族切割。先轻跃回旋斩出较大的红色半圆弧，15 tick 后在滞空中继续回旋并撕开前方红色竖线，再过 25 tick 高速回旋斩出更大的半圆弧，连续造成三次高穿甲切割伤害，并在每一击将目标逐步击飞，最终追加击退。</description>
+    <iconPath>CEO/Abilities/ExterminationSlash</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <cooldownPerCharge>true</cooldownPerCharge>
+    <charges>3</charges>
+    <hostile>true</hostile>
+    <ai_IsOffensive>true</ai_IsOffensive>
+    <aiCanUse>false</aiCanUse>
+    <jobDef>CEO_CastExterminationSlash</jobDef>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>30</range>
+      <warmupTime>0.18</warmupTime>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CEOOCPlan.CompProperties_AbilityExterminationSlashEX">
+        <damageDef>Cut</damageDef>
+        <stageOneDamageMultiplier>2.0</stageOneDamageMultiplier>
+        <stageTwoDamageMultiplier>2.0</stageTwoDamageMultiplier>
+        <stageThreeDamageMultiplier>2.8</stageThreeDamageMultiplier>
+        <armorPenetration>1.15</armorPenetration>
+        <stageOneWidth>3</stageOneWidth>
+        <stageOneDepth>2</stageOneDepth>
+        <stageTwoWidth>3</stageTwoWidth>
+        <stageTwoDepth>4</stageTwoDepth>
+        <stageTwoForwardOffset>1</stageTwoForwardOffset>
+        <stageThreeWidth>5</stageThreeWidth>
+        <stageThreeDepth>3</stageThreeDepth>
+        <stageOneTickOffset>15</stageOneTickOffset>
+        <stageTwoTickOffset>30</stageTwoTickOffset>
+        <stageThreeTickOffset>55</stageThreeTickOffset>
+        <releaseTickOffset>79</releaseTickOffset>
+      </li>
+      <li Class="CEOOCPlan.CompProperties_AbilityEffect">
+        <compClass>CEOOCPlan.CompAbilityEffect_PresidentEnergyCost</compClass>
+      </li>
+      <li Class="CEOOCPlan.CompProperties_AbilityEnergyCost">
+        <energyCost>240</energyCost>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>CEO_ExtendedGiantCrush</defName>
+    <label>巨人压杀EX</label>
+    <description>巨人压杀的 EX 版。起手同样会先播放基础版蓄势帧动画，随后抓取敌人强行携带冲刺；若途中撞到障碍会立刻停下并引发爆炸，若一路无阻，则在最远点爆炸后再携带目标返回原位并再次爆炸。</description>
+    <iconPath />
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <cooldownPerCharge>true</cooldownPerCharge>
+    <charges>3</charges>
+    <hostile>true</hostile>
+    <ai_IsOffensive>true</ai_IsOffensive>
+    <aiCanUse>false</aiCanUse>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <verbProperties>
+      <verbClass>CEOOCPlan.Verb_CastAbilityExtendedGiantCrush</verbClass>
+      <range>30</range>
+      <warmupTime>0.2</warmupTime>
+      <soundCast>Psycast_Skip_Entry</soundCast>
+      <soundLanding>Explosion_Bomb</soundLanding>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CEOOCPlan.CompProperties_AbilityExtendedGiantCrush">
+        <stunTicks>90</stunTicks>
+        <approachRange>30</approachRange>
+        <carryRange>30</carryRange>
+        <approachDamageMultiplier>3.0</approachDamageMultiplier>
+        <explosionRadius>2.9</explosionRadius>
+        <carryDamageMultiplier>4.5</carryDamageMultiplier>
+        <armorPenetration>0.8</armorPenetration>
+        <damageDef>Bomb</damageDef>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>CEO_AsuraFlash</defName>
+    <label>阿修罗空闪</label>
+    <description>以残影划开路径，高速闪进到 30 格内的目标位置。</description>
+    <iconPath />
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <cooldownPerCharge>true</cooldownPerCharge>
+    <charges>3</charges>
+    <hostile>false</hostile>
+    <aiCanUse>false</aiCanUse>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>30</range>
+      <warmupTime>0.1</warmupTime>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>true</canTargetPawns>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CEOOCPlan.CompProperties_AbilityAsuraFlash">
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>CEO_CaesarWave</defName>
+    <label>凯撒波</label>
+    <description>向 60 格内的指定位置发射一枚仿 Diabolus 主炮的高能毁灭弹。</description>
+    <iconPath />
+    <cooldownTicksRange>60</cooldownTicksRange>
+    <hostile>true</hostile>
+    <ai_IsOffensive>true</ai_IsOffensive>
+    <aiCanUse>false</aiCanUse>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>60</range>
+      <warmupTime>0.5</warmupTime>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>true</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CEOOCPlan.CompProperties_AbilityCaesarWave">
+      </li>
+      <li Class="CEOOCPlan.CompProperties_AbilityEffect">
+        <compClass>CEOOCPlan.CompAbilityEffect_PresidentEnergyCost</compClass>
+      </li>
+      <li Class="CEOOCPlan.CompProperties_AbilityEnergyCost">
+        <energyCost>300</energyCost>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>CEO_AstonishingDeathEnd</defName>
+    <label>惊异的死亡终结</label>
+    <description>抓取并压制一个敌人，自身进入无敌状态，随后以连续残影斩与冲击波反复处刑，最后以灭族切割收尾。</description>
+    <iconPath />
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <hostile>true</hostile>
+    <ai_IsOffensive>true</ai_IsOffensive>
+    <aiCanUse>false</aiCanUse>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>30</range>
+      <warmupTime>0.35</warmupTime>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CEOOCPlan.CompProperties_AbilityAstonishingDeathEnd">
+        <hitCount>12</hitCount>
+        <hitIntervalTicks>8</hitIntervalTicks>
+        <hitRadius>1.6</hitRadius>
+        <explosionRadius>1.9</explosionRadius>
+        <shockwaveRadius>0.5</shockwaveRadius>
+        <damageMultiplier>3.8</damageMultiplier>
+        <armorPenetration>1.0</armorPenetration>
+        <stunTicks>600</stunTicks>
+        <invulnerableExtraTicks>15</invulnerableExtraTicks>
+        <damageDef>Cut</damageDef>
+      </li>
+      <li Class="CEOOCPlan.CompProperties_AbilityEffect">
+        <compClass>CEOOCPlan.CompAbilityEffect_PresidentEnergyCost</compClass>
+      </li>
+      <li Class="CEOOCPlan.CompProperties_AbilityEnergyCost">
+        <energyCost>900</energyCost>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>CEO_PurpleAid</defName>
+    <label>援助（紫）</label>
+    <description>在目标位置放置一个仅对敌对单位触发的紫色爆炸地雷。</description>
+    <iconPath />
+    <cooldownTicksRange>120</cooldownTicksRange>
+    <hostile>false</hostile>
+    <aiCanUse>false</aiCanUse>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>30</range>
+      <warmupTime>0.15</warmupTime>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CEOOCPlan.CompProperties_AbilityPurpleAid">
+      </li>
+      <li Class="CEOOCPlan.CompProperties_AbilityEffect">
+        <compClass>CEOOCPlan.CompAbilityEffect_PresidentEnergyCost</compClass>
+      </li>
+      <li Class="CEOOCPlan.CompProperties_AbilityEnergyCost">
+        <energyCost>120</energyCost>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>CEO_PresidentEnergy</defName>
+    <label>社长能量</label>
+    <description>社长专属的黑白能量储备。开启拓展技能后才会存在，并持续缓慢回复。</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="CEOOCPlan.HediffCompProperties_PresidentEnergy">
+        <maxEnergy>1000</maxEnergy>
+        <regenIntervalTicks>6</regenIntervalTicks>
+        <regenAmount>1</regenAmount>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>CEO_AstonishingDeathEndInvulnerable</defName>
+    <label>惊异终结无敌</label>
+    <description>技能连段期间的临时无敌状态。</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="CEOOCPlan.HediffCompProperties_DamageNullifier" />
+    </comps>
+  </HediffDef>
+
 </Defs>

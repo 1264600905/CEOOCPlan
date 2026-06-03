@@ -16,4 +16,19 @@
   <CEO_GodTerminate.label>God Terminate</CEO_GodTerminate.label>
   <CEO_GodTerminate.description>Leaps at high speed to the chosen location, then detonates an execution effect on landing that heavily strikes and blasts enemies in the area.</CEO_GodTerminate.description>
 
+  <CEO_ExtendedGiantCrush.label>Giant Crush EX</CEO_ExtendedGiantCrush.label>
+  <CEO_ExtendedGiantCrush.description>Grabs a target and forces a carrying rush. If it collides with an obstacle, it detonates immediately; otherwise it explodes at max range, returns to the origin with the victim, and explodes again.</CEO_ExtendedGiantCrush.description>
+
+  <CEO_AsuraFlash.label>Asura Flash</CEO_AsuraFlash.label>
+  <CEO_AsuraFlash.description>Tears through the path with afterimages and instantly moves to a target position within 30 cells.</CEO_AsuraFlash.description>
+
+  <CEO_CaesarWave.label>Caesar Wave</CEO_CaesarWave.label>
+  <CEO_CaesarWave.description>Fires a locally recreated Diabolus-style hellsphere blast at a chosen point within 60 cells.</CEO_CaesarWave.description>
+
+  <CEO_AstonishingDeathEnd.label>Astonishing Death End</CEO_AstonishingDeathEnd.label>
+  <CEO_AstonishingDeathEnd.description>Seizes and stuns a target, becomes invulnerable, then performs repeated afterimage strikes and shockwaves before ending with Extermination Slash.</CEO_AstonishingDeathEnd.description>
+
+  <CEO_PurpleAid.label>Aid (Purple)</CEO_PurpleAid.label>
+  <CEO_PurpleAid.description>Deploys a purple explosive mine at the chosen position that only triggers on hostile units.</CEO_PurpleAid.description>
+
 </LanguageData>

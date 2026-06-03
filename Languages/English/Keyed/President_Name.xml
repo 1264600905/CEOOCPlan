@@ -31,5 +31,16 @@
   <CEO_GodTerminateInvalidTarget>Please choose a valid landing point for God Terminate.</CEO_GodTerminateInvalidTarget>
   <CEO_GodTerminateOutOfRange>The target is beyond God Terminate cast range.</CEO_GodTerminateOutOfRange>
   <CEO_GodTerminateBlocked>The target position cannot be landed on. Please choose a walkable cell.</CEO_GodTerminateBlocked>
+  <CEO_AsuraFlashInvalidTarget>Please choose a valid landing point for Asura Flash.</CEO_AsuraFlashInvalidTarget>
+  <CEO_AsuraFlashOutOfRange>The target is beyond Asura Flash cast range.</CEO_AsuraFlashOutOfRange>
+  <CEO_CaesarWaveInvalidTarget>Please choose a valid target point for Caesar Wave.</CEO_CaesarWaveInvalidTarget>
+  <CEO_CaesarWaveOutOfRange>The target is beyond Caesar Wave cast range.</CEO_CaesarWaveOutOfRange>
+  <CEO_AstonishingDeathEndInvalidTarget>Please choose a valid hostile target for Astonishing Death End.</CEO_AstonishingDeathEndInvalidTarget>
+  <CEO_PresidentEnergyLabel>President Energy</CEO_PresidentEnergyLabel>
+  <CEO_PresidentEnergyBarLabel>Extra Skill Gauge</CEO_PresidentEnergyBarLabel>
+  <CEO_PresidentEnergyRegen>Regenerates 1 every 6 ticks</CEO_PresidentEnergyRegen>
+  <CEO_PresidentEnergyTip>Current energy: {0} / {1}\nRegeneration: 1 every 6 ticks</CEO_PresidentEnergyTip>
+  <CEO_NotEnoughEnergy>Not enough energy: current {0}, need {1}</CEO_NotEnoughEnergy>
+  <CEO_AbilityEnergyCost>Energy cost: {0}</CEO_AbilityEnergyCost>
 
 </LanguageData>

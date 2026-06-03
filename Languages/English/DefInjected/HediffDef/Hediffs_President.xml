@@ -10,4 +10,10 @@
   <CEO_PresidentPowerArmorDamageLimit.label>Damage Limit Armor</CEO_PresidentPowerArmorDamageLimit.label>
   <CEO_PresidentPowerArmorDamageLimit.description>Active while wearing the President's commander armor. Limits the final damage of a single hit to at most 30.</CEO_PresidentPowerArmorDamageLimit.description>
 
+  <CEO_PresidentEnergy.label>President Energy</CEO_PresidentEnergy.label>
+  <CEO_PresidentEnergy.description>The President's personal black-and-white energy reserve. It only exists while extended skills are enabled and regenerates over time.</CEO_PresidentEnergy.description>
+
+  <CEO_AstonishingDeathEndInvulnerable.label>Astonishing End Invulnerability</CEO_AstonishingDeathEndInvulnerable.label>
+  <CEO_AstonishingDeathEndInvulnerable.description>Temporary invulnerability granted while Astonishing Death End is executing.</CEO_AstonishingDeathEndInvulnerable.description>
+
 </LanguageData>

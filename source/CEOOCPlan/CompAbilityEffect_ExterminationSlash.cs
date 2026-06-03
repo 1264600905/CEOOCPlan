@@ -235,35 +235,40 @@ namespace CEOOCPlan
             Caster.jobs.TryTakeOrderedJob(lockJob, JobTag.Misc, requestQueueing: true);
         }
 
-        private List<Thing> CollectDamageTargets(List<IntVec3> cells)
+        internal static List<Thing> CollectDamageTargets(Pawn caster, IEnumerable<IntVec3> cells)
         {
             List<Thing> targets = new List<Thing>();
             HashSet<Thing> uniqueTargets = new HashSet<Thing>();
-            Map map = Caster.MapHeld;
+            Map map = caster?.MapHeld;
             if (map == null)
             {
                 LogUtil.Message("[ExterminationSlash.Damage] collect abort map=null");
                 return targets;
             }
 
-            for (int i = 0; i < cells.Count; i++)
+            foreach (IntVec3 cell in cells)
             {
-                List<Thing> things = cells[i].GetThingList(map);
+                List<Thing> things = cell.GetThingList(map);
                 for (int j = 0; j < things.Count; j++)
                 {
                     Thing thing = things[j];
-                    if (!CanDamage(Caster, thing) || !uniqueTargets.Add(thing))
+                    if (!CanDamage(caster, thing) || !uniqueTargets.Add(thing))
                     {
                         continue;
                     }
 
                     targets.Add(thing);
-                    LogUtil.Message($"[ExterminationSlash.Damage] collect target={thing.LabelCap} pos={thing.PositionHeld} cell={cells[i]}");
+                    LogUtil.Message($"[ExterminationSlash.Damage] collect target={thing.LabelCap} pos={thing.PositionHeld} cell={cell}");
                 }
             }
 
-            LogUtil.Message($"[ExterminationSlash.Damage] collect done caster={Caster.LabelShortCap} targets={targets.Count}");
+            LogUtil.Message($"[ExterminationSlash.Damage] collect done caster={caster?.LabelShortCap ?? "null"} targets={targets.Count}");
             return targets;
+        }
+
+        private List<Thing> CollectDamageTargets(List<IntVec3> cells)
+        {
+            return CollectDamageTargets(Caster, cells);
         }
     }
 }

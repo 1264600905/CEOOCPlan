@@ -31,5 +31,16 @@
   <CEO_GodTerminateInvalidTarget>请选择上帝终结的有效落点。</CEO_GodTerminateInvalidTarget>
   <CEO_GodTerminateOutOfRange>目标超出上帝终结的施法距离。</CEO_GodTerminateOutOfRange>
   <CEO_GodTerminateBlocked>目标位置无法落脚，请选择可通行位置。</CEO_GodTerminateBlocked>
+  <CEO_AsuraFlashInvalidTarget>请选择阿修罗空闪的有效落点。</CEO_AsuraFlashInvalidTarget>
+  <CEO_AsuraFlashOutOfRange>目标超出阿修罗空闪的施法距离。</CEO_AsuraFlashOutOfRange>
+  <CEO_CaesarWaveInvalidTarget>请选择凯撒波的有效目标点。</CEO_CaesarWaveInvalidTarget>
+  <CEO_CaesarWaveOutOfRange>目标超出凯撒波的施法距离。</CEO_CaesarWaveOutOfRange>
+  <CEO_AstonishingDeathEndInvalidTarget>请选择惊异的死亡终结的有效敌人目标。</CEO_AstonishingDeathEndInvalidTarget>
+  <CEO_PresidentEnergyLabel>社长能量</CEO_PresidentEnergyLabel>
+  <CEO_PresidentEnergyBarLabel>额外技能气力</CEO_PresidentEnergyBarLabel>
+  <CEO_PresidentEnergyRegen>每 6 tick 回复 1 点</CEO_PresidentEnergyRegen>
+  <CEO_PresidentEnergyTip>当前能量：{0} / {1}\n回复速度：每 6 tick 回复 1 点</CEO_PresidentEnergyTip>
+  <CEO_NotEnoughEnergy>能量不足：当前 {0}，需要 {1}</CEO_NotEnoughEnergy>
+  <CEO_AbilityEnergyCost>能量消耗：{0}</CEO_AbilityEnergyCost>
 
 </LanguageData>

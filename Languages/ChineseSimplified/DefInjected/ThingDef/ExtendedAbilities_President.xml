@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <CEO_Bullet_CaesarWave.label>凯撒波弹体</CEO_Bullet_CaesarWave.label>
+  <CEO_PurpleAidMine.label>援助（紫）地雷</CEO_PurpleAidMine.label>
+  <CEO_PurpleAidMine.description>由社长部署的临时地雷。它只会对敌对单位触发，并在引爆时释放紫色冲击爆炸。</CEO_PurpleAidMine.description>
+
+</LanguageData>
