@@ -25,10 +25,12 @@ namespace CEOOCPlan
             List<IntVec3> cells = AffectedCells(target);
             if (cells.Count > 0)
             {
-                Vector3 effectCenter = (target.IsValid && target.Cell.IsValid ? target.Cell : cells[cells.Count / 2]).ToVector3Shifted();
-                Rot4 facing = ResolveFacing((target.IsValid && target.Cell.IsValid ? target.Cell : cells[cells.Count / 2]) - Caster.Position, Caster.Rotation);
-                float rotation = Caster.DrawPos.AngleToFlat(effectCenter) + 270f;
-                CEOEffectUtility.SpawnStaticMote("CEO_Mote_ExterminationSlash", map, effectCenter, 0.7f, rotation);
+                Mote_CEOAnimated slashMote = CEOEffectUtility.SpawnAttachedMote("CEO_Mote_ExterminationSlash", Caster, Vector3.zero, 0.7f, rotateWithTarget: false);
+                if (slashMote != null)
+                {
+                    slashMote.flipHorizontal = Caster.Rotation == Rot4.West;
+                }
+
                 CEOAbilitySequenceGameComponent controller = Current.Game?.GetComponent<CEOAbilitySequenceGameComponent>();
                 if (controller != null)
                 {

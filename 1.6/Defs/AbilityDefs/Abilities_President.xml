@@ -242,7 +242,7 @@
     <defName>CEO_ExterminationSlashEX</defName>
     <label>灭族切割EX</label>
     <description>三段式灭族切割。先轻跃回旋斩出较大的红色半圆弧，15 tick 后在滞空中继续回旋并撕开前方红色竖线，再过 25 tick 高速回旋斩出更大的半圆弧，连续造成三次高穿甲切割伤害，并在每一击将目标逐步击飞，最终追加击退。</description>
-    <iconPath>CEO/Abilities/ExterminationSlash</iconPath>
+    <iconPath>CEO/Abilities/ExterminationSlashEX</iconPath>
     <cooldownTicksRange>900</cooldownTicksRange>
     <cooldownPerCharge>true</cooldownPerCharge>
     <charges>3</charges>
@@ -291,7 +291,7 @@
     <defName>CEO_ExtendedGiantCrush</defName>
     <label>巨人压杀EX</label>
     <description>巨人压杀的 EX 版。起手同样会先播放基础版蓄势帧动画，随后抓取敌人强行携带冲刺；若途中撞到障碍会立刻停下并引发爆炸，若一路无阻，则在最远点爆炸后再携带目标返回原位并再次爆炸。</description>
-    <iconPath />
+    <iconPath>CEO/Abilities/ExtendedGiantCrush</iconPath>
     <cooldownTicksRange>900</cooldownTicksRange>
     <cooldownPerCharge>true</cooldownPerCharge>
     <charges>3</charges>
@@ -327,7 +327,7 @@
     <defName>CEO_AsuraFlash</defName>
     <label>阿修罗空闪</label>
     <description>以残影划开路径，高速闪进到 30 格内的目标位置。</description>
-    <iconPath />
+    <iconPath>CEO/Abilities/AsuraFlash</iconPath>
     <cooldownTicksRange>900</cooldownTicksRange>
     <cooldownPerCharge>true</cooldownPerCharge>
     <charges>3</charges>
@@ -353,7 +353,7 @@
     <defName>CEO_CaesarWave</defName>
     <label>凯撒波</label>
     <description>向 60 格内的指定位置发射一枚仿 Diabolus 主炮的高能毁灭弹。</description>
-    <iconPath />
+    <iconPath>CEO/Abilities/CaesarWave</iconPath>
     <cooldownTicksRange>60</cooldownTicksRange>
     <hostile>true</hostile>
     <ai_IsOffensive>true</ai_IsOffensive>
@@ -385,7 +385,7 @@
     <defName>CEO_AstonishingDeathEnd</defName>
     <label>惊异的死亡终结</label>
     <description>抓取并压制一个敌人，自身进入无敌状态，随后以连续残影斩与冲击波反复处刑，最后以灭族切割收尾。</description>
-    <iconPath />
+    <iconPath>CEO/Abilities/AstonishingDeathEnd</iconPath>
     <cooldownTicksRange>1800</cooldownTicksRange>
     <hostile>true</hostile>
     <ai_IsOffensive>true</ai_IsOffensive>
@@ -425,7 +425,7 @@
     <defName>CEO_PurpleAid</defName>
     <label>援助（紫）</label>
     <description>在目标位置放置一个仅对敌对单位触发的紫色爆炸地雷。</description>
-    <iconPath />
+    <iconPath>CEO/Abilities/PurpleAid</iconPath>
     <cooldownTicksRange>120</cooldownTicksRange>
     <hostile>false</hostile>
     <aiCanUse>false</aiCanUse>

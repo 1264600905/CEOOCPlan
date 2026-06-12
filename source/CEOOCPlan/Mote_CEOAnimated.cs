@@ -12,6 +12,7 @@ namespace CEOOCPlan
         private static readonly Dictionary<string, Vector2> TextureSizeCache = new Dictionary<string, Vector2>();
 
         public int frameOffset;
+        public bool flipHorizontal;
 
         private CEOAnimatedMoteExtension Ext => def.GetModExtension<CEOAnimatedMoteExtension>();
 
@@ -83,7 +84,7 @@ namespace CEOOCPlan
             Vector3 scale = new Vector3(drawHeight * aspect, 1f, drawHeight);
             Matrix4x4 matrix = default;
             matrix.SetTRS(pos, Quaternion.AngleAxis(exactRotation, Vector3.up), scale);
-            Graphics.DrawMesh(MeshPool.plane10, matrix, FadedMaterialPool.FadedVersionOf(mat, alpha), 0);
+            Graphics.DrawMesh(flipHorizontal ? MeshPool.plane10Flip : MeshPool.plane10, matrix, FadedMaterialPool.FadedVersionOf(mat, alpha), 0);
         }
 
         private int CurrentFrameIndex()

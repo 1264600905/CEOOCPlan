@@ -8,6 +8,8 @@ namespace CEOOCPlan
 {
     public class CompAbilityEffect_ExtendedGiantCrush : CompAbilityEffect
     {
+        private const string HitMoteDefName = "CEO_Mote_ExtendedGiantCrushHit";
+
         public struct TrajectoryPlan
         {
             public Vector3 direction;
@@ -255,6 +257,7 @@ namespace CEOOCPlan
                 return;
             }
 
+            SpawnHitEffect(caster, map, center);
             CompAbilityEffectUtility.DoShockwaveDamage(caster, map, cell, Props.explosionRadius, profile.DamageDef, profile.DamageAmount, profile.ArmorPenetration, launchDistance: 3, skipLaunchThing: carriedVictim);
         }
 
@@ -280,6 +283,27 @@ namespace CEOOCPlan
             }
 
             victim.stances?.stunner?.StunFor(Props.stunTicks, caster, addBattleLog: false, showMote: false);
+        }
+
+        private static void SpawnHitEffect(Pawn caster, Map map, Vector3 center)
+        {
+            if (map == null)
+            {
+                return;
+            }
+
+            float rotation = 0f;
+            if (caster != null)
+            {
+                Vector3 delta = center - caster.DrawPos;
+                delta.y = 0f;
+                if (delta.sqrMagnitude > 0.0001f)
+                {
+                    rotation = caster.DrawPos.AngleToFlat(center);
+                }
+            }
+
+            CEOEffectUtility.SpawnStaticMote(HitMoteDefName, map, center, 1f, rotation);
         }
 
         public static Vector3 ResolveDirectionVector(IntVec3 from, IntVec3 to)

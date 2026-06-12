@@ -313,11 +313,7 @@
         <fps>36</fps>
         <drawSize>3.2</drawSize>
         <framePaths>
-          <li>CEO/Effects/ExterminationSlash/01</li>
-          <li>CEO/Effects/ExterminationSlash/02</li>
-          <li>CEO/Effects/ExterminationSlash/03</li>
-          <li>CEO/Effects/ExterminationSlash/04</li>
-          <li>CEO/Effects/ExterminationSlash/05</li>
+          <li>CEO/Effects/ExterminationSlash/Effect</li>
         </framePaths>
       </li>
     </modExtensions>
@@ -388,6 +384,39 @@
           <li>CEO/Effects/GiantCrush/16</li>
           <li>CEO/Effects/GiantCrush/17</li>
           <li>CEO/Effects/GiantCrush/18</li>
+        </framePaths>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MoteBase">
+    <defName>CEO_Mote_ExtendedGiantCrushHit</defName>
+    <label>mote</label>
+    <category>Mote</category>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <thingClass>CEOOCPlan.Mote_CEOAnimated</thingClass>
+    <isSaveable>false</isSaveable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <graphicData>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Mote</shaderType>
+      <texPath>Things/Mote/FeedbackGoto</texPath>
+      <drawSize>2.2</drawSize>
+    </graphicData>
+    <mote>
+      <solidTime>0.15</solidTime>
+      <fadeInTime>0</fadeInTime>
+      <fadeOutTime>0</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="CEOOCPlan.CEOAnimatedMoteExtension">
+        <fps>20</fps>
+        <drawSize>4.8</drawSize>
+        <framePaths>
+          <li>CEO/Effects/ExtendedGiantCrush/JN1_TX1</li>
+          <li>CEO/Effects/ExtendedGiantCrush/JN1_TX2</li>
+          <li>CEO/Effects/ExtendedGiantCrush/JN1_TX3</li>
         </framePaths>
       </li>
     </modExtensions>
