@@ -39,7 +39,7 @@ namespace CEOOCPlan
             LogUtil.Message($"[ReflectShield] intercept projectile={projectile.def.defName} launcher={projectile.Launcher?.LabelCap ?? "null"} pawn={pawn.LabelShortCap} last={lastExactPos} new={newExactPos}");
             Vector3 source = projectile.Launcher?.DrawPos ?? lastExactPos;
             shield.NotifyAbsorbed(source, projectile.DamageAmount);
-            TryReflectProjectile(projectile, pawn, shield);
+            TryReflectHostileProjectile(projectile, pawn, shield);
             projectile.Destroy();
             return true;
         }
@@ -54,7 +54,7 @@ namespace CEOOCPlan
 
             Vector3 source = projectile.Launcher?.DrawPos ?? projectile.ExactPosition - projectile.ExactRotation * Vector3.forward;
             shield.NotifyAbsorbed(source, projectile.DamageAmount);
-            TryReflectProjectile(projectile, pawn, shield);
+            TryReflectHostileProjectile(projectile, pawn, shield);
             projectile.Destroy();
             return true;
         }
@@ -142,6 +142,18 @@ namespace CEOOCPlan
             }
 
             return null;
+        }
+
+        private static void TryReflectHostileProjectile(Projectile projectile, Pawn shieldPawn, HediffComp_ReflectShield shield)
+        {
+            Thing launcher = projectile.Launcher;
+            if (launcher == null || !launcher.HostileTo(shieldPawn))
+            {
+                LogUtil.Message($"[ReflectShield] absorb friendly projectile={projectile.def.defName} launcher={launcher?.LabelCap ?? "null"} pawn={shieldPawn.LabelShortCap}");
+                return;
+            }
+
+            TryReflectProjectile(projectile, shieldPawn, shield);
         }
 
         private static void TryReflectProjectile(Projectile projectile, Pawn shieldPawn, HediffComp_ReflectShield shield)
